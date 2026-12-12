@@ -1,0 +1,17 @@
+# telltale: the audit log of spec 0040: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 40
+phase: 0
+entries:
+- n: 1
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:11:25Z"
+  attempt: 1
+  claim: |-
+    Spec 0099 phase 1 adds SpecEvidence.exposures, appended last, and _exposures, a pure function over the authored documents and the tuples evaluate() already holds: no I/O, no new analysis, no change to any existing field, refusal or advisory. This row's behaviour is untouched, so it holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_exposure_readiness.py tests/unit/test_evidence.py tests/unit/test_cli.py tests/unit/test_advisories.py tests/unit/test_package.py tests/property/test_compile_properties.py -q` 441 passed, 6 skipped
+  action: decided

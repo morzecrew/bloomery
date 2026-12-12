@@ -26,6 +26,7 @@ from __future__ import annotations
 import dataclasses
 import json
 import os
+import shutil
 import subprocess  # nosec B404 — a python subprocess, argv-only, no shell
 import sys
 from decimal import Decimal
@@ -1751,6 +1752,65 @@ def test_check_passes_a_project_with_an_unreachable_metric_and_an_open_decision(
     code, out, _err = run(capsys, "check", ECOM)
     assert code == EXIT_OK
     assert "0 refusal(s)" in out
+
+
+def _ecom_with_exposure(tmp_path: Path, name: str, metrics: str) -> str:
+    """`ecom_basic` copied, plus one exposure reading `metrics`."""
+    shutil.copytree(FIXTURES / "ecom_basic", tmp_path, dirs_exist_ok=True)
+    with (tmp_path / "exposures.yaml").open("a", encoding="utf-8") as exposures:
+        exposures.write(
+            f"  {name}:\n    kind: application\n    owner: finance@example.com\n"
+            f"    depends_on:\n      metrics: [{metrics}]\n"
+        )
+    return str(tmp_path)
+
+
+def test_a_blocked_exposure_prints_last_and_exits_zero_from_both_commands(
+    capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    """S-0099/D-9, D-10: readiness is data, so the exit rule stays the stage's."""
+    project = _ecom_with_exposure(tmp_path, "margin_app", "gross_revenue, margin")
+
+    code, out, _err = run(capsys, "resolve", project)
+    assert code == EXIT_OK
+    assert out.endswith(
+        "Exposures (3)\n"
+        "  finance_extract        ready\n"
+        "  margin_app             blocked  unreachable: margin  decisions: cogs\n"
+        "  weekly_revenue_review  ready\n"
+    )
+
+    code, out, _err = run(capsys, "check", project)
+    assert code == EXIT_OK
+    assert "Exposures" not in out
+    payload = _json(capsys, "check", project, "--format", "json")
+    assert isinstance(payload, dict)
+    assert [entry["state"] for entry in payload["exposures"]] == ["ready", "blocked", "ready"]
+
+
+def test_a_refused_project_prints_its_exposures_undetermined_unless_attributed(
+    capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    project = _ecom_with_exposure(tmp_path, "ghost", "no_such_metric")
+
+    code, out, _err = run(capsys, "resolve", project)
+    assert code == EXIT_REFUSED
+    assert out.endswith(
+        "Exposures (3)\n"
+        "  finance_extract        undetermined\n"
+        "  ghost                  blocked       refused at: exposures: exposures.ghost\n"
+        "  weekly_revenue_review  undetermined\n"
+    )
+
+
+def test_no_exposures_document_prints_no_section(
+    capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    shutil.copytree(FIXTURES / "ecom_basic", tmp_path, dirs_exist_ok=True)
+    (tmp_path / "exposures.yaml").unlink()
+    code, out, _err = run(capsys, "resolve", str(tmp_path))
+    assert code == EXIT_OK
+    assert "Exposures" not in out
 
 
 def test_check_prints_a_line_per_surface_and_no_total(

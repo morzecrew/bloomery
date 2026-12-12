@@ -54,6 +54,11 @@ $ bloomery plan deployed/ proposed/ --catalog catalog.yaml
 - `Plan.affected_exposures` names the consumers a diff touches, reached by a changed mart
   as well as a changed metric. `bloomery plan` prints them last. Additive changes reach
   nobody.
+- `evaluate().exposures` (and the last section of `bloomery resolve`) says which consumers
+  the compiler would build: `ready` only at `COMPLETE`, `blocked` with the unreachable
+  metrics, open decisions and refusals behind it, `undetermined` when analysis stopped
+  early. An exposure reads its metrics plus its marts' measures. Readiness is about the
+  spec, never the data, and it changes no exit code.
 
 ### What gets emitted
 

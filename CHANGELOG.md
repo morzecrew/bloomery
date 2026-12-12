@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`evaluate()` says which declared exposures can be built, and what blocks each.**
+  `SpecEvidence.exposures` lists every consumer in the `exposures:` document with a
+  `state` of `ready`, `blocked` or `undetermined`, the unreachable metrics it reads
+  (directly or as a named mart's measures), the open decisions that would unblock them,
+  the leaves no single edit closes, and the refusals about it. `ready` is reported only
+  once analysis completes, so a partial analysis never reads as ready.
+  `bloomery resolve` prints an `Exposures` section last. Exit codes are unchanged; a CI
+  gate is `bloomery resolve specs/ --format json | jq -e '[.exposures[] | select(.state != "ready")] == []'`.
+  New public names: `ExposureReadiness`, `Readiness`. (#439)
+
 ## [0.13.0] - 2026-11-23
 
 ### Added

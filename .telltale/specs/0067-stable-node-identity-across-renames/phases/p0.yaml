@@ -1,0 +1,17 @@
+# telltale: the audit log of spec 0067: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 67
+phase: 0
+entries:
+- n: 1
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:11:26Z"
+  attempt: 1
+  claim: |-
+    Spec 0099 phase 1 adds one section to render_evidence, Exposures (N), printed last and only when non-empty, from already-sorted tuples. No existing section, its order or its wording changed, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_exposure_readiness.py tests/unit/test_evidence.py tests/unit/test_cli.py tests/unit/test_advisories.py tests/unit/test_package.py tests/property/test_compile_properties.py -q` 441 passed, 6 skipped
+  action: decided
