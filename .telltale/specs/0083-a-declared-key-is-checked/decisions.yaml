@@ -1,0 +1,60 @@
+# telltale: the graded decision rows of spec 0083. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 83
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    Every entity with a declared key and no `dedupe` gets one generated, blocking audit, `<entity>_key_unique`: no two rows share the key, among the current versions on an `scd: type2` entity and among all rows otherwise
+
+    Consequence: a build whose data breaks a declared key stops before a mart or a rollup reads it.
+  paths:
+  - src/bloomery/emit/lower/silver.py
+  - src/bloomery/emit/sqlmesh/__init__.py
+  - src/bloomery/emit/dbt/__init__.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    `dedupe` is the one declaration that enforces a key by construction, and an entity declaring it gets no key audit; a `unique` rule does not count, and neither does an incremental merge
+
+    Consequence: an author who already guarantees the key pays no scan, and one who does not is checked.
+  paths:
+  - src/bloomery/emit/lower/silver.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    On a type2 entity the audit reads the current version through `emit/lower/predicates.py::current_version`, the predicate Spec 0080's marts read
+
+    Consequence: the audit and the mart agree on which version is current by construction.
+  paths:
+  - src/bloomery/emit/lower/silver.py
+  - src/bloomery/emit/lower/predicates.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    The audit is derived at emit time from the key, the `scd` kind and `dedupe` already in the IR; `bloomery_ir_version` does not move
+
+    Consequence: no fingerprint moves for the IR's sake; goldens change only by the new audit.
+  paths:
+  - src/bloomery/emit/sqlmesh/__init__.py
+  - src/bloomery/emit/dbt/__init__.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    The claims page says a declared key is a `LOCKED` premise that the build checks, and the data quality page lists the generated audit and how `dedupe` removes it
+
+    Consequence: a reader learns the key is checked, not only trusted.
+  paths:
+  - pages/docs/concepts/what-bloomery-proves.md
+  - pages/docs/concepts/data-quality.md
+- id: 6
+  grade: ASSUMED
+  text: |-
+    On an `incremental_by_partition` entity emitted to SQLMesh (`INCREMENTAL_BY_TIME_RANGE`) the audit checks only the keys in the run's `@start_ds`..`@end_ds` range of the model's time column against the whole model; a `full` entity, an `incremental_by_key` entity (`INCREMENTAL_BY_UNIQUE_KEY`, whose writes no window bounds), an `scd: type2` entity and every entity emitted to dbt audit the whole model
+
+    Consequence: a daily run pays for its own keys rather than for the whole history, and dbt's incremental entities pay the whole-model scan until a project needs otherwise.
+  paths:
+  - src/bloomery/emit/sqlmesh/__init__.py
+  - src/bloomery/emit/lower/silver.py

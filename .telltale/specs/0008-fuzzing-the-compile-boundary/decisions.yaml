@@ -1,0 +1,103 @@
+# telltale: the graded decision rows of spec 0008. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 8
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    The harness's expectation tuple is exactly `(BloomeryError,)`, with no exemptions: any other exception crossing `load_project`, `compile_project` or the planner is a finding, and the tuple is never widened to make a run green
+
+    Consequence: A boundary escape can only be closed by a fix that translates the exception into a `BloomeryError` or by a recorded decision in `pages/docs/reference/errors.md`; the harness is never the place a finding goes away.
+  paths:
+  - fuzz/_harness.py
+- id: 2
+  grade: LOCKED
+  text: |-
+    The CLI oracle is that `main(argv)` never returns the reserved internal exit code, not that it returns one of the ok, refused or usage codes
+
+    Consequence: A genuine internal error is reported as exactly that rather than as a generic out-of-range code, and the target has one assertion whose failure needs no interpretation.
+  paths:
+  - fuzz/fuzz_cli.py
+- id: 3
+  grade: LOCKED
+  text: |-
+    Widening the expectation tuple, or adding a caught exception to any target, carries the same review bar as editing `pages/docs/reference/errors.md`, and must land with either a fix translating the exception into a `BloomeryError` or a recorded decision that the escape is intended
+
+    Consequence: A finding can never be closed by editing the harness alone; the reviewer sees the taxonomy change the harness change implies, and the error reference and the tuple cannot drift apart.
+  paths:
+  - "fuzz/**"
+- id: 4
+  grade: LOCKED
+  text: |-
+    Every confirmed finding becomes a checked-in test under an existing tier before the fuzz corpus is relied on to hold it
+
+    Consequence: The deliverable of a fuzz run is a test in `tests/`, not a file in the corpus directory; a phase is unfinished while a confirmed finding exists only as a corpus entry.
+  paths:
+  - "fuzz/**"
+- id: 5
+  grade: ASSUMED
+  text: |-
+    A finding expressible as a Hypothesis strategy over model objects goes to the property tier instead of gaining a fuzz target
+
+    Consequence: The lane stays the text layer and the accept/refuse boundary, and the number of targets stays small enough that each one is read before it is trusted.
+  paths:
+  - "fuzz/**"
+- id: 6
+  grade: ASSUMED
+  text: |-
+    Fuzzing is a `just` lane (`fuzz`, `fuzz-repro`, `fuzz-min`), not a seventh pytest marker. A libFuzzer run is time-boxed rather than pass-or-fail, and the corpus under `fuzz/corpus/` is a gitignored build artifact, not a checked-in test input.
+
+    Consequence: A marker would cover only a replay test over the corpus, so the choice decides whether the corpus is a checked-in test input or a build artifact.
+  paths:
+  - justfile
+  - pyproject.toml
+- id: 7
+  grade: ASSUMED
+  text: |-
+    Both narrow-handler sites widen the catch. `evidence._divides` catches `(SqlglotError, RecursionError)` and returns `False`. `resolve.steps._parse_body` catches the same pair and returns it as the existing `StepError`, which `lower_steps` raises with the others it collects. No error class is added to `src/bloomery/errors.py`. Spec 0088 row 3 later caps nesting at `_parses_as_sql` and `_parse_body`; these catches stay behind the cap.
+
+    Consequence: A depth limit raising a named error adds a class to `src/bloomery/errors.py` and an entry to `pages/docs/reference/errors.md`; widening the catch adds neither, and the two sites may legitimately get different answers.
+  paths:
+  - src/bloomery/evidence.py
+  - src/bloomery/resolve/steps.py
+- id: 8
+  grade: ASSUMED
+  text: |-
+    Targets are built in the order the evidence puts them — parse doors, then the CLI and the spec layer, then the promise targets, then the planner — and none is written before the previous one has run
+
+    Consequence: If the lane is cut short, what survives is the target the evidence says pays most, and each target's oracle is proven against a real defect before the next one is written.
+  paths:
+  - "fuzz/**"
+- id: 9
+  grade: ASSUMED
+  text: |-
+    No phase's acceptance command runs a fuzz target: acceptance runs the test files the phase owns, and the lane is invoked by a person through `just`
+
+    Consequence: A phase can be judged in a sandbox with no Docker and no time budget for mutation, and the sabotage proof that a target catches its own known defect is a step the executor performs and logs rather than a gate the battery runs.
+  paths:
+  - "fuzz/**"
+- id: 10
+  grade: ASSUMED
+  text: |-
+    One chain is known to turn the stack-position band into an escape: a step body `resolve.steps._parse_body` accepts is re-parsed at emit through `SqlExpr.ast` by `ir.nodes._parse_sql`, which catches nothing, and raises `RecursionError`. It is the `parse_doors` target's deferred open finding, and that target stays out of the pull-request fuzz matrix until fixed
+
+    Consequence: `_parse_sql` is the one parse site that owes a fix, and until it lands a `parse_doors` crash there reads as the known finding while any other crash is new.
+
+    Superseded by Spec 0088 row 3.
+  paths:
+  - src/bloomery/ir/nodes.py
+  - fuzz/fuzz_parse_doors.py
+  - ".github/workflows/fuzz.yaml"
+  - fuzz/measure_parse_depth.py
+- id: 11
+  grade: ASSUMED
+  text: |-
+    Neither `resolve/build.py` nor `quality/pattern.py` re-parses a composition of validator-cleared fragments: `_recipe_expr` re-parses a catalog recipe's `SqlText` `expr` alone, unguarded, and splices extractions into its AST without re-rendering, and `_transports_literal` re-parses its own `RegexpLike` render of a string literal inside `except Exception`
+
+    Consequence: The parse-door target's composed shape has no site in these two files, and `_recipe_expr` belongs to its direct shape, where a recipe cleared at load can still meet the stack-position band.
+  paths:
+  - src/bloomery/resolve/build.py
+  - src/bloomery/quality/pattern.py
+  - fuzz/fuzz_parse_doors.py

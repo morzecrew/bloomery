@@ -1,0 +1,44 @@
+# telltale: the graded decision rows of spec 0091. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 91
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    A catalog recipe may declare `types:`, a mapping from names in its `requires` to logical types written as a canonical field's `type:` is; a key `requires` does not name is refused at load.
+
+    Consequence: a catalog author can say what each operand is, and a typo in `types:` is caught where it is written.
+  paths:
+  - src/bloomery/spec/catalog.py
+  - tests/golden/schema/catalog.json
+- id: 2
+  grade: ASSUMED
+  text: |-
+    Before a recipe's `expr:` is evaluated, each operand's extraction is cast to its type: the one `types:` names, else the declared type of the canonical field of that name.
+
+    Consequence: arithmetic in a recipe runs on the types its catalog declares, so a text-shaped extraction never reaches an engine untyped.
+  paths:
+  - src/bloomery/resolve/build.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    A recipe whose `expr:` applies `+`, `-`, `*` or `/` to an operand typed neither way is refused at compile time, naming the recipe, the operand and the `types:` entry that fixes it.
+
+    Consequence: an untyped operand is a refusal that says what to write, never a model the engine rejects at run time.
+  paths:
+  - src/bloomery/resolve/recipes.py
+  - src/bloomery/errors.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    Every catalog in the repository that computes a recipe over a non-canonical operand declares `types:`; the reference pages and the skill's catalog reference document the key, and the changelog marks the refusal as breaking with an upgrade note.
+
+    Consequence: the repository's own catalogs compile under row 3, and a user upgrading reads what to add.
+  paths:
+  - tests/fixtures/
+  - examples/
+  - pages/docs/reference/
+  - skills/bloomery-skills/references/
+  - CHANGELOG.md

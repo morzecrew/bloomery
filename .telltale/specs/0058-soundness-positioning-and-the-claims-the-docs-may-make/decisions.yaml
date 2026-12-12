@@ -1,0 +1,46 @@
+# telltale: the graded decision rows of spec 0058. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 58
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    **The claim is preservation of declared semantics, never truth.** bloomery proves that what it emits and accepts preserves what it was told, under documented rules — not that the telling was right. Locked because every weaker phrasing of this ("correct analytics", "guaranteed correct metrics") is unfalsifiable and would be quoted back at the project the first time a wrong number came from a wrong declaration.
+  paths:
+  - pages/docs/concepts/guardrails.md
+  - pages/docs/concepts/what-bloomery-proves.md
+- id: 2
+  grade: LOCKED
+  text: |-
+    **The planner claim is not published before the capability exists.** §2's sentence is false today. A roadmap sentence in a README is read as a description of the current release, and a documentation claim that outruns the code is the one defect a reader cannot check against the code.
+  paths:
+  - pages/docs/concepts/guardrails.md
+  - pages/docs/concepts/what-bloomery-proves.md
+- id: 3
+  grade: LOCKED
+  text: |-
+    **Representation safety and query answerability are documented as distinct guarantees.** They look contradictory when a reader meets a refused mart and an accepted query over the same measure, and the distinction is Spec 0054 row 1 stated for humans. Omitting it makes the refusal look arbitrary, which is how a correct refusal gets worked around.
+  paths:
+  - pages/docs/concepts/guardrails.md
+  - pages/docs/concepts/what-bloomery-proves.md
+- id: 4
+  grade: LOCKED
+  text: |-
+    **Every README correctness statement answers §8's four questions or is rewritten.** It is the gate that keeps the rest of this document from being a style preference: any sentence that cannot say what is proven, from what, when, and what is excluded, is a claim nobody can check.
+  paths:
+  - pages/docs/concepts/guardrails.md
+  - pages/docs/concepts/what-bloomery-proves.md
+- id: 5
+  grade: ASSUMED
+  text: |-
+    **Comparative statements about other systems are confined to what Spec 0006's reproductions support.** No universal "X cannot do Y". Not `LOCKED` here because Spec 0006 row 5 already owns the rule; this row records that the docs are bound by it too.
+- id: 6
+  grade: ASSUMED
+  text: |-
+    Determinism stays in the README's lead. The bold description still promises byte-identical SQLMesh, dbt and Cube artifacts; the preservation claim and §2's semantic-plan sentence follow it in the body, added beside the lead rather than substituted for it when `QueryPlan.semantic` became required.
+- id: 7
+  grade: ASSUMED
+  text: |-
+    A docs test keeps §5's list current, not an owner. `test_the_documented_target_boundary_names_every_shipped_target` fails when any `Target` value is missing from the "The target boundary" admonition in `what-bloomery-proves.md`; the SQL dialects are named as a class and not checked one by one.

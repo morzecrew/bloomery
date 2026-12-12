@@ -70,16 +70,8 @@ def _markdown(skill: Path) -> list[Path]:
     return sorted(skill.rglob("*.md"))
 
 
-#: The engine's spec projection governs ``references/`` too, and writes a managed
-#: ``AGENTS.md`` there (it is rendered from the corpus, not hand-authored). It
-#: carries no Index entry, no routing row and no line budget, so the structure
-#: checks read past it — the stray-file guard still fires on a root ``AGENTS.md``.
-_MANAGED = "AGENTS.md"
-
-
 def _references(skill: Path) -> list[Path]:
-    """The hand-authored references in ``references/``, the managed file aside."""
-    return sorted(path for path in (skill / "references").glob("*.md") if path.name != _MANAGED)
+    return sorted((skill / "references").glob("*.md"))
 
 
 def _section(text: str, heading: str) -> str:

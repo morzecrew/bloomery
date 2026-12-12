@@ -1,0 +1,34 @@
+# telltale: the graded decision rows of spec 0090. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 90
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    The unit check refuses `+` or `-` only where each side declares exactly one unit and the two differ, and lets an undeclared unit pass; `unknown` poisons additive arithmetic through the tax-basis check, which refuses an operand with a currency or undeclared unit whose `tax_basis` is absent or `unknown` beside a monetary one; the guardrails page states this rule
+
+    Consequence: the page and the code agree, money beside an undeclared or explicitly unknown basis is refused, and arithmetic on unitless tenant-native fields compiles.
+  paths:
+  - pages/docs/concepts/guardrails.md
+  - src/bloomery/guardrails/arithmetic.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    At the command line `InvariantViolated` is an internal error: exit `3`, its traceback on stderr under the line asking for a report; it stays a `BloomeryError` subclass
+
+    Consequence: a bug in bloomery reads as one at the shell, whichever exception carries it.
+  paths:
+  - src/bloomery/cli/__init__.py
+  - tests/unit/test_cli.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    A catalog recipe's `/` is lowered through the `divide` transform's exactness marker, its dividend cast to a decimal keeping at least the declared scale, so integer operands divide fractionally and the division is the transform's; the `inexact_division` advisory is retired and `AdvisoryCode` carries only `undeclared_audience`
+
+    Consequence: a dividing recipe is exact on PostgreSQL and Trino, and no advisory stands where the errors page's rule says a refusal belongs.
+  paths:
+  - src/bloomery/resolve/build.py
+  - src/bloomery/evidence.py
+  - tests/unit/test_advisories.py

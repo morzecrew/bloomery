@@ -1,0 +1,59 @@
+# telltale: the audit log of spec 0012: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 12
+phase: 0
+entries:
+- n: 1
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:51Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`tests/engines/`, `tests/support/`; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'tests/engines/**' 'tests/support/**' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 2
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:51Z"
+  attempt: 1
+  claim: |-
+    The branch's only change to `pyproject.toml` drops `.torve` from ruff's `extend_exclude` and the comment explaining it (Spec 0098 row 1); no dependency group, marker or logging configuration changed, so the row holds. Any other file it governs that the branch touched is a deleted torve-rendered `AGENTS.md` (Spec 0098 row 7).
+  evidence: pyproject.toml:546
+  action: decided
+- n: 3
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:51Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`tests/engines/`, `tests/support/`; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'tests/engines/**' 'tests/support/**' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 4
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:51Z"
+  attempt: 1
+  claim: |-
+    The branch's only change to `pyproject.toml` drops `.torve` from ruff's `extend_exclude` and the comment explaining it (Spec 0098 row 1); no dependency group, marker or logging configuration changed, so the row holds. Any other file it governs that the branch touched is a deleted torve-rendered `AGENTS.md` (Spec 0098 row 7).
+  evidence: pyproject.toml:546
+  action: decided
+- n: 5
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:51Z"
+  attempt: 1
+  claim: |-
+    The branch removes the torve install step and `.torve/**` filter entry from CI and the `Spec corpus` step from the justfile (Spec 0098 row 6); no live lane, credential, Environment or test selection changed, so the row holds. Any other file it governs that the branch touched is a deleted torve-rendered `AGENTS.md` (Spec 0098 row 7).
+  evidence: |-
+    `grep -c torve justfile .github/workflows/ci.yml` justfile:0 .github/workflows/ci.yml:0
+  action: decided

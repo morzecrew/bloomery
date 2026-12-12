@@ -8,7 +8,7 @@ body:
     attributes:
       value: |
         Thank you for suggesting an improvement! For larger design changes,
-        consider proposing a design document instead — see `.torve/specs/`.
+        consider proposing a design document instead — see `.telltale/specs/`.
 
   - type: textarea
     id: problem

@@ -1,0 +1,122 @@
+# telltale: the graded decision rows of spec 0006. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 6
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    A cell claims a property of a tested configuration, never a property of a product: every claim names the version, the date, the feature set and the configuration it was measured under, and a universal statement of the form "system X cannot do Y" is refused wherever it appears
+
+    Consequence: A bundle that pins no version and no date is not evidence, and a sentence that generalises a measured cell is rewritten rather than softened; the phrasing is the only thing standing between a measurement and marketing.
+
+    Checked by `uv run pytest tests/unit/test_comparisons_floor.py::test_bundle_pins_a_version_and_a_date tests/unit/test_comparisons_floor.py::test_sources_cite_only_the_feature_set_this_bundle_uses -q`.
+  paths:
+  - "comparisons/**"
+- id: 2
+  grade: LOCKED
+  text: |-
+    No cell is filled from reputation or memory; an unrun cell says `UNKNOWN`, which is an honest value and the default
+
+    Consequence: A column with no bundle is listed as `UNKNOWN` in every row rather than omitted, so "nobody has run it" and "it has nothing to say" stay distinguishable.
+  paths:
+  - "comparisons/**"
+- id: 3
+  grade: LOCKED
+  text: |-
+    bloomery is evaluated by the same standard as every other column, including where it loses: if it requires a custom step, a runtime audit, or cannot represent a case, the cell says so
+
+    Consequence: An omitted caveat scores as effectively as a wrong cell, so the asymmetry that makes bloomery's wins possible is stated beside them rather than left for the reader to infer; a cell edited in bloomery's favour is refused by a test rather than by review.
+
+    Checked by `uv run pytest tests/unit/test_comparisons_floor.py::test_matrix_rows_are_the_corpus_cases -q`.
+  paths:
+  - comparisons/MATRIX.md
+  - comparisons/README.md
+- id: 4
+  grade: ASSUMED
+  text: |-
+    Rows are the cases of the semantic bug corpus under `tests/fixtures/semantic_corpus/`, not a separately invented taxonomy; a row the matrix needs and the corpus does not carry is a missing corpus case first
+
+    Consequence: Departing means the matrix needs a row no corpus case covers — in which case the case is what is missing, and it belongs in the corpus document before it belongs here.
+
+    Checked by `uv run pytest tests/unit/test_comparisons_floor.py::test_matrix_rows_are_the_corpus_cases -q`.
+  paths:
+  - comparisons/MATRIX.md
+  - tests/unit/test_comparisons_floor.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    Documentation may state only what a checked-in reproduction supports, and a comparative sentence points at the `sources.md` and `observed.txt` of the bundle behind it
+
+    Consequence: A comparative claim with no bundle behind it is either deleted or blocked on the reproduction that would support it; the live one at `pages/docs/concepts/guardrails.md` is what chose the first column.
+  paths:
+  - "pages/docs/**"
+- id: 6
+  grade: OPEN
+  text: |-
+    Superseded by row 9. Where reproduction bundles live — in this repository under `comparisons/`, or beside it. In-repo makes the citation strongest and puts third-party configuration under gates written for bloomery's own source; out-of-repo inverts both
+
+    Consequence: Decide before the first bundle, since moving them later breaks every link the documentation will have made.
+
+    Superseded by row 9.
+- id: 7
+  grade: OPEN
+  text: |-
+    Superseded by row 10. The staleness policy: cells pin a date and nothing says when age alone should return a cell to `UNKNOWN`
+
+    Consequence: An unmarked stale cell is the reputation-and-memory failure arriving slowly, so the rule must be picked rather than left implicit.
+
+    Superseded by row 10.
+- id: 8
+  grade: ASSUMED
+  text: |-
+    Cube's pre-aggregation matching is a row this matrix owes, and by row 4 it is a case the semantic corpus must carry before the row can be measured
+
+    Consequence: A rollup bloomery proves safe and Cube declines to use is wasted; one Cube uses that bloomery did not prove is a wrong number by Cube's reasoning rather than bloomery's, and only a tested configuration can tell which happens.
+  paths:
+  - "tests/fixtures/semantic_corpus/**"
+- id: 9
+  grade: LOCKED
+  text: |-
+    Reproduction bundles live in this repository, at `comparisons/<system>/<case>/`, and the matrix is `comparisons/MATRIX.md` beside them
+
+    Consequence: In-repo is what makes row 5 enforceable: a documentation sentence points at an `observed.txt` the reader has already cloned, and a gate can read the version a cell pins. The gate that reads `comparisons/` is written for it rather than inherited from `src`, and never lints a third party's configuration.
+  paths:
+  - "comparisons/**"
+- id: 10
+  grade: ASSUMED
+  text: |-
+    A cell returns to `UNKNOWN` when the version it pins stops matching what the reproduction resolves, or when its check date leaves a twelve-month window — and the rule is a gate, not a sentence
+
+    Consequence: For a system this repository does not resolve as a dependency only the date half applies, and the bundle says so; the window is bounded at both ends, because a bound tested from one side let a future-dated bundle pass the gate whose purpose is noticing that a cell has stopped being current.
+
+    Checked by `uv run pytest tests/unit/test_comparisons_floor.py -q`.
+  paths:
+  - "comparisons/**"
+  - tests/unit/test_comparisons_floor.py
+- id: 11
+  grade: ASSUMED
+  text: |-
+    The matrix itself is `comparisons/MATRIX.md`, beside the bundles it cites — not a page under `pages/docs/`
+
+    Consequence: A documentation page reads from this table; the table is evidence and is not bound by row 5, which a table whose honest state is mostly `UNKNOWN` could not satisfy on the day it is created.
+  paths:
+  - comparisons/MATRIX.md
+- id: 12
+  grade: ASSUMED
+  text: |-
+    bloomery's column cites the semantic corpus — the pinned outcome of each case and the test that executes it — rather than duplicating it as a bundle of its own
+
+    Consequence: A second bloomery account is the split row 4 exists to prevent arriving from the other side; the README states plainly that bloomery's evidence has a different shape and why, and a test refuses a matrix cell edited away from the outcome the corpus pins.
+  paths:
+  - comparisons/MATRIX.md
+  - comparisons/README.md
+- id: 13
+  grade: LOCKED
+  text: |-
+    A cell compares which semantic facts a system's vocabulary requires an author to state — never how carefully a system checks facts both systems hold — and the matrix says so in prose beside every column it fills
+
+    Consequence: `NATIVE-PREVENT` printed beside `NOT-REPRESENTED` is a difference in what can be said; without the sentence it reads as a scoreboard, which is this document's non-goal.
+  paths:
+  - comparisons/MATRIX.md

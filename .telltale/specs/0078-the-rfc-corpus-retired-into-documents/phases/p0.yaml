@@ -1,0 +1,28 @@
+# telltale: the audit log of spec 0078: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 78
+phase: 0
+entries:
+- n: 1
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:53Z"
+  attempt: 1
+  claim: |-
+    The converted documents left `.torve/specs/` for `.telltale/specs/` through `telltale migrate --from torve` (Spec 0098 row 3) with their state: every header reads `✅ Complete` except the two superseded specs, and the document for RFC 0012 (S-0029) reads `⛔ Superseded by Spec 0031`, so the row holds of the moved corpus
+  evidence: |-
+    `sed -n 3p .telltale/specs/0029-*/design.md` - **Status:** ⛔ Superseded by Spec 0031
+  action: decided
+- n: 2
+  decision: 7
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:53Z"
+  attempt: 1
+  claim: |-
+    The branch removes the corpus gate: the `Spec corpus` step leaves the justfile and the torve install and `.torve/**` filter entry leave CI, which is what the row, amended for Spec 0098 row 6, now says
+  evidence: |-
+    `grep -c torve justfile .github/workflows/ci.yml` justfile:0 .github/workflows/ci.yml:0
+  action: decided

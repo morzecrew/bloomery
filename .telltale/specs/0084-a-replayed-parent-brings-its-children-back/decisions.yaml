@@ -1,0 +1,56 @@
+# telltale: the graded decision rows of spec 0084. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 84
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    A `referential` verdict reads only the parent's admitted silver rows; the probe never reads a reject table, so a parent that is quarantined, late or not yet replayed counts as absent
+
+    Consequence: the verdict is a fact about silver, which is what every consumer mart and metric reads; the quality mart alone also counts reject rows.
+  paths:
+  - src/bloomery/emit/lower/silver.py
+  - src/bloomery/quality/predicates.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    `coverage:` counts admitted rows on both sides and has no 'exists' form; Spec 0033 Q-5's literal question is answered as correct for 'has an order', and Spec 0033 row 90 stands
+
+    Consequence: a coverage failure means the silver data lacks the children, which is what a consumer of silver sees.
+  paths:
+  - src/bloomery/emit/lower/reconcile.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    `replay_scope` names every entity whose `referential` rule at `on_missing: quarantine` reaches, directly or through a chain, an entity already in scope, provided it already quarantined on that entity before the change; a child that is new, or quarantines on it only from now on, holds no orphans and is not named
+
+    Consequence: a parent that comes back brings back the children it held.
+  paths:
+  - src/bloomery/plan/diff.py
+  - src/bloomery/plan/model.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    `replay_scope` is ordered parents first, topologically with ties broken by name; a cycle of `referential` rules has no parent-first order, so it is broken at its first member by name and parent-first order resumes from there
+
+    Consequence: a caller running the scope in order replays a child after its parent's rows are admitted.
+  paths:
+  - src/bloomery/plan/diff.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    A dependent at `on_missing: unknown_member` or `flag` of an entity in `replay_scope` is named in `backfill_scope`; rows bronze no longer holds keep their rewrite or flag; no reserved column keeps the original key, and phase 1 documents the remedy for such a child: re-ingesting its rows into bronze or setting the parent's coverage to warn
+
+    Consequence: children still in bronze's window are re-judged against the returned parent.
+  paths:
+  - src/bloomery/plan/diff.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    Replaying an entity whose routing reads another entity is the documented fix for a late parent, and is safe to run every cycle; bloomery does not schedule it, and the plan carries no field marking a replay as standing
+
+    Consequence: a late parent and a quarantined one recover the same way.
+  paths:
+  - pages/docs/concepts/data-quality.md

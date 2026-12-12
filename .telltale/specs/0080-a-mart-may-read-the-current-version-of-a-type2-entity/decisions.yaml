@@ -1,0 +1,54 @@
+# telltale: the graded decision rows of spec 0080. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 80
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    A mart may declare `reading: current` on its base, and a flatten `via:` in place of `as_of:`, to read only the current version (`valid_to IS NULL`) of an `scd: type2` entity; it is refused on a non-historical entity and beside `as_of:` on one hop, and a type2 base with no reading is refused as before
+
+    Consequence: an author reaches the current version of a history table with one key, and the refusal stays the default.
+  paths:
+  - src/bloomery/spec/marts.py
+  - src/bloomery/marts/flatten.py
+  - tests/unit/test_marts/test_flatten.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    The current reading lowers to `valid_to IS NULL` over the shared `VALID_TO` column — a `WHERE` on the base, a join condition on a flatten hop — from one predicate the silver audits also read; `MartIR` and `MartJoinIR` carry it and `bloomery_ir_version` moves to 25
+
+    Consequence: the mart and the audit cannot disagree about which version is current, and every fingerprint moves once.
+  paths:
+  - src/bloomery/emit/lower/predicates.py
+  - src/bloomery/emit/lower/marts.py
+  - src/bloomery/ir/nodes.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    A mart that reads current versions is materialized whole; declaring it incremental is refused
+
+    Consequence: no partition keeps a version that stopped being current after it was written.
+  paths:
+  - src/bloomery/marts/flatten.py
+  - tests/unit/test_marts/test_flatten.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    `qualify_as_of` gains a `CURRENT` state, and the closure gives a current-read type2 entity its key's grain, so a rollup over a current-reading mart proves as over a type1 entity; this is a new dependency kind and amends Spec 0017 row 3
+
+    Consequence: the mart guard and the closure keep one reading of a type2 hop (Spec 0017 row 4), and rollups over these marts prove.
+  paths:
+  - src/bloomery/semantic/historical.py
+  - src/bloomery/semantic/closure.py
+  - tests/unit/test_semantic/test_closure.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    The `HistoricalFanout` fix text leads with the current reading from phase 2 on — `reading: current` on the base, or on the flatten step's `via:` — and keeps the anchor and the type1 routes after it; phase 1 leaves the text as it stands
+
+    Consequence: the refusal sends an author to the current reading only once a rollup over a current-reading mart proves, never from one refusal into another.
+  paths:
+  - src/bloomery/marts/flatten.py
+  - tests/golden/test_refusal_messages.py

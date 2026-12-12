@@ -1,7 +1,7 @@
 {
   "file_filters": {
     "config": {
-      "include_files": "src/**/*.py,tests/**/*.py,.torve/specs/**/*.yaml"
+      "include_files": "src/**/*.py,tests/**/*.py,.telltale/specs/**/*.yaml"
     }
   }
 }

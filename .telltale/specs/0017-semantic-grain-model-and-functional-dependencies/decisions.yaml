@@ -1,0 +1,183 @@
+# telltale: the graded decision rows of spec 0017. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 17
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    Grain identity is structural, never a display string: a grain is the tuple of its entity determinants, canonicalized and compared structurally, and human-readable names stay available for diagnostics only
+
+    Consequence: Every document downstream compares grains — the rollup proof, the measure's origin, the branch join key — so a string-equality identity here would be re-derived, differently, in four places.
+  paths:
+  - src/bloomery/semantic/nodes.py
+- id: 2
+  grade: LOCKED
+  text: |-
+    Refinement is never implicit: a coarser measure is not moved to a finer grain because a join exists, and any future operation that duplicates a measure must be an explicitly named semantic act with its own design, never a fallback
+
+    Consequence: Shipping at order grain stays unsafe on an order item, and a rollup question whose target is finer than its source is refused as a refinement rather than answered.
+  paths:
+  - src/bloomery/semantic/closure.py
+  - src/bloomery/semantic/nodes.py
+- id: 3
+  grade: LOCKED
+  text: |-
+    `one_to_many` and `many_to_many` contribute no dependency in the preserving direction, and no heuristic ever contributes one; the closure admits only entity keys, declared `many_to_one` and `one_to_one` relationships, as-of-qualified historical hops, a type2 entity read at its current version at its key's grain, and transitive closure over those
+
+    Consequence: A `one_to_many` read inversely is a `many_to_one` and is admitted as one; read in its declared direction it contributes nothing, and the dependency it did not contribute is kept as a blocked edge so a refusal can name it.
+  paths:
+  - src/bloomery/semantic/closure.py
+  - src/bloomery/semantic/nodes.py
+  - src/bloomery/semantic/proof.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    The as-of qualification reuses the historical-fanout guardrail's semantic fact rather than restating it
+
+    Consequence: Two readings of SCD2 validity in one compiler is the divergence this project has paid for before — one body, two callers.
+  paths:
+  - src/bloomery/semantic/historical.py
+  - src/bloomery/marts/flatten.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    The rollup question is directional — a relation over source grain, target grain and context — and is not graph reachability
+
+    Consequence: Undirected reachability would accept an order rolling up to an order item on the strength of an edge existing, which row 2 refuses.
+  paths:
+  - src/bloomery/semantic/closure.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    Closure output carries a derivation per member, not a boolean
+
+    Consequence: A proof tree can be built from the closure and a case can be pinned to a rule, both without asking the closure a second question.
+  paths:
+  - src/bloomery/semantic/nodes.py
+  - src/bloomery/semantic/closure.py
+- id: 7
+  grade: LOCKED
+  text: |-
+    Determinism on the compiler's own terms: sorted tuples, no sets where order can reach output, byte-stable serialization across processes and hash seeds
+
+    Consequence: A sort key over a value a set deduplicated has to be total over that value, or the tie is decided by the hash seed; the blocked-edge tuple was exactly that defect and the determinism guard's corpus now carries the shape that exposes it.
+
+    Checked by `uv run pytest tests/unit/test_determinism_guard.py -q`.
+  paths:
+  - "src/bloomery/semantic/**"
+- id: 8
+  grade: OPEN
+  text: |-
+    Whether the mart's existing grain refusal is re-implemented on this substrate, and when
+
+    Consequence: Observable behaviour and golden diagnostics must survive either way, so this is a sequencing question execution may answer: re-implement early and carry the risk of moving a shipped refusal, or leave the mart check alone until the planner work has exercised the substrate.
+
+    Superseded by row 13.
+  paths:
+  - src/bloomery/marts/flatten.py
+- id: 9
+  grade: LOCKED
+  text: |-
+    The grain model is derived from the project IR, never stored in it: a grain is computed on demand from an entity's declared key and adds no field to any IR node
+
+    Consequence: The IR version does not move, no project fingerprint moves and no golden moves, which is what turns preserve-observable-behaviour from an argument into a diff; verified by compiling every fixture, target and dialect on both sides of the branch — 251 cells, byte-identical.
+  paths:
+  - src/bloomery/semantic/closure.py
+  - src/bloomery/ir/nodes.py
+- id: 10
+  grade: ASSUMED
+  text: |-
+    The as-of fact lives in one function in the semantic package, and the mart guard reads it from there
+
+    Consequence: Anything in this sequence that needs to know whether a historical hop is qualified calls that function; the anchor states it distinguishes are finer than the two sentences the mart needed, which is what a blocked edge carries.
+  paths:
+  - src/bloomery/semantic/historical.py
+  - src/bloomery/marts/flatten.py
+- id: 11
+  grade: LOCKED
+  text: |-
+    A dependency carries the column it was reached *through*, and an ambiguous path is defined over joined column pairs rather than over relationship names
+
+    Consequence: Comparing names alone gets both directions wrong — a billing and a shipping address are both the same dependent column and differ only in the determinant-side column, while one relationship declared in both directions is two names for one meaning: a false refusal and a false proof.
+
+    Superseded by row 19.
+  paths:
+  - src/bloomery/semantic/nodes.py
+- id: 12
+  grade: ASSUMED
+  text: |-
+    Nothing is cached; the dependency set is exposed separately from the closure so a caller with many questions builds the set once without the model holding state
+
+    Consequence: A caller that wants speed builds the set once rather than asking the model to remember.
+  paths:
+  - src/bloomery/semantic/closure.py
+- id: 13
+  grade: ASSUMED
+  text: |-
+    The mart's grain refusal stays on grain-string equality until a planner has exercised this substrate
+
+    Consequence: The only thing the mart path takes from this document is the as-of fact; its grain comparison is untouched, and the unit tier pins the decision as well as the behaviour so a later silent migration is visible.
+  paths:
+  - src/bloomery/marts/flatten.py
+- id: 14
+  grade: ASSUMED
+  text: |-
+    A cardinality-expanding refusal is classified by undirected connectivity over the relationship graph, on the refusal path only
+
+    Consequence: The classification runs after the closure has already refused and can turn one refusal into a better-worded one and nothing else.
+  paths:
+  - src/bloomery/semantic/closure.py
+- id: 15
+  grade: ASSUMED
+  text: |-
+    `many_to_many` names a cardinality this tree does not have — the cardinality enum is `many_to_one`, `one_to_one` and `one_to_many` — so the prose and row 3 describe a member no spec can declare and no IR can carry
+
+    Consequence: Nothing was built for it and their text stands as written: this row is the correction, not an edit to them.
+  paths:
+  - src/bloomery/ir/nodes.py
+  - src/bloomery/semantic/closure.py
+- id: 16
+  grade: LOCKED
+  text: |-
+    A versioned entity's declared key does not identify one of its rows, so it contributes no entity-key dependency, and a rollup *out of* such a grain is refused; a historical row is reached by an anchored hop and by nothing else, which is why the as-of basis determines the whole target row rather than only the joined key — except where a mart reads the entity at its current version (`reading: current`, Spec 0080 row 1), which holds one row per key: the key then identifies that row, and the entity's key grain proves as a type1 entity's does
+
+    Consequence: Without it a versioned entity's key reads as determining every historical column it carries, with an empty derivation, and every rollup built on that is a number computed over however many versions a key happens to have.
+  paths:
+  - src/bloomery/semantic/closure.py
+  - src/bloomery/semantic/nodes.py
+- id: 17
+  grade: ASSUMED
+  text: |-
+    The refusal list gains two members, and one of them is not about history: an anchor supplied for a relation that keeps no versions is its own refusal rather than an unqualified historical path, and a source grain naming a versioned entity is its own refusal too
+
+    Consequence: There is no history to be unqualified about in the first case, and the repair is to drop the anchor rather than to fix it or to declare the entity versioned.
+  paths:
+  - src/bloomery/semantic/nodes.py
+- id: 18
+  grade: ASSUMED
+  text: |-
+    A refusal names only the edges that are holding *this* question, and two anchors for one relationship are refused rather than resolved
+
+    Consequence: A historical refusal is narrowed to the hops the relaxed closure walked and a fan-out refusal to the edges whose removal disconnects the two grains, with the full candidate set as the fallback where two parallel edges are jointly the reason and neither is individually critical.
+  paths:
+  - src/bloomery/semantic/closure.py
+  - src/bloomery/semantic/nodes.py
+- id: 19
+  grade: LOCKED
+  text: |-
+    A dependency carries the whole hop it crossed — the joined column pairs and the instant it read them at — and an ambiguous path is defined over those
+
+    Consequence: One column of the hop cannot tell two relationships joining on overlapping pairs apart, and columns without the instant collapse two hops that join identically and are read as of different dates — a tier as of the order date and a tier as of the ship date are two numbers, and the collapse returned a proof where an ambiguity refusal was owed.
+  paths:
+  - src/bloomery/semantic/nodes.py
+- id: 20
+  grade: LOCKED
+  text: |-
+    The dependency basis has four members, not five: composition is not a basis, because a derivation carries the steps it composed, each with its own basis, and the rule that names a composition is reached from a derivation having more than one step
+
+    Consequence: What row 3 admits is unchanged — transitive closure is still admitted and still proved. What is removed is a spelling with no producer, and the cost of keeping it was concrete: a consumer guard was written against a basis table holding a row nothing could fill, which made one branch of it unreachable and its provenance row a fiction a test could invent back.
+  paths:
+  - src/bloomery/semantic/nodes.py
+  - src/bloomery/semantic/proof.py

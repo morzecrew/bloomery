@@ -60,8 +60,8 @@ mart grain (S-0027/D-2). Flattened into the mart it is duplicated once per
 measures, or serve it from a mart at grain 'order'
 ```
 
-The `S-NNNN/D-n` citations point at the design decision behind the rule, a row in
-that document's `decisions.yaml` under `.torve/specs/`; `torve spec show S-NNNN/D-n`
+The `S-NNNN/D-n` citations point at the design decision behind the rule, row `n` in
+the `decisions.yaml` of spec `NNNN` under `.telltale/specs/`; `telltale show NNNN n`
 prints it. The code, the tests and these messages are the account of what bloomery
 does; the row is where the decision came from.
 

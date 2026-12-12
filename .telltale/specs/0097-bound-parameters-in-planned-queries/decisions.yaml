@@ -1,0 +1,72 @@
+# telltale: the graded decision rows of spec 0097. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 97
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    `Planner.plan` takes `paramstyle`, one of PEP 249's `qmark`, `numeric`, `named`, `format` and `pyformat`, or `None`. `None` is the default and renders request literals inline as today; any style binds them
+
+    Consequence: A runtime on a binding driver names the driver's style and executes the plan with its parameters; every caller that executes `plan.sql` alone is unchanged.
+  paths:
+  - src/bloomery/planner/metricflow_planner.py
+  - src/bloomery/planner/__init__.py
+  - tests/unit/test_planner/test_metricflow_planner.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    `QueryPlan.params` is a tuple of `(name, value)` pairs in placeholder order, empty when nothing is bound; names are `p1`, `p2`, … by order of occurrence in the text
+
+    Consequence: A positional style takes the values in order and a named style takes `dict(plan.params)`; `explain --format json` shows them, since it dumps every field.
+  paths:
+  - src/bloomery/planner/result.py
+  - tests/unit/test_planner/test_result.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    What binds is every value of a request `Predicate` and of the `RowPolicy`, one placeholder per value; a LIKE pattern binds whole with `ESCAPE '\'` kept in the text. A metric's spec `filter:` and `LIMIT` stay text
+
+    Consequence: No request value reaches the plan text, so two requests differing only in values plan alike, and a caller's `%` or quote never meets the driver's parser.
+  paths:
+  - src/bloomery/planner/filters.py
+  - tests/unit/test_planner/test_filters.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    A bound value is a Python value of the dimension's logical type, checked by the literal renderer's own rules: `datetime.date` for a date, a naive `datetime` for a timestamp, a zoned one converted to its UTC wall clock, `Decimal` for a decimal, `int`, `bool` or `str` otherwise
+
+    Consequence: The driver types each bind as the column it is compared to, and a value the literal renderer refuses is refused bound too.
+  paths:
+  - src/bloomery/planner/filters.py
+  - tests/execution/test_planner_binds.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    Binds travel through MetricFlow's where-constraints as opaque markers that no spec name can take, and the planner spells each as its placeholder in the rendered SQL, read with the dialect's tokenizer, so only an unquoted marker is a bind and a quoted literal that spells one stays text. Under `format` and `pyformat` every `%` in the text is doubled
+
+    Consequence: The bind mechanism needs nothing from MetricFlow, and a psycopg-style driver reads a metric filter's `%` or a modulo in a measure as the character it is.
+  paths:
+  - src/bloomery/planner/filters.py
+  - src/bloomery/planner/metricflow_planner.py
+  - src/bloomery/planner/compose.py
+  - tests/unit/test_planner/test_binds.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    `QueryPlan.fingerprint` identifies the query including its bound values: `sha256` over the text and the params in a canonical encoding under binds, `sha256(sql)` inline. `QueryPlan.shape` is `sha256(sql)` alone, equal for requests that differ only in bound values
+
+    Consequence: A result cache keyed on `fingerprint` with the data's freshness, as the planner how-to documents, never serves one filter's rows for another; a runtime keys a prepared statement or a plan cache on `shape`; inline, both are today's fingerprint.
+  paths:
+  - src/bloomery/planner/metricflow_planner.py
+  - src/bloomery/planner/result.py
+  - tests/unit/test_planner/test_binds.py
+- id: 7
+  grade: ASSUMED
+  text: |-
+    On PostgreSQL through psycopg (`pyformat`) and on Trino through its client (`qmark`), every planner bind request returns DuckDB's inline rows, bound and inline, dates, timestamps and decimals included, checked by an engine differential
+
+    Consequence: row 4's typed values are evidence on the two server engines the tier runs, and Q-1 is settled by the same run.
+  paths:
+  - tests/engines/test_planner_binds_differential.py

@@ -1,0 +1,136 @@
+# telltale: the graded decision rows of spec 0011. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 11
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    Retrieval semantics ship as their own spec kind, loaded by a `retrieval_version` key in `_KIND_KEYS`, never as optional keys on the entity model
+
+    Consequence: A project that declares no retrieval document is untouched by the whole design, and a target that cannot serve retrieval refuses the kind wholesale rather than ignoring keys it does not understand.
+  paths:
+  - "src/bloomery/spec/**"
+- id: 2
+  grade: LOCKED
+  text: |-
+    bloomery never computes, reads or validates an embedding value, and never resolves an encoder model identity against a provider; encoder identities are opaque strings compared for equality
+
+    Consequence: A typo in a model name is caught by comparing a field's declared producer against its space's, and never by a lookup; a future change that verifies a model name against a provider is the erosion this row exists to halt.
+  paths:
+  - "src/bloomery/spec/**"
+  - "src/bloomery/guardrails/**"
+- id: 3
+  grade: LOCKED
+  text: |-
+    A vector's scalar type is a type name and its dimension an int; no float value enters the IR or any emission path, and this design takes no exemption from the float ban
+
+    Consequence: The vector logical type carries a string and an int and nothing else, so no float literal is ever parsed, stored or rendered, and the existing determinism and no-float tests keep passing unchanged.
+  paths:
+  - "src/bloomery/typing/**"
+  - "src/bloomery/ir/**"
+- id: 4
+  grade: LOCKED
+  text: |-
+    A declared vector dimension requires a new `LogicalType` member, and a vector accepts no transform - its input domain is empty in every transform spec
+
+    Consequence: The cost is six sites and cannot be avoided by choosing the other shape, because the union has no array member either; admitting a transform over a vector would put float arithmetic inside a lowered expression, which is exactly what the ban stops.
+  paths:
+  - "src/bloomery/typing/**"
+  - "src/bloomery/spec/**"
+  - "src/bloomery/transforms/**"
+  - "src/bloomery/dialects/**"
+- id: 5
+  grade: LOCKED
+  text: |-
+    Fusion is reciprocal rank fusion only in the first version of the kind
+
+    Consequence: A profile declaring any other fusion method is refused by the grammar rather than by a guardrail, and weighted fusion reopens only with a portable normalization contract.
+  paths:
+  - "src/bloomery/spec/**"
+- id: 6
+  grade: ASSUMED
+  text: |-
+    The retrieval manifest is emitted by a target of its own, not alongside another target's artifacts
+
+    Consequence: A project's retrieval contract is independent of which analytical framework it compiles for, at the cost of a target enum member that names an artifact rather than a consumer.
+  paths:
+  - src/bloomery/compile.py
+  - "src/bloomery/emit/**"
+- id: 7
+  grade: ASSUMED
+  text: |-
+    The manifest inlines each profile's space fully rather than referencing it by name
+
+    Consequence: The manifest is larger and repeats a space shared by several profiles, and in exchange it is readable by a consumer that has no access to the spec tree.
+  paths:
+  - "src/bloomery/emit/**"
+- id: 8
+  grade: ASSUMED
+  text: |-
+    Retrieval grain is strict key equality against the corpus relation's key, the rule already applied to measures
+
+    Consequence: A mart at document grain carrying chunk embeddings is refused rather than emitted, and the rule can be restated on the semantic grain vocabulary when that lands rather than waiting for it.
+  paths:
+  - src/bloomery/guardrails/grain.py
+- id: 9
+  grade: ASSUMED
+  text: |-
+    Six statable guardrails, not the source proposal's ten - the projection rule folds into the grain rule, the hybrid-needs-both-sides rule becomes a grammar requirement, and the searchable-is-not-filterable rule is a design rule honoured by requiring two declarations
+
+    Consequence: A reader of the source proposal will look for four rules that are not here and has to be told where they went; in exchange each remaining rule has one refusal message and one test.
+  paths:
+  - "src/bloomery/guardrails/**"
+  - "src/bloomery/spec/**"
+- id: 10
+  grade: LOCKED
+  text: |-
+    A vendor-oriented vector emitter is `register_emitter`, out of tree, and stays there until it has an artifact contract someone has run; no vector-database member of the target enum
+
+    Consequence: The capability is available to anyone who wants it without core carrying a vendor's name or its compatibility promise.
+  paths:
+  - src/bloomery/compile.py
+  - src/bloomery/emit/__init__.py
+- id: 11
+  grade: ASSUMED
+  text: |-
+    A vector field may be declared on an entity as well as on a mart. `vector(<scalar>, <dimensions>)` is in the `TYPE_STRING_PATTERN` that every entity `Field.type` reads, and a profile's `CorpusRelation` names either a `mart` or an `entity`. On an entity, a vector arrives as a step's declared output.
+
+    Consequence: Confining it to marts keeps the new type out of the mapping and transform paths entirely, which is most of the type-system cost; allowing it on entities means an embedding produced by a step can be declared where it is produced.
+  paths:
+  - src/bloomery/spec/entity.py
+  - src/bloomery/spec/marts.py
+- id: 12
+  grade: ASSUMED
+  text: |-
+    `distance` is a property of the semantic space: `SemanticSpace.distance` is one of `cosine`, `dot` or `l2`, `RetrievalProfile` has no distance field, and every field claiming one space is scored the same way.
+
+    Consequence: Putting it on the space is the easier position to relax later, since moving a field from the space to the profile is additive and the reverse is not.
+  paths:
+  - "src/bloomery/spec/**"
+- id: 13
+  grade: ASSUMED
+  text: |-
+    Runtime-evidence intake is excluded from this design: no null-rate, freshness or other measured-input rule ships under a retrieval heading
+
+    Consequence: The evidence module gains nothing from this design, and a future intake surface is priced and scoped as the general feature it is.
+  paths:
+  - src/bloomery/evidence.py
+- id: 14
+  grade: ASSUMED
+  text: |-
+    The retrieval kind carries the same spec-YAML promise as every kind from its first release, with no pre-adoption carve-out: `retrieval_version` is `1`, changes within it are additive, as phase 4's `fusion.k`, `fusion.depth` and `analyser` were, and a breaking change mints `retrieval_version: 2`, per Spec 0042 row 23.
+
+    Consequence: a retrieval spec written against 0.3.0 keeps compiling under the same promise as every other kind, the two refusals the stability page names included.
+  paths:
+  - src/bloomery/spec/retrieval.py
+  - pages/docs/reference/stability.md
+- id: 15
+  grade: ASSUMED
+  text: |-
+    **row 1's retrieval semantics are how a corpus is embedded, indexed and ranked**: semantic spaces, vector fields, retrieval profiles, their lexical fields and analysers. The names a person uses for a field or a metric, its description, label and synonyms (Spec 0094), are annotations rather than retrieval semantics: a field's are keys on the entity model's `Field`, and a metric's on `Metric` in the metric set. row 1's text stands
+
+    Consequence: A field may carry `synonyms:` beside its `description:` and `label:` without a retrieval document, and a project that declares no retrieval kind is still untouched by Spec 0011. A synonym list is never an input to a retrieval profile's lexical side, which reads the corpus's fields.
+  paths:
+  - src/bloomery/spec/entity.py

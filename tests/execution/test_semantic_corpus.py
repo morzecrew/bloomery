@@ -146,26 +146,32 @@ def test_bloomery_does_what_the_case_says(case: Case, expectation: Expectation) 
     )
 
 
-SPECS = REPO / ".torve" / "specs"
+SPECS = REPO / ".telltale" / "specs"
 
 
 def _decision_table(number: str) -> frozenset[str] | None:
-    """The decision ids document ``S-number`` declares, or ``None`` when no
-    such document is in the corpus. Every document — live or landed — is in
-    `.torve/specs/`, so nothing here reads history."""
-    path = SPECS / f"S-{number}" / "decisions.yaml"
-    if not path.is_file():
+    """The row ids spec ``number`` declares, or ``None`` when no such spec
+    is in the corpus. Every spec — live or landed — is in
+    `.telltale/specs/`, so nothing here reads history."""
+    paths = list(SPECS.glob(f"{number}-*/decisions.yaml"))
+    if not paths:
         return None
-    return frozenset(re.findall(r"^  - id: (D-\d+)$", path.read_text(encoding="utf-8"), re.M))
+    (path,) = paths
+    return frozenset(re.findall(r"^- id: (\S+)$", path.read_text(encoding="utf-8"), re.M))
 
 
 def _landed() -> set[str]:
-    """The document numbers whose implementation is complete: the corpus's
-    word for what retirement used to say."""
+    """The spec numbers declared finished, complete or superseded: the
+    corpus's word for what retirement used to say. A spec's status is the
+    first ``- **Status:**`` line of its ``design.md``, the header's."""
     return {
-        path.parent.name[2:]
-        for path in SPECS.glob("S-*/document.yaml")
-        if re.search(r"^implementation: complete$", path.read_text(encoding="utf-8"), re.M)
+        path.parent.name[:4]
+        for path in SPECS.glob("*/design.md")
+        if re.search(
+            r"^- \*\*Status:\*\* (✅ Complete|⛔ Superseded)",
+            path.read_text(encoding="utf-8"),
+            re.M,
+        )
     }
 
 
@@ -206,9 +212,9 @@ def test_every_cited_rule_names_a_decision_that_exists() -> None:
             if declared is None:
                 missing.append(f"{expectation.rule} ({case.name}/{expectation.name})")
                 continue
-            assert f"D-{decision}" in declared, (
-                f"{case.name}/{expectation.name} cites {expectation.rule}, and S-"
-                f"{number} declares no decision D-{decision}"
+            assert decision in declared, (
+                f"{case.name}/{expectation.name} cites {expectation.rule}, and spec "
+                f"{number} declares no row {decision}"
             )
 
     assert not missing, f"no document in the corpus for {missing}"

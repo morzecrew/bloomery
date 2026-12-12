@@ -1,0 +1,64 @@
+# telltale: the graded decision rows of spec 0015. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 15
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    `RedshiftDialect` does not subclass `PostgresDialect`. It may share helper functions; it may not inherit rewrites
+
+    Consequence: Subclassing makes every PostgreSQL rewrite silently legal here — `pg_input_is_valid`, the `JSONB` lowering, `regexp_substr`'s argument order, the reserved-word list — and each one is a plausible-looking spelling that Redshift either rejects or reads differently.
+  paths:
+  - src/bloomery/dialects/redshift.py
+- id: 2
+  grade: LOCKED
+  text: |-
+    A green Floci or LocalStack run proves PostgreSQL accepted the query, and the test name says so — the lane carries a surrogate marker and never claims the engine
+
+    Consequence: Here the surrogate is not merely a different implementation, it is the engine bloomery already ships a port for, so a test named for the engine could be passing entirely on the PostgreSQL scaffold.
+  paths:
+  - tests/engines/test_redshift_surrogate.py
+- id: 3
+  grade: LOCKED
+  text: |-
+    Fixtures are split into `postgres-compatible` and `redshift-native`, and the native class never runs on the surrogate
+
+    Consequence: Without the split, the surrogate lane's coverage number silently includes cases it cannot speak to — which is how a partial lane comes to be read as a full one.
+  paths:
+  - tests/support/redshift.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    `SUPER` and PartiQL replace the `JSONB` lowering rather than being layered over it
+
+    Consequence: They are different data models, not different spellings, and a translation layer that mostly works is worse than a port that refuses `variant` until it is built.
+  paths:
+  - src/bloomery/dialects/redshift.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    LocalStack is optional while bloomery remains a pure compiler
+
+    Consequence: It emulates control-plane and Data API surfaces bloomery does not touch, so no lane is blocked on it.
+  paths:
+  - tests/support/redshift.py
+  - tests/engines/test_redshift_surrogate.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    The Redshift port does not declare `DialectFeature.ARRAY`: Redshift has no array column type, so `_quality_flags` and `failed_rules` take the delimited-string fallback.
+
+    Consequence: `_quality_flags` lowers to a delimited string without it — a supported path, but one that changes emitted artifacts and the reject table's shape.
+  paths:
+  - src/bloomery/dialects/redshift.py
+- id: 7
+  grade: ASSUMED
+  text: |-
+    The Redshift port shares exactly two helpers with PostgreSQL, imported by name and not through inheritance: `zoneless_parse` and `ends_with_as_right`. Every other PostgreSQL rewrite was audited and rejected, and `RedshiftDialect` subclasses `SQLGlotDialect`, not `PostgresDialect`.
+
+    Consequence: row 1 forbids inheritance and permits sharing, and the boundary between them is exactly where this port will be tempted back.
+  paths:
+  - src/bloomery/dialects/redshift.py
+  - src/bloomery/dialects/postgres.py

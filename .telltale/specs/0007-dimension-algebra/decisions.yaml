@@ -1,0 +1,81 @@
+# telltale: the graded decision rows of spec 0007. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 7
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    Every relation is declared, never inferred — not from column names, not from cardinality, not from the data. One `GROUP BY` would answer `determines:` exactly, and from a single load of a source that has no counterexample yet; an inference cannot be told from a declaration once written down
+
+    Consequence: A relation has exactly the standing of a declared `many_to_one`: the compiler reads what an author wrote and never looks at a row, so nothing in the closure or the spec models may consult data or guess from a name.
+  paths:
+  - src/bloomery/spec/entity.py
+  - src/bloomery/spec/catalog.py
+  - src/bloomery/semantic/closure.py
+- id: 2
+  grade: LOCKED
+  text: |-
+    A fact with no consumer is not added. Each of the three relations is listed with the rule or surface that reads it, and one that loses its consumer during execution is dropped rather than landed
+
+    Consequence: A vocabulary that outruns its rules is a spec surface nobody can be refused by, which is a promise the compiler does not keep; a relation reaching the spec models without its rule reaching `RULES` is the shape this forbids.
+  paths:
+  - src/bloomery/semantic/proof.py
+- id: 3
+  grade: LOCKED
+  text: |-
+    A dimension is not an entity. Modelling `city` and `state` as entities with a declared `many_to_one` would reuse R002 exactly and is rejected: it taxes a two-column fact with a grain, a key and a mapping, and it puts every hierarchy level into the lineage graph as a node nobody builds
+
+    Consequence: The column-to-column determination needs its own fact and its own closure; the entity-keyed machinery is not extended to carry it, and a project with a five-level geography gains no entities.
+  paths:
+  - src/bloomery/spec/entity.py
+  - src/bloomery/semantic/closure.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    Determination is a lattice, not a list. A column may determine several others independently, and `postcode` determining both `state` and `delivery_zone` is the ordinary case rather than the exotic one
+
+    Consequence: `determines:` is a set of names on the determinant and is transitively closed by the compiler; departing means an ordered-levels spelling, which is smaller, cannot express a lattice, and restates the same fact on every mart that carries the columns.
+  paths:
+  - src/bloomery/spec/entity.py
+  - src/bloomery/spec/catalog.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    `role_of:` generalizes `DateRoleStep` rather than replacing it. A date's roles expand into buckets, which is a date-specific elaboration, so the two coexist
+
+    Consequence: Existing projects with `flatten: [{date: …, role: …}]` compile unchanged and the general role is additive beside them; departing means absorbing dates into the general vocabulary, which touches every existing project.
+  paths:
+  - src/bloomery/spec/marts.py
+  - src/bloomery/ir/nodes.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    `determines:` lives on the entity model's `Field`, is declared on the determinant and names only that entity's own fields. `Entity._determination_is_declared_and_acyclic` refuses a dangling name or a cycle. The catalog's `CanonicalField` carries no determination.
+
+    Consequence: The placement decides where the parse, the cycle refusal and the transitive closure live, and whether a determination is stated once per catalog field or once per entity that maps it.
+  paths:
+  - src/bloomery/spec/entity.py
+  - src/bloomery/spec/catalog.py
+- id: 7
+  grade: ASSUMED
+  text: |-
+    R020 proves more and refuses nothing. `_coarsening` adds a determination premise only when every dropped dimension determines, through the declared closure, at least one kept dimension, and returns `None` otherwise, so a rollup that is not a coarsening gets the answer it had before R020 existed.
+
+    Consequence: The strict reading is a new refusal against projects that compile today; the permissive reading changes no existing verdict and only adds a proof where a determinant exists.
+  paths:
+  - src/bloomery/semantic/proof.py
+  - src/bloomery/semantic/rollup.py
+- id: 8
+  grade: ASSUMED
+  text: |-
+    `same_as:` is not built. Within one project, two `role_of:` steps already say that two roles share a value set, and R021 reads them through `prove_comparable`. Across projects the relation has no consumer until a reference is emitted over the boundary, so it is retired rather than pending.
+
+    Consequence: Phase 3 exists only if this resolves that the relation is needed; resolving it the other way retires the relation and the document can complete on the first two phases.
+  paths:
+  - src/bloomery/spec/marts.py
+- id: 9
+  grade: ASSUMED
+  text: |-
+    A metric filter may compare its dimension to another dimension column of the same mart — `column:` in place of `values:`, with `=` or `!=` only — and that predicate is R021's surface exactly as the rule states it: the two columns must be declared roles of the same member of one dimension, the same `(dimension, member)` pair (`billing_region` and `shipping_region` both `role_of: address` on `region`), or the filter is refused with the rule's own remediation. Two members of one dimension — `address.city` against `address.region` — are not comparable and are refused the same way. Measures, literals and the structural join a via-step emits are not the rule's business.

@@ -1,0 +1,50 @@
+# telltale: the audit log of spec 0056: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 56
+phase: 0
+entries:
+- n: 1
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:52Z"
+  attempt: 1
+  claim: |-
+    The branch only repoints the corpus test's lookup of a cited row from `.torve/specs/S-NNNN/decisions.yaml` to `.telltale/specs/NNNN-*/decisions.yaml`, and of a finished spec to its header status (Spec 0098 row 2); the cases, their outcomes and their rule IDs are unchanged, and the lookup still fails when a cited row is missing. Any other file it governs that the branch touched is a deleted torve-rendered `AGENTS.md` (Spec 0098 row 7).
+  evidence: |-
+    `uv run pytest tests/execution/test_semantic_corpus.py -q -p no:randomly` 39 passed, 1 skipped
+  action: decided
+- n: 2
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:52Z"
+  attempt: 1
+  claim: |-
+    The branch only repoints the corpus test's lookup of a cited row from `.torve/specs/S-NNNN/decisions.yaml` to `.telltale/specs/NNNN-*/decisions.yaml`, and of a finished spec to its header status (Spec 0098 row 2); the cases, their outcomes and their rule IDs are unchanged, and the lookup still fails when a cited row is missing. Any other file it governs that the branch touched is a deleted torve-rendered `AGENTS.md` (Spec 0098 row 7).
+  evidence: |-
+    `uv run pytest tests/execution/test_semantic_corpus.py -q -p no:randomly` 39 passed, 1 skipped
+  action: decided
+- n: 3
+  decision: 8
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:52Z"
+  attempt: 1
+  claim: |-
+    The branch changes one sentence of `tests/fixtures/semantic_corpus/README.md` to look a cited row up under `.telltale/specs/` instead of `.torve/specs/` (Spec 0098 row 2); no case, data or expectation changed, so the row holds. Any other file it governs that the branch touched is a deleted torve-rendered `AGENTS.md` (Spec 0098 row 7).
+  evidence: |-
+    `git diff --name-only origin/main -- tests/fixtures | grep -v AGENTS.md` tests/fixtures/semantic_corpus/README.md
+  action: decided
+- n: 4
+  decision: 12
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:52Z"
+  attempt: 1
+  claim: |-
+    The branch changes one sentence of `tests/fixtures/semantic_corpus/README.md` to look a cited row up under `.telltale/specs/` instead of `.torve/specs/` (Spec 0098 row 2); no case, data or expectation changed, so the row holds. Any other file it governs that the branch touched is a deleted torve-rendered `AGENTS.md` (Spec 0098 row 7).
+  evidence: |-
+    `git diff --name-only origin/main -- tests/fixtures | grep -v AGENTS.md` tests/fixtures/semantic_corpus/README.md
+  action: decided

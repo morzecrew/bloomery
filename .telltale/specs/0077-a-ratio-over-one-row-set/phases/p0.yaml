@@ -1,0 +1,50 @@
+# telltale: the audit log of spec 0077: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 77
+phase: 0
+entries:
+- n: 1
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:53Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`tests/fixtures/semantic_corpus/008-ratio-rollup/`, `tests/fixtures/semantic_corpus/008-ratio-rollup/bloomery/declared/`, `tests/fixtures/semantic_corpus/008-ratio-rollup/bloomery/naive/` and 3 more; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'src/bloomery/emit/cube/__init__.py' 'src/bloomery/ir/nodes.py' 'src/bloomery/semantic/additivity.py' 'src/bloomery/spec/quality.py' 'tests/fixtures/semantic_corpus/008-ratio-rollup/**' 'tests/fixtures/semantic_corpus/009-null-denominator/**' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 2
+  decision: 13
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:53Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`tests/fixtures/semantic_corpus/008-ratio-rollup/`, `tests/fixtures/semantic_corpus/008-ratio-rollup/bloomery/declared/`, `tests/fixtures/semantic_corpus/008-ratio-rollup/bloomery/naive/` and 3 more; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'src/bloomery/emit/cube/__init__.py' 'src/bloomery/ir/nodes.py' 'src/bloomery/semantic/additivity.py' 'src/bloomery/spec/quality.py' 'tests/fixtures/semantic_corpus/008-ratio-rollup/**' 'tests/fixtures/semantic_corpus/009-null-denominator/**' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 3
+  decision: 14
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:53Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`tests/fixtures/semantic_corpus/008-ratio-rollup/`, `tests/fixtures/semantic_corpus/008-ratio-rollup/bloomery/declared/`, `tests/fixtures/semantic_corpus/008-ratio-rollup/bloomery/naive/` and 3 more; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'src/bloomery/emit/cube/__init__.py' 'src/bloomery/ir/nodes.py' 'src/bloomery/semantic/additivity.py' 'src/bloomery/spec/quality.py' 'tests/fixtures/semantic_corpus/008-ratio-rollup/**' 'tests/fixtures/semantic_corpus/009-null-denominator/**' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 4
+  decision: 16
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:53Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`tests/fixtures/semantic_corpus/008-ratio-rollup/`, `tests/fixtures/semantic_corpus/008-ratio-rollup/bloomery/declared/`, `tests/fixtures/semantic_corpus/008-ratio-rollup/bloomery/naive/` and 3 more; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'src/bloomery/emit/cube/__init__.py' 'src/bloomery/ir/nodes.py' 'src/bloomery/semantic/additivity.py' 'src/bloomery/spec/quality.py' 'tests/fixtures/semantic_corpus/008-ratio-rollup/**' 'tests/fixtures/semantic_corpus/009-null-denominator/**' | grep -vc AGENTS.md` 0
+  action: decided

@@ -1,0 +1,58 @@
+# telltale: the graded decision rows of spec 0057. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 57
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    **P1 requires no dbt, no SQLMesh, no credentials, no network and no emission.** It is what makes the command usable in pre-commit and on an untrusted CI runner, and every one of those dependencies is easy to acquire accidentally and hard to remove afterwards. The compiler is already pure under Spec 0020; this keeps the command honest to that.
+  paths:
+  - src/bloomery/evidence.py
+  - src/bloomery/semantic/rollup.py
+- id: 2
+  grade: LOCKED
+  text: |-
+    **Only `Declared`, `Derived` and narrowly specified `ImportedVerified` facts close a proof obligation.** `InferredHeuristic` produces advisories and never acceptance. This is Spec 0005 row 1 restated at the import boundary, which is the one place where relaxing it would be most tempting and least visible — a foreign artifact is exactly where a guessed default enters wearing a fact's clothes.
+  paths:
+  - src/bloomery/cli/__init__.py
+- id: 3
+  grade: LOCKED
+  text: |-
+    **No importer converts absence into a guessed default that strengthens semantics.** The dangerous direction is specific: a missing additivity becoming `Additive`, a missing grain becoming the entity's. Silence in a foreign artifact means unknown, and unknown is not safe.
+  paths:
+  - src/bloomery/errors.py
+  - src/bloomery/imports.py
+- id: 4
+  grade: LOCKED
+  text: |-
+    **A conflict between an imported and a declared fact refuses, naming both provenances.** Neither side wins by default — "declared is more true" is the rule that looks obvious and quietly overwrites a mechanically verified fact with an authored guess. A contradiction is a finding about the model, not a merge to resolve.
+  paths:
+  - tests/unit/test_cli.py
+  - tests/unit/test_imports.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    **Counts report surfaces actually checked, never totals that imply unproven coverage.** A green `check` must not read as "every future query is safe", which is precisely what a large round number invites. Not `LOCKED` because the right *set* of categories is a presentation question execution may adjust.
+  paths:
+  - src/bloomery/evidence.py
+  - tests/unit/test_cli.py
+  - tests/unit/test_evidence.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    **Machine-readable output is mandatory and its refusal codes align with Spec 0005's rule IDs.** One vocabulary for the CLI, the proof IR and the corpus, or the three drift and CI asserts on the weakest of them.
+  paths:
+  - tests/unit/test_cli.py
+- id: 7
+  grade: ASSUMED
+  text: |-
+    `check` is a separate command, not an exit contract added to `resolve`. Both commands read `stage_reached` from one `SpecEvidence` through `_evidence_exit`, so their exit codes cannot disagree. `check` prints checked-surface counts and refusals; `resolve` prints reachability and open decisions.
+  paths:
+  - src/bloomery/cli/__init__.py
+  - src/bloomery/cli/render.py
+- id: 8
+  grade: ASSUMED
+  text: |-
+    `bloomery check` prints no "obligations proven" line, no total and no percentage, because no project declares a request to prove against and the count would have no denominator. It prints one count for each surface in `CHECKED_SURFACES`, or says the counts are unavailable when no IR was built.

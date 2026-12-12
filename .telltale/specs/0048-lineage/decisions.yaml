@@ -1,0 +1,86 @@
+# telltale: the graded decision rows of spec 0048. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 48
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    **`lineage()` returns the reachable sub-DAG, never enumerated paths.** Path count is exponential in graph width; sub-DAG size is bounded by the graph, which is what makes the return type's size predictable from an input the caller already holds. A caller wanting paths enumerates them from the sub-DAG under its own budget. Consequence: the common "show me the chain" rendering is the caller's fold over the sub-DAG rather than a library product, and any future path API must carry a budget parameter rather than inheriting this one's silence.
+  paths:
+  - src/bloomery/cli/render.py
+- id: 2
+  grade: LOCKED
+  text: |-
+    **`Graph`, `Edge`, `Lineage` and `Direction` join `bloomery.__all__`, and `Resolution` gains `graph` with no default.** A traversal returning a sub-DAG is unusable if its return type is private, and `Node`/`NodeKind` are already public — the surface is being completed. No default on the field because a `Resolution` without its graph is not a state this design wants representable. Consequence: both types are bound by `stability.md`'s SemVer rule from this point, and hand-constructed `Resolution`s in tests break loudly rather than silently carrying an empty graph.
+  paths:
+  - src/bloomery/resolve/resolution.py
+  - tests/unit/test_resolve/test_graph.py
+- id: 3
+  grade: LOCKED
+  text: |-
+    **`truncated` is set iff `max_depth` cut the walk short, and `max_depth` defaults to `None`.** A partial answer that cannot say it is partial is the failure Spec 0039 row 5 names; defaulting to unbounded means the flag can only be `True` when the caller asked for a bound, so no default path can produce a silent partial.
+  paths:
+  - src/bloomery/resolve/graph.py
+  - src/bloomery/resolve/reach.py
+  - src/bloomery/resolve/resolution.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    `Direction.BOTH` returns one merged `Lineage`. Its nodes and edges are the union of the upstream and downstream walks, never the subgraph induced on that union, and `truncated` is true if either walk was cut. `BOTH` shipped in P2, after the renderer.
+- id: 5
+  grade: ASSUMED
+  text: |-
+    **`lineage()` requires an acyclic graph and states it as a precondition rather than checking it.** `resolve()` raises on cycles before anything downstream runs, so every graph reaching this is acyclic; a re-check would be a branch no caller can execute — and this project has already shipped one of those knowingly (see `logs/T-0003.md` (`logs/T-0003.md`) D014). Depart from this if a caller turns up that wants to walk a cyclic graph in order to *see* the cycle.
+- id: 6
+  grade: ASSUMED
+  text: |-
+    **The edge-label vocabulary is closed at eight labels and nine `(label, src kind, dst kind)` triples, read off the builders and pinned by a test keyed on the triple.** The first draft of §5.3 was compiled from the 22 fixtures, and that method cost two entries: `_step_edges` emits `step_input` at three sites and the corpus reaches one, so both `step → step` forms were missing; and `_mapping_edges` labels a Tier 1 `sql_macro` field `step:<ref@version>`, which no fixture declares, so the label itself was missing. Consequence: the corpus is a witness to this table, never its source, and a guard keyed on the label alone is specifically the one that cannot catch a new shape of a label it already knows. Depart if a label turns out to be constructed dynamically anywhere, which would make the closed set a lie rather than a contract.
+  paths:
+  - src/bloomery/resolve/graph.py
+  - tests/unit/test_resolve/test_edge_vocabulary.py
+  - tests/unit/test_resolve/test_lineage.py
+- id: 7
+  grade: ASSUMED
+  text: |-
+    **`_field_provenance` stays as it is, and a test pins that it agrees with the graph.** Measured: 146 entries, 0 mismatches. Unifying them is right and re-decides Spec 0047 row 8 from inside this document, which the corpus's amendment rules forbid. Consequence: two accounts of one fact ship deliberately, with the check that makes the eventual unification a refactor instead of a rediscovery.
+  paths:
+  - tests/unit/test_resolve/test_lineage_agreement.py
+- id: 8
+  grade: ASSUMED
+  text: |-
+    `lineage()` takes a `Node` only. Resolving a string to a node is the CLI's private `_find_node`, which refuses an unknown id with at most five `difflib` near misses and refuses an id that names two nodes by listing both kinds.
+- id: 9
+  grade: ASSUMED
+  text: |-
+    An expression metric draws an `expr` edge, `entity_field -> metric`, from each field of its grain entity that its `expr` names as a column, growing row 6's vocabulary by one label and one triple. The edge is lineage only: `MetricIR.depends_on`, reachability and `plan()` do not read it. A name that is no field of the grain entity draws nothing, and a metric whose grain is an imported entity draws no `expr` edge
+
+    Consequence: `lineage()` walks from an expression metric with no `requires:` to the entity columns its `expr` reads, and from there to bronze. `topo_order`, the IR and every fingerprint are unchanged, since nothing past resolve reads the edges or the order. A field change still does not reach such a metric in `plan().downstream_impact`, which reads `depends_on`.
+  paths:
+  - src/bloomery/resolve/graph.py
+  - tests/unit/test_resolve/test_edge_vocabulary.py
+  - tests/unit/test_resolve/test_lineage.py
+- id: 10
+  grade: ASSUMED
+  text: |-
+    `resolve()` takes the step registry as `steps`, defaulting to the empty one, and the compile pipeline passes it the registry it was handed. Where the registry holds a wired step's manifest, the step draws a `step_output` edge to each column its bound output produces and to no node named after the output; a step input bound to that output reads it whole, from each of those columns; and an expression metric whose grain is that output draws `expr` edges from the produced columns its `expr` names. A step the registry does not hold keeps the wiring-only edges. No label or triple is added
+
+    Consequence: A walk runs through a `sql_model` step: downstream from an input column to the columns the step produces and to the metrics and marts over them, and upstream back again. `bloomery lineage` takes no registry, so it still shows the wiring alone, and so does a caller of `resolve()` that passes none: the step's out-edge goes to the one `entity_field` node named after the output, which stands for the relation it writes rather than for a column of it. Lowering, the IR and every fingerprint are unchanged, since nothing past resolve reads the graph.
+  paths:
+  - src/bloomery/resolve/graph.py
+  - src/bloomery/resolve/resolution.py
+  - src/bloomery/resolve/build.py
+  - tests/unit/test_steps/test_step_lineage.py
+  - pages/docs/reference/api.md
+- id: 11
+  grade: ASSUMED
+  text: |-
+    A metric draws a `filter` edge, `entity_field -> metric`, from each column its `filter:` names, as a clause's `dimension:` or its `column:`, growing row 6's vocabulary by one label and one triple. A name in a filter or in an `expr` that is no field of the grain is read as a column that a `via:` step of a mart carrying the metric flattens in, and draws its edge from the field it is flattened from, where every carrying mart that flattens that name flattens it from the same field. A grain field wins over a flattened name. Both kinds of edge are lineage only, as row 9's are
+
+    Consequence: `lineage()` walks from a filtered metric to the columns that decide which rows count, and from a metric over flattened columns to the related entity's fields and on to bronze; a walk downstream from such a field reaches the metric. `plan().downstream_impact` still reads `depends_on`, so a change to a filter column does not reach the metric there (row 9). Four names still draw nothing: a filter dimension spelled as a canonical that a grain column links, which Spec 0022 row 11 reads through that column; a date role's bucket columns; the generated `has_quality_flags`, which no field holds; and a semi-additive metric's `over:` axis. `topo_order` follows the graph, so a filtered metric now sorts after the columns its filter reads, where it could sort before them. Nothing in the compiler reads `topo_order`, and the IR and every fingerprint are unchanged.
+  paths:
+  - src/bloomery/resolve/graph.py
+  - tests/unit/test_resolve/test_edge_vocabulary.py
+  - tests/unit/test_resolve/test_lineage.py
+  - pages/docs/reference/api.md

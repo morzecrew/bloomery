@@ -1,0 +1,43 @@
+# telltale: the graded decision rows of spec 0082. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 82
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    A metric's own `filter` is admitted into a composed plan: each branch states it as a `Filter` scoped to that metric's measures, and the branch request is unchanged because the manifest already holds the filter; this amends Spec 0055 row 8's "no `filter`" for composed components
+
+    Consequence: a request mixing filtered and unfiltered metrics across marts is planned, and its plan says what each filter restricts.
+  paths:
+  - src/bloomery/planner/coverage.py
+  - src/bloomery/planner/semantic_plan.py
+  - tests/unit/test_planner/test_coverage.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    The composed domain stays the union of branch keys, and a group absent from the filtered metric's branch reads NULL for that metric, with the restriction named per column in the explanation
+
+    Consequence: a reader can tell a NULL that means no rows from a NULL the filter produced.
+  paths:
+  - src/bloomery/planner/compose.py
+  - src/bloomery/planner/explain.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    A request refused because a request filter or the row policy does not reach every branch names the filter and the branches that lack it
+
+    Consequence: the refusal says what to change instead of blaming grains.
+  paths:
+  - src/bloomery/planner/coverage.py
+  - tests/unit/test_planner/test_coverage.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    A `derived:` metric whose inputs carry different restrictions — different own filters, or a filter on one input and none on another — is refused with R019's `operands_disagree` on the single-mart and the composed path alike, naming each input and its restriction
+
+    Consequence: admitting a metric's own filter into a composed plan never lets a derived metric fold two row sets into one number, and a derived metric whose inputs agree composes as they do.
+  paths:
+  - src/bloomery/semantic/additivity.py
+  - src/bloomery/planner/compose.py

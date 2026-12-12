@@ -1,0 +1,165 @@
+# telltale: the graded decision rows of spec 0019. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 19
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    All spec models are Pydantic v2, `extra="forbid"`, `frozen=True`. Unknown keys are hard errors at parse.
+- id: 2
+  grade: ASSUMED
+  text: |-
+    Loaders are pure text-in: `load_catalog(text)`, `load_project(sources: Mapping[str, str])`. No path/file API will be added to the core package — I/O belongs to callers.
+  paths:
+  - src/bloomery/spec/project.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    Every raisable failure derives from `BloomeryError` and carries `source_path`; all error classes are declared in `bloomery/errors.py` so `except BloomeryError` needs one import. Pydantic/yaml exceptions never escape.
+  paths:
+  - src/bloomery/errors.py
+  - src/bloomery/guardrails/quality.py
+  - src/bloomery/spec/common.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    Parse validates shape and grammar only; reference existence (entities, transforms, canonical fields) is deferred to resolve/typecheck. Consequence: a shape-valid spec with dangling references parses fine — callers must run `resolve` to trust it.
+  paths:
+  - src/bloomery/marts/flatten.py
+  - src/bloomery/resolve/refs.py
+  - src/bloomery/spec/__init__.py
+  - src/bloomery/spec/entity.py
+  - src/bloomery/spec/mapping.py
+  - src/bloomery/spec/metrics.py
+  - src/bloomery/spec/quality.py
+  - tests/golden/schema/metrics.json
+  - tests/property/test_schema_agreement.py
+  - tests/unit/test_spec/test_entity.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    PyYAML (`safe_load` + duplicate-key rejection) is added as a runtime dependency.
+  paths:
+  - src/bloomery/spec/common.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    Parse-stage errors are batched per document (all failures reported at once).
+  paths:
+  - src/bloomery/cli/__init__.py
+  - src/bloomery/errors.py
+  - src/bloomery/evidence.py
+  - src/bloomery/guardrails/stage.py
+  - src/bloomery/resolve/build.py
+  - src/bloomery/resolve/refs.py
+  - src/bloomery/spec/common.py
+  - src/bloomery/spec/project.py
+  - src/bloomery/typing/check.py
+  - tests/unit/test_cli.py
+  - tests/unit/test_evidence.py
+  - tests/unit/test_resolve/test_build.py
+  - tests/unit/test_resolve/test_refs.py
+  - tests/unit/test_spec/test_mapping.py
+  - tests/unit/test_spec/test_project.py
+  - tests/unit/test_spec/test_sql_text.py
+- id: 7
+  grade: ASSUMED
+  text: |-
+    `materialization` is explicit-with-derived-default (settles original open question #4); the resolved value is IR-recorded and diffable.
+  paths:
+  - src/bloomery/emit/lower/silver.py
+  - src/bloomery/ir/nodes.py
+  - src/bloomery/marts/flatten.py
+  - src/bloomery/resolve/build.py
+  - src/bloomery/spec/entity.py
+  - tests/unit/test_emit/test_quality_artifacts.py
+  - tests/unit/test_resolve/test_build.py
+  - tests/unit/test_spec/test_entity.py
+- id: 8
+  grade: ASSUMED
+  text: |-
+    Catalog is passed separately from `Project` (vertical-level vs tenant-level), matching spec §8's `compile_project(..., catalog=...)`.
+  paths:
+  - src/bloomery/cli/io.py
+  - src/bloomery/schema.py
+  - src/bloomery/spec/catalog.py
+  - src/bloomery/spec/project.py
+  - tests/property/test_schema_agreement.py
+- id: 9
+  grade: ASSUMED
+  text: |-
+    (Amended for `_bloomery-changes.md`) A fifth spec kind `marts:` joins the four (Spec 0027); `semi_additive` metrics carry a typed `SemiAdditivePolicy` and `non_additive` metrics a `RatioSpec` (Spec 0028 row 5). Spec-layer scope is still shape/grammar only.
+  paths:
+  - src/bloomery/spec/common.py
+  - src/bloomery/spec/marts.py
+  - tests/golden/schema/catalog.json
+  - tests/golden/schema/metrics.json
+  - tests/unit/test_spec/test_metrics.py
+- id: 10
+  grade: ASSUMED
+  text: |-
+    (Amended for `_bloomery-metricflow-pivot.md`) `metric_time` is a reserved dimension/field name, rejected at spec validation with a clear message (Spec 0030 R4). The `Metric` model reserves optional `cumulative:` (window / grain_to_date) and derived-expression forms lowered per Spec 0030's mapping table; both are additive spec surface, parse-validated only.
+  paths:
+  - src/bloomery/errors.py
+  - src/bloomery/guardrails/metrics.py
+  - src/bloomery/spec/common.py
+  - src/bloomery/spec/entity.py
+  - src/bloomery/spec/marts.py
+  - src/bloomery/spec/metrics.py
+  - tests/golden/schema/catalog.json
+  - tests/golden/schema/entity_model.json
+  - tests/golden/schema/marts.json
+  - tests/golden/schema/metrics.json
+  - tests/unit/test_guardrails/test_metrics.py
+  - tests/unit/test_spec/test_metrics.py
+- id: 14
+  grade: ASSUMED
+  text: |-
+    *(2026-08-12)* **An entity or mart name is an identifier, because it reaches the model envelope and nothing there quotes it.** Both were unconstrained — `entities: dict[str, Entity]`, and marts under `MemberName`, which only rejects reserved words. Field names travel a *different* path and were always safe: they reach SQL through SQLGlot, which quotes them and doubles an inner quote, verified by compiling a field named `amt") OR 1=1 --` and reading the escaped identifier back out. A **relation** name also reaches the SQLMesh `MODEL (...)` block, which is Jinja over pre-rendered strings (D4) and quotes nothing, so an entity named `t"; DROP TABLE x --` emitted `name silver.t"; DROP TABLE x --,` into the model definition verbatim. Fixed at the spec layer with `^[a-z][a-z0-9_]*$` rather than by escaping at the envelope, on the same reasoning that pins `StepRef`: a relation name has no business carrying anything but identifier characters, and a pattern refuses at the source path where the author can act on it instead of silently mangling the artifact. Step output bindings were already covered by `RELATION_PATTERN`; metric names do not become relations. Every name in the fixture corpus already matched, so the constraint documents existing practice rather than narrowing it.
+  paths:
+  - src/bloomery/spec/common.py
+  - tests/unit/test_spec/test_relation_names.py
+- id: 15
+  grade: ASSUMED
+  text: |-
+    Spec unions discriminate on their literal `rule` field where one exists, and otherwise through a callable `Discriminator` with `Tag`s (`FieldMapping`, `FlattenStep`). Single-value checks are `AfterValidator`s on `Annotated` aliases (`SqlText`, `MemberName`), cross-field checks are `model_validator(mode="after")`, and pre-coercion hooks appear only where the raw input must be seen
+
+    Consequence: A new spec union picks the member from a tag field or from which key is present, so pydantic reports an error against one member rather than listing every member's failures.
+  paths:
+  - "src/bloomery/spec/*.py"
+- id: 16
+  grade: ASSUMED
+  text: |-
+    A value field's mapping may be `{const: <literal>}`, a fourth shape beside a path, a recipe and a macro. The literal is a boolean, an integer, or a string that may carry a decimal or an ISO date or instant; a float, a non-finite number, a NUL byte and a template brace are refused at parse. It is checked against the field's declared type at the typecheck stage by the rule a metric filter's value is held to, and lowers to `CAST(<literal> AS <type>)`, a temporal in UTC without the ISO `T`. An unquoted YAML date fits only a date or timestamp field, and a string is kept as written, whitespace included. It reads no source path, carries no `transform:` and no `quality:`, gets no implicit `coercible` rule, and draws no lineage edge; a `convert` step that names it as a sibling column reads its literal. A key part may be one too, under row 17
+
+    Consequence: Two marketplaces landing in one merged entity each name their rows, and so does a single mapping, without `_source`, which names a relation and exists only once two mappings feed an entity. Lineage walks upstream from such a field to nothing, which is the truth, rather than to a source column it never reads. A value outside the field's type is refused with the field's path, not cast at run time.
+  paths:
+  - src/bloomery/spec/mapping.py
+  - src/bloomery/resolve/build.py
+  - src/bloomery/resolve/graph.py
+  - src/bloomery/quality/lower.py
+  - src/bloomery/guardrails/quality.py
+  - src/bloomery/guardrails/metrics.py
+  - tests/unit/test_spec/test_mapping_const.py
+  - tests/execution/test_mapping_const.py
+  - tests/golden/schema/mapping.json
+  - pages/docs/reference/spec-schemas.md
+- id: 17
+  grade: ASSUMED
+  text: |-
+    A part of a mapping's `key:` may be `{const: <literal>}`, row 16's shape, typed against the key column's declaration and lowered to the same cast. It reads no source path, takes no `transform:`, contributes no source field to the reject payload or replay, gets no implicit `coercible` rule and draws no lineage edge. A mapping that sets every key column of the entity as a constant is refused at resolve: at least one of them must read a path, and a path read under `key:` for a declared non-key field does not count. A column one mapping reads and another sets as a constant is no Spec 0041 row 33 disagreement: the reading branch's rules join the entity's set, inert on the constant's branch, which reads no sources for the column
+
+    Consequence: Two sources feeding one merged entity can key their rows by a value fixed per mapping, a marketplace beside the source's own id, so ids that overlap across sources land as distinct rows and the collision audit stays silent on them. A quarantined row replays with its constant, since replay re-runs the branch's lowering and the constant reads nothing of the payload.
+  paths:
+  - src/bloomery/spec/mapping.py
+  - src/bloomery/resolve/refs.py
+  - src/bloomery/resolve/build.py
+  - src/bloomery/resolve/graph.py
+  - src/bloomery/quality/lower.py
+  - src/bloomery/guardrails/quality.py
+  - tests/unit/test_spec/test_key_const.py
+  - tests/execution/test_key_const.py
+  - tests/golden/schema/mapping.json
+  - pages/docs/reference/spec-schemas.md
