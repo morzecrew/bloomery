@@ -49,3 +49,10 @@ decisions:
   grade: ASSUMED
   text: |-
     **A reject row whose mapping was removed is unreplayable and ages out by retention.** No new refusal and no migration: the rows describe data the project no longer reads. Documented rather than guarded, because a guard would have to refuse dropping a mapping from an entity that has reject rows, which is a run-time fact the compiler does not have.
+- id: 8
+  grade: LOCKED
+  text: |-
+    Supersedes row 6. The quality mart has a merged form: a merged entity's source label joins every source relation with `+` (`src/bloomery/emit/lower/quality_mart.py`), and `_sole_source` is removed.
+  paths:
+  - src/bloomery/emit/lower/quality_mart.py
+  from: p0#1

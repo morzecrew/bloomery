@@ -128,3 +128,26 @@ decisions:
   grade: ASSUMED
   text: |-
     **Departure (discovery).** The `convert` refusal's `source_path` is `entity_model: entities.<entity>.fields.<column>`, not the mapping path §5.2's illustrative message shows. By emit the transform chain no longer exists: the marker sits in a lowered `ColumnIR.expr`, and the mapping's step index is not recoverable from it. Refusing earlier, where the path *is* known, would contradict D4's `LOCKED` "at **emit**".
+- id: 18
+  grade: LOCKED
+  text: |-
+    Supersedes row 4. `convert` lowers, on every dialect, to a lookup against the catalog's `fx_rates:` relation at the row's own anchor, and raises `UnsupportedByTarget` at emit only when the catalog declares no `fx_rates:`. The transform takes three arguments.
+  paths:
+  - src/bloomery/emit/lower/silver.py
+  - src/bloomery/evidence.py
+  - src/bloomery/resolve/build.py
+  - src/bloomery/transforms/_builtins.py
+  - tests/fixtures/currency_convert_refusal/entity_model.yaml
+  - tests/support/type_conformance.py
+  - tests/unit/test_emit/test_currency_convert.py
+  - tests/unit/test_evidence.py
+  from: p0#1
+- id: 19
+  grade: LOCKED
+  text: |-
+    Supersedes row 6. Phase 2 (as-of join, FX relation) shipped as one construct: `as_of_conditions` in `src/bloomery/emit/lower/predicates.py` is the predicate the mart as-of join (`emit/lower/marts.py`) and the FX rate lookup (`emit/lower/silver.py`) both build.
+  paths:
+  - src/bloomery/emit/lower/predicates.py
+  - src/bloomery/emit/lower/marts.py
+  - src/bloomery/emit/lower/silver.py
+  from: p0#2

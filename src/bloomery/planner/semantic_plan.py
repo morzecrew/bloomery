@@ -595,12 +595,19 @@ def _partition(
     a metric that declares nothing to compute it from" are opposite answers.
     """
 
-    stored = tuple(name for name in requested if name in mart.measures)
+    # A mart may list a ratio or a computed metric among its measures, and
+    # MetricFlow still computes it from its components, so it is stored only
+    # where one aggregate states it (S-0071/D-2).
+    stored = tuple(
+        name
+        for name in requested
+        if name in mart.measures and (name not in metrics or metrics[name].additivity in _STATABLE)
+    )
     outputs: list[tuple[str, str]] = []
     inputs: list[str] = []
 
     for name in requested:
-        if name in mart.measures or name not in metrics:
+        if name in stored or name not in metrics:
             continue
 
         needed = _leaves(name, metrics)

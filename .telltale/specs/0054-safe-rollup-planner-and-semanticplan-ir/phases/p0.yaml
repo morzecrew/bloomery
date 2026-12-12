@@ -29,3 +29,36 @@ entries:
 - n: 3
   at: "2026-12-12T22:27:53Z"
   audit: "6 LOCKED rows: 6 hold, 0 not built, 0 superseded, 0 contradict"
+- n: 4
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided
+- n: 5
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided
+- n: 6
+  decision: 11
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided

@@ -40,3 +40,23 @@ entries:
   at: "2026-12-12T22:27:52Z"
   audit: |-
     6 LOCKED rows: 3 hold, 0 not built, 1 superseded (row 2 by Spec 0080 row 1), 2 contradict (p0#1, p0#2)
+- n: 4
+  decision: 18
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:47Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided
+- n: 5
+  decision: 19
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:47Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided

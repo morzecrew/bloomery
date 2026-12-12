@@ -23,3 +23,25 @@ entries:
 - n: 2
   at: "2026-12-12T22:27:54Z"
   audit: "3 LOCKED rows: 2 hold, 0 not built, 0 superseded, 1 contradict (p0#1)"
+- n: 3
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:49Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided
+- n: 4
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:07:01Z"
+  attempt: 1
+  claim: |-
+    Answers p0#1 in code: _partition counted a computed metric a mart lists among its measures as stored, so build() withheld the plan and plan() raised InvariantViolated. It now counts as stored only a metric one aggregate states, and a listed ratio gets a semantic plan with the same SQL as when it is not listed.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_metricflow_planner.py -q -k ratio_a_mart_lists` 1 passed (1 failed with the fix reverted)
+  action: decided

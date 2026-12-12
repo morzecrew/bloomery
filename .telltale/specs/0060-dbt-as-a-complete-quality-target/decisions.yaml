@@ -103,11 +103,19 @@ decisions:
 - id: 14
   grade: LOCKED
   text: |-
-    The replay macro wraps its three statements in an explicit `BEGIN`/`COMMIT`. `run_query` opens no transaction, and a failure between the entity `MERGE` and the reject stamps leaves a row both admitted and unresolved — double-counted in the quality mart and re-admitted on the next replay. SQLMesh's replay file states the same requirement in prose to a human; the macro has to state it to the engine.
+    The replay macro wraps its three statements in an explicit `BEGIN`/`COMMIT` on every dialect that declares a `begin_transaction` spelling. On one that declares none (Databricks), it opens no transaction and its header says each statement commits on its own. `run_query` opens no transaction, and a failure between the entity `MERGE` and the reject stamps leaves a row both admitted and unresolved: double-counted in the quality mart and re-admitted on the next replay. SQLMesh's replay file states the same requirement in prose to a human, and the macro has to state it to the engine.
   paths:
   - src/bloomery/emit/dbt/__init__.py
   - tests/e2e/test_dbt_quality.py
   - tests/unit/test_emit/test_quality_artifacts.py
+  history:
+  - at: "2026-12-12T23:05:14Z"
+    field: text
+    was: |-
+      The replay macro wraps its three statements in an explicit `BEGIN`/`COMMIT`. `run_query` opens no transaction, and a failure between the entity `MERGE` and the reject stamps leaves a row both admitted and unresolved — double-counted in the quality mart and re-admitted on the next replay. SQLMesh's replay file states the same requirement in prose to a human; the macro has to state it to the engine.
+    why: |-
+      Databricks declares no begin_transaction spelling, so its replay macro opens no transaction and says so in its header
+    from: p0#1
 - id: 15
   grade: ASSUMED
   text: |-

@@ -44,3 +44,17 @@ entries:
 - n: 4
   at: "2026-12-12T22:27:54Z"
   audit: "3 LOCKED rows: 2 hold, 0 not built, 0 superseded, 1 contradict (p0#3)"
+- n: 5
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:07:01Z"
+  attempt: 1
+  claim: |-
+    Answers p0#3 by regenerating the map's keys from the RFC texts at accaa849^: 1872 unique keys in the old citations' own form (RFC 0001, RFC 0001 §5.1, RFC 0015 D-Q1, RFC 0056 D2a), every value the conversion wrote kept; the 76 bare-number duplicates of each RFC key fold into one RFC NNNN key.
+  evidence: "`grep -c \": \" .telltale/archive/identifiers.yaml` 1872"
+  action: decided
+- n: 6
+  at: "2026-12-12T23:07:13Z"
+  note: |-
+    p0#5 evidence miscounted: `grep -c ": " .telltale/archive/identifiers.yaml` gives 1876, because four header comment lines contain ": ". The entries alone: `grep -vc "^#" .telltale/archive/identifiers.yaml` 1872.

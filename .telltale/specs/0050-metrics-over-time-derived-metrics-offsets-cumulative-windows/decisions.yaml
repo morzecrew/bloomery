@@ -41,7 +41,7 @@ decisions:
 - id: 3
   grade: LOCKED
   text: |-
-    **Derived inputs are unioned into `requires_metrics` by the template merge, never written twice by the author.** The DAG, reachability, cycle detection and `depends_on` then need no change at all. The reference checker reads the spec model before the merge and validates the inputs there; both callers use one helper on the spec model, so the set of metrics a derived metric depends on has exactly one definition.
+    **Derived inputs are unioned into `requires_metrics` by the template merge, never written twice by the author.** The DAG, reachability, cycle detection and `depends_on` then need no change at all. The merge reads `DerivedSpec.input_metrics`. The reference checker, which runs before the merge, walks the same `DerivedSpec.inputs` mapping by alias so a refusal names the input it is about.
   paths:
   - src/bloomery/resolve/metrics.py
   - src/bloomery/resolve/refs.py
@@ -49,6 +49,14 @@ decisions:
   - tests/unit/test_resolve/test_metrics.py
   - tests/unit/test_resolve/test_refs.py
   - tests/unit/test_spec/test_metrics.py
+  history:
+  - at: "2026-12-12T23:05:14Z"
+    field: text
+    was: |-
+      **Derived inputs are unioned into `requires_metrics` by the template merge, never written twice by the author.** The DAG, reachability, cycle detection and `depends_on` then need no change at all. The reference checker reads the spec model before the merge and validates the inputs there; both callers use one helper on the spec model, so the set of metrics a derived metric depends on has exactly one definition.
+    why: |-
+      The merge reads DerivedSpec.input_metrics and the reference checker walks DerivedSpec.inputs by alias: two readers of one mapping, not one shared helper
+    from: p0#1
 - id: 4
   grade: ASSUMED
   text: |-
@@ -75,10 +83,27 @@ decisions:
 - id: 6
   grade: LOCKED
   text: |-
-    **A cumulative metric is `additive` and keeps its own measure.** The additivity describes the measure, the window describes the accumulation over time. Declaring it `non_additive` would trip `NonAdditiveWithoutComponents` with nothing to decompose into, which is the guard doing its job on a metric that has misdescribed itself.
+    **A cumulative metric is `additive` or `distinct_count`, and keeps its own measure.** The additivity describes the measure, the window describes the accumulation over time. MetricFlow joins each period to the rows inside its window and aggregates over that join, so a sum accumulates and a distinct count counts the window's distinct values, never a sum of the periods' counts. `semi_additive` is refused beside `cumulative:` (its rule fans the measure out before the window sums it), and a metric with no measure of its own (`ratio`, `non_additive`, or no `agg:`/`expr:`) has nothing to accumulate and is refused as `InvalidMetricShape`.
   paths:
   - src/bloomery/guardrails/metrics.py
   - tests/unit/test_guardrails/test_metrics.py
+  - tests/execution/test_period_over_period.py
+  history:
+  - at: "2026-12-12T23:05:14Z"
+    field: text
+    was: |-
+      **A cumulative metric is `additive` and keeps its own measure.** The additivity describes the measure, the window describes the accumulation over time. Declaring it `non_additive` would trip `NonAdditiveWithoutComponents` with nothing to decompose into, which is the guard doing its job on a metric that has misdescribed itself.
+    why: |-
+      Executed on DuckDB: a cumulative distinct_count counts the distinct values inside each window (2 channels where the days sum to 3), so the code admitting it is right and the row was narrower than the shape
+    from: p0#2
+  - at: "2026-12-12T23:05:14Z"
+    field: paths
+    was:
+    - src/bloomery/guardrails/metrics.py
+    - tests/unit/test_guardrails/test_metrics.py
+    why: |-
+      Executed on DuckDB: a cumulative distinct_count counts the distinct values inside each window (2 channels where the days sum to 3), so the code admitting it is right and the row was narrower than the shape
+    from: p0#2
 - id: 7
   grade: LOCKED
   text: |-

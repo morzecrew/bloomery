@@ -45,3 +45,13 @@ entries:
 - n: 4
   at: "2026-12-12T22:27:52Z"
   audit: "2 LOCKED rows: 1 hold, 0 not built, 0 superseded, 1 contradict (p0#3)"
+- n: 5
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:07:49Z"
+  attempt: 1
+  claim: |-
+    The branch changes two comments in .github/workflows/fuzz.yaml so they name astral-sh/setup-uv, the interpreter source Spec 0009 row 1 now states. No step, job, schedule or cache key changed, so the row holds.
+  evidence: ".github/workflows/fuzz.yaml:153"
+  action: decided

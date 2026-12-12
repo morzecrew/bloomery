@@ -2,1951 +2,1879 @@
 # (2026-09-18): the RFC, its numbered sections and its decisions. Each S-NNNN is
 # now .telltale/specs/NNNN-*/ (moved from torve 2026-12-13, spec 0098); look an
 # old citation up here, then `telltale show NNNN ROW`.
-'0001': S-0018
-'0002': S-0019
-'0003': S-0020
-'0004': S-0021
-'0005': S-0022
-'0006': S-0023
-'0007': S-0024
-0008: S-0025
-0009: S-0026
-'0010': S-0027
-'0011': S-0028
-'0012': S-0029
-'0013': S-0030
-'0014': S-0031
-'0015': S-0032
-'0016': S-0033
-'0017': S-0034
-0018: S-0035
-0019: S-0036
-'0020': S-0037
-'0021': S-0038
-'0022': S-0039
-'0023': S-0040
-'0024': S-0041
-'0025': S-0042
-'0026': S-0043
-'0027': S-0044
-0028: S-0045
-0029: S-0046
-'0030': S-0047
-'0031': S-0048
-'0032': S-0049
-'0033': S-0004
-'0034': S-0050
-'0035': S-0051
-'0036': S-0052
-'0037': S-0017
-0038: S-0053
-0039: S-0005
-'0040': S-0054
-'0041': S-0055
-'0042': S-0056
-'0043': S-0006
-'0044': S-0057
-'0045': S-0058
-'0046': S-0012
-'0047': S-0013
-0048: S-0014
-0049: S-0015
-'0050': S-0016
-'0051': S-0059
-'0052': S-0060
-'0053': S-0011
-'0054': S-0061
-'0055': S-0062
-'0056': S-0063
-'0057': S-0064
-0058: S-0065
-0059: S-0002
-'0060': S-0003
-'0061': S-0066
-'0062': S-0067
-'0063': S-0068
-'0064': S-0069
-'0065': S-0070
-'0066': S-0071
-'0067': S-0072
-0068: S-0073
-0069: S-0074
-'0070': S-0075
-'0071': S-0008
-'0072': S-0009
-'0073': S-0010
-'0074': S-0076
-'0075': S-0077
-'0076': S-0007
-S-0018: S-0018
-S-0018/D-1: S-0018/D-1
-S-0018/D-10: S-0018/D-10
-S-0018/D-11: S-0018/D-11
-S-0018/D-12: S-0018/D-12
-S-0018/D-2: S-0018/D-2
-S-0018/D-3: S-0018/D-3
-S-0018/D-4: S-0018/D-4
-S-0018/D-5: S-0018/D-5
-S-0018/D-6: S-0018/D-6
-S-0018/D-7: S-0018/D-7
-S-0018/D-8: S-0018/D-8
-S-0018/D-9: S-0018/D-9
-S-0018/summary: S-0018/summary
-S-0018 (§10): S-0018/questions
-S-0018 (§11): S-0018/decisions
-S-0018/phasing: S-0018/phasing
-S-0018/motivation: S-0018/motivation
-S-0018/current-state: S-0018/current-state
-S-0018/goals: S-0018/goals
-S-0018/layout: S-0018/design
-S-0018/layout: S-0018/layout
-S-0018/pyproject: S-0018/pyproject
-S-0018/justfile: S-0018/justfile
-S-0018/workflows: S-0018/workflows
-S-0018/docs-section: S-0018/docs-section
-S-0018/process-files: S-0018/process-files
-S-0018/tests: S-0018/tests
-S-0018/docs: S-0018/docs
-S-0018/out-of-scope: S-0018/out-of-scope
-S-0018/risks: S-0018/risks
-S-0019: S-0019
-S-0019/D-1: S-0019/D-1
-S-0019/D-10: S-0019/D-10
-S-0019/D-14: S-0019/D-14
-S-0019/D-2: S-0019/D-2
-S-0019/D-3: S-0019/D-3
-S-0019/D-4: S-0019/D-4
-S-0019/D-5: S-0019/D-5
-S-0019/D-6: S-0019/D-6
-S-0019/D-7: S-0019/D-7
-S-0019/D-8: S-0019/D-8
-S-0019/D-9: S-0019/D-9
-S-0019/summary: S-0019/summary
-S-0019 (§10): S-0019/questions
-S-0019 (§11): S-0019/decisions
-S-0019/phasing: S-0019/phasing
-S-0019/motivation: S-0019/motivation
-S-0019/current-state: S-0019/current-state
-S-0019/goals: S-0019/goals
-S-0019/module-layout: S-0019/design
-S-0019/module-layout: S-0019/module-layout
-S-0019/the-base-model: S-0019/the-base-model
-S-0019/source-paths: S-0019/source-paths
-S-0019/error-hierarchy: S-0019/error-hierarchy
-S-0019/spec-model-surface: S-0019/spec-model-surface
-S-0019/yaml-parsing: S-0019/yaml-parsing
-S-0019/tests: S-0019/tests
-S-0019/docs: S-0019/docs
-S-0019/out-of-scope: S-0019/out-of-scope
-S-0019/risks: S-0019/risks
-S-0020: S-0020
-S-0020/D-1: S-0020/D-1
-S-0020/D-10: S-0020/D-10
-S-0020/D-11: S-0020/D-11
-S-0020/D-2: S-0020/D-2
-S-0020/D-3: S-0020/D-3
-S-0020/D-4: S-0020/D-4
-S-0020/D-5: S-0020/D-5
-S-0020/D-6: S-0020/D-6
-S-0020/D-7: S-0020/D-7
-S-0020/D-8: S-0020/D-8
-S-0020/D-9: S-0020/D-9
-S-0020/summary: S-0020/summary
-S-0020 (§10): S-0020/questions
-S-0020 (§11): S-0020/decisions
-S-0020/phasing: S-0020/phasing
-S-0020/motivation: S-0020/motivation
-S-0020/current-state: S-0020/current-state
-S-0020/goals: S-0020/goals
-S-0020/ir-shape: S-0020/design
-S-0020/ir-shape: S-0020/ir-shape
-S-0020/sql-expressions-in-the-ir-sqlexpr: S-0020/sql-expressions-in-the-ir-sqlexpr
-S-0020/ordering-rules: S-0020/ordering-rules
-S-0020/fingerprint: S-0020/fingerprint
-S-0020/determinism-rules-package-wide: S-0020/determinism-rules-package-wide
-S-0020/determinism-tests-the-enforcement: S-0020/determinism-tests-the-enforcement
-S-0020/tests: S-0020/tests
-S-0020/docs: S-0020/docs
-S-0020/out-of-scope: S-0020/out-of-scope
-S-0020/risks: S-0020/risks
-S-0021: S-0021
-S-0021/D-1: S-0021/D-1
-S-0021/D-2: S-0021/D-2
-S-0021/D-3: S-0021/D-3
-S-0021/D-4: S-0021/D-4
-S-0021/D-5: S-0021/D-5
-S-0021/D-6: S-0021/D-6
-S-0021/D-7: S-0021/D-7
-S-0021/summary: S-0021/summary
-S-0021 (§10): S-0021/questions
-S-0021 (§11): S-0021/decisions
-S-0021/phasing: S-0021/phasing
-S-0021/motivation: S-0021/motivation
-S-0021/current-state: S-0021/current-state
-S-0021/goals: S-0021/goals
-S-0021/logical-types-bloomery-typing-types-py: S-0021/design
-S-0021/logical-types-bloomery-typing-types-py: S-0021/logical-types-bloomery-typing-types-py
-S-0021/transform-declaration-bloomery-transforms-registry-py: S-0021/transform-declaration-bloomery-transforms-registry-py
-S-0021/the-registry-closed-default-sorted-iteration-overlay-extensi: S-0021/the-registry-closed-default-sorted-iteration-overlay-extensi
-S-0021/typecheck-stage-bloomery-typing-check-py: S-0021/typecheck-stage-bloomery-typing-check-py
-S-0021/tests: S-0021/tests
-S-0021/docs: S-0021/docs
-S-0021/out-of-scope: S-0021/out-of-scope
-S-0021/risks: S-0021/risks
-S-0022: S-0022
-S-0022/D-1: S-0022/D-1
-S-0022/D-2: S-0022/D-2
-S-0022/D-3: S-0022/D-3
-S-0022/D-4: S-0022/D-4
-S-0022/D-5: S-0022/D-5
-S-0022/D-6: S-0022/D-6
-S-0022/D-7: S-0022/D-7
-S-0022/summary: S-0022/summary
-S-0022 (§10): S-0022/questions
-S-0022 (§11): S-0022/decisions
-S-0022/phasing: S-0022/phasing
-S-0022/motivation: S-0022/motivation
-S-0022/current-state: S-0022/current-state
-S-0022/goals: S-0022/goals
-S-0022/the-graph-bloomery-resolve-graph-py: S-0022/design
-S-0022/the-graph-bloomery-resolve-graph-py: S-0022/the-graph-bloomery-resolve-graph-py
-S-0022/recipe-validation-bloomery-resolve-recipes-py: S-0022/recipe-validation-bloomery-resolve-recipes-py
-S-0022/availability-and-reachability-bloomery-resolve-reach-py: S-0022/availability-and-reachability-bloomery-resolve-reach-py
-S-0022/cycles-and-ordering-bloomery-resolve-order-py: S-0022/cycles-and-ordering-bloomery-resolve-order-py
-S-0022/cross-spec-reference-validation-bloomery-resolve-refs-py: S-0022/cross-spec-reference-validation-bloomery-resolve-refs-py
-S-0022/the-result-type-and-api-bloomery-resolve-init-py: S-0022/the-result-type-and-api-bloomery-resolve-init-py
-S-0022/tests: S-0022/tests
-S-0022/docs: S-0022/docs
-S-0022/out-of-scope: S-0022/out-of-scope
-S-0022/risks: S-0022/risks
-S-0023: S-0023
-S-0023/D-1: S-0023/D-1
-S-0023/D-10: S-0023/D-10
-S-0023/D-11: S-0023/D-11
-S-0023/D-2: S-0023/D-2
-S-0023/D-3: S-0023/D-3
-S-0023/D-4: S-0023/D-4
-S-0023/D-5: S-0023/D-5
-S-0023/D-6: S-0023/D-6
-S-0023/D-7: S-0023/D-7
-S-0023/D-8: S-0023/D-8
-S-0023/D-9: S-0023/D-9
-S-0023/summary: S-0023/summary
-S-0023 (§10): S-0023/questions
-S-0023 (§11): S-0023/decisions
-S-0023/phasing: S-0023/phasing
-S-0023/motivation: S-0023/motivation
-S-0023/current-state: S-0023/current-state
-S-0023/goals: S-0023/goals
-S-0023/stage-shape: S-0023/design
-S-0023/stage-shape: S-0023/stage-shape
-S-0023/metadata-provenance-unit-tax-basis-currency: S-0023/metadata-provenance-unit-tax-basis-currency
-S-0023/grain-the-fan-out-guard: S-0023/grain-the-fan-out-guard
-S-0023/additivity: S-0023/additivity
-S-0023/path-conflict-the-guardrail-that-does-not-raise: S-0023/path-conflict-the-guardrail-that-does-not-raise
-S-0023/range-sanity: S-0023/range-sanity
-S-0023/worked-examples: S-0023/worked-examples
-S-0023/tests: S-0023/tests
-S-0023/docs: S-0023/docs
-S-0023/out-of-scope: S-0023/out-of-scope
-S-0023/risks: S-0023/risks
-S-0024: S-0024
-S-0024/D-1: S-0024/D-1
-S-0024/D-2: S-0024/D-2
-S-0024/D-3: S-0024/D-3
-S-0024/D-4: S-0024/D-4
-S-0024/D-5: S-0024/D-5
-S-0024/D-6: S-0024/D-6
-S-0024/D-7: S-0024/D-7
-S-0024/D-8: S-0024/D-8
-S-0024/summary: S-0024/summary
-S-0024 (§10): S-0024/questions
-S-0024 (§11): S-0024/decisions
-S-0024/phasing: S-0024/phasing
-S-0024/motivation: S-0024/motivation
-S-0024/current-state: S-0024/current-state
-S-0024/goals: S-0024/goals
-S-0024/public-shape: S-0024/design
-S-0024/public-shape: S-0024/public-shape
-S-0024/the-diff-walk: S-0024/the-diff-walk
-S-0024/explicit-rename: S-0024/explicit-rename
-S-0024/expand-contract-enforcement: S-0024/expand-contract-enforcement
-S-0024/worked-example-evolutionv1-v5: S-0024/worked-example-evolutionv1-v5
-S-0024/tests: S-0024/tests
-S-0024/docs: S-0024/docs
-S-0024/out-of-scope: S-0024/out-of-scope
-S-0024/risks: S-0024/risks
-S-0025: S-0025
-S-0025/D-1: S-0025/D-1
-S-0025/D-10: S-0025/D-10
-S-0025/D-11: S-0025/D-11
-S-0025/D-12: S-0025/D-12
-S-0025/D-13: S-0025/D-13
-S-0025/D-14: S-0025/D-14
-S-0025/D-16: S-0025/D-16
-S-0025/D-17: S-0025/D-17
-S-0025/D-18: S-0025/D-18
-S-0025/D-19: S-0025/D-19
-S-0025/D-2: S-0025/D-2
-S-0025/D-20: S-0025/D-20
-S-0025/D-21: S-0025/D-21
-S-0025/D-22: S-0025/D-22
-S-0025/D-3: S-0025/D-3
-S-0025/D-4: S-0025/D-4
-S-0025/D-5: S-0025/D-5
-S-0025/D-6: S-0025/D-6
-S-0025/D-7: S-0025/D-7
-S-0025/D-8: S-0025/D-8
-S-0025/D-9: S-0025/D-9
-S-0025/summary: S-0025/summary
-S-0025 (§10): S-0025/questions
-S-0025 (§11): S-0025/decisions
-S-0025/phasing: S-0025/phasing
-S-0025/motivation: S-0025/motivation
-S-0025/current-state: S-0025/current-state
-S-0025/goals: S-0025/goals
-S-0025/ports: S-0025/design
-S-0025/ports: S-0025/ports
-S-0025/lowering: S-0025/lowering
-S-0025/sqlmesh-emitter-primary: S-0025/sqlmesh-emitter-primary
-S-0025/cube-emitter-semantic: S-0025/cube-emitter-semantic
-S-0025/dbt-emitter-compatibility: S-0025/dbt-emitter-compatibility
-S-0025/settled-open-questions: S-0025/settled-open-questions
-S-0025 (§5.7): S-0025/alternatives
-S-0025/tests: S-0025/tests
-S-0025/docs: S-0025/docs
-S-0025/out-of-scope: S-0025/out-of-scope
-S-0025/risks: S-0025/risks
-S-0026: S-0026
-S-0026/D-1: S-0026/D-1
-S-0026/D-10: S-0026/D-10
-S-0026/D-11: S-0026/D-11
-S-0026/D-12: S-0026/D-12
-S-0026/D-13: S-0026/D-13
-S-0026/D-14: S-0026/D-14
-S-0026/D-15: S-0026/D-15
-S-0026/D-16: S-0026/D-16
-S-0026/D-17: S-0026/D-17
-S-0026/D-18: S-0026/D-18
-S-0026/D-19: S-0026/D-19
-S-0026/D-2: S-0026/D-2
-S-0026/D-20: S-0026/D-20
-S-0026/D-21: S-0026/D-21
-S-0026/D-22: S-0026/D-22
-S-0026/D-23: S-0026/D-23
-S-0026/D-24: S-0026/D-24
-S-0026/D-25: S-0026/D-25
-S-0026/D-26: S-0026/D-26
-S-0026/D-3: S-0026/D-3
-S-0026/D-4: S-0026/D-4
-S-0026/D-5: S-0026/D-5
-S-0026/D-6: S-0026/D-6
-S-0026/D-7: S-0026/D-7
-S-0026/D-8: S-0026/D-8
-S-0026/D-9: S-0026/D-9
-S-0026/summary: S-0026/summary
-S-0026 (§10): S-0026/questions
-S-0026 (§11): S-0026/decisions
-S-0026/phasing: S-0026/phasing
-S-0026/motivation: S-0026/motivation
-S-0026/current-state: S-0026/current-state
-S-0026/goals: S-0026/goals
-S-0026/layout-and-markers: S-0026/design
-S-0026/layout-and-markers: S-0026/layout-and-markers
-S-0026/planner-test-obligations-rfcs-0011-0013: S-0026/planner-test-obligations-rfcs-0011-0013
-S-0026/tier-contracts: S-0026/tier-contracts
-S-0026/fixture-corpus: S-0026/fixture-corpus
-S-0026/golden-workflow: S-0026/golden-workflow
-S-0026/property-invariants: S-0026/property-invariants
-S-0026/guard-tests-determinism-and-tenant-agnosticism: S-0026/guard-tests-determinism-and-tenant-agnosticism
-S-0026/coverage: S-0026/coverage
-S-0026/equivalence-tier-three-way-metricflow-cube-reference-sql: S-0026/equivalence-tier-three-way-metricflow-cube-reference-sql
-S-0026/benchmark-lane-tests-bench: S-0026/benchmark-lane-tests-bench
-S-0026/tests: S-0026/tests
-S-0026/docs: S-0026/docs
-S-0026/out-of-scope: S-0026/out-of-scope
-S-0026/risks: S-0026/risks
-S-0027: S-0027
-S-0027/D-1: S-0027/D-1
-S-0027/D-2: S-0027/D-2
-S-0027/D-3: S-0027/D-3
-S-0027/D-4: S-0027/D-4
-S-0027/D-5: S-0027/D-5
-S-0027/D-6: S-0027/D-6
-S-0027/D-7: S-0027/D-7
-S-0027/D-8: S-0027/D-8
-S-0027/D-9: S-0027/D-9
-S-0027/summary: S-0027/summary
-S-0027 (§10): S-0027/questions
-S-0027 (§11): S-0027/decisions
-S-0027/phasing: S-0027/phasing
-S-0027/motivation: S-0027/motivation
-S-0027/current-state: S-0027/current-state
-S-0027/goals: S-0027/goals
-S-0027/spec-kind: S-0027/design
-S-0027/spec-kind: S-0027/spec-kind
-S-0027/date-roles: S-0027/date-roles
-S-0027/dimensionref: S-0027/dimensionref
-S-0027/martir: S-0027/martir
-S-0027/validation-compile-errors-batched-with-guardrails: S-0027/validation-compile-errors-batched-with-guardrails
-S-0027/tests: S-0027/tests
-S-0027/docs: S-0027/docs
-S-0027/out-of-scope: S-0027/out-of-scope
-S-0027/risks: S-0027/risks
-S-0028: S-0028
-S-0028/D-1: S-0028/D-1
-S-0028/D-10: S-0028/D-10
-S-0028/D-11: S-0028/D-11
-S-0028/D-12: S-0028/D-12
-S-0028/D-13: S-0028/D-13
-S-0028/D-2: S-0028/D-2
-S-0028/D-3: S-0028/D-3
-S-0028/D-4: S-0028/D-4
-S-0028/D-5: S-0028/D-5
-S-0028/D-6: S-0028/D-6
-S-0028/D-7: S-0028/D-7
-S-0028/D-8: S-0028/D-8
-S-0028/D-9: S-0028/D-9
-S-0028/summary: S-0028/summary
-S-0028 (§10): S-0028/questions
-S-0028 (§11): S-0028/decisions
-S-0028/phasing: S-0028/phasing
-S-0028/motivation: S-0028/motivation
-S-0028/current-state: S-0028/current-state
-S-0028/goals: S-0028/goals
-S-0028/the-fourth-port: S-0028/design
-S-0028/the-fourth-port: S-0028/the-fourth-port
-S-0028/request-and-response-types: S-0028/request-and-response-types
-S-0028/algorithm-and-refusals: S-0028/algorithm-and-refusals
-S-0028/additivity-lowering-d4-implement-exactly: S-0028/additivity-lowering-d4-implement-exactly
-S-0028/role-played-dimensions-d3-consumer-side: S-0028/role-played-dimensions-d3-consumer-side
-S-0028/explanation-d8: S-0028/explanation-d8
-S-0028/tenant-agnosticism-d9: S-0028/tenant-agnosticism-d9
-S-0028/tests: S-0028/tests
-S-0028/docs: S-0028/docs
-S-0028/out-of-scope: S-0028/out-of-scope
-S-0028/risks: S-0028/risks
-S-0029: S-0029
-S-0029/D-1: S-0029/D-1
-S-0029/D-2: S-0029/D-2
-S-0029/D-3: S-0029/D-3
-S-0029/D-4: S-0029/D-4
-S-0029/D-5: S-0029/D-5
-S-0029/D-6: S-0029/D-6
-S-0029/D-7: S-0029/D-7
-S-0029/D-8: S-0029/D-8
-S-0029/summary: S-0029/summary
-S-0029 (§10): S-0029/questions
-S-0029 (§11): S-0029/decisions
-S-0029/phasing: S-0029/phasing
-S-0029/motivation: S-0029/motivation
-S-0029/current-state: S-0029/current-state
-S-0029/goals: S-0029/goals
-S-0029/shape: S-0029/design
-S-0029/shape: S-0029/shape
-S-0029/serialization-canonical-json: S-0029/serialization-canonical-json
-S-0029/versioning-refusal-cache-key: S-0029/versioning-refusal-cache-key
-S-0029/planner-input: S-0029/planner-input
-S-0029/tests: S-0029/tests
-S-0029/docs: S-0029/docs
-S-0029/out-of-scope: S-0029/out-of-scope
-S-0029/risks: S-0029/risks
-S-0030: S-0030
-S-0030/D-1: S-0030/D-1
-S-0030/D-10: S-0030/D-10
-S-0030/D-11: S-0030/D-11
-S-0030/D-12: S-0030/D-12
-S-0030/D-13: S-0030/D-13
-S-0030/D-14: S-0030/D-14
-S-0030/D-15: S-0030/D-15
-S-0030/D-16: S-0030/D-16
-S-0030/D-2: S-0030/D-2
-S-0030/D-3: S-0030/D-3
-S-0030/D-4: S-0030/D-4
-S-0030/D-5: S-0030/D-5
-S-0030/D-6: S-0030/D-6
-S-0030/D-7: S-0030/D-7
-S-0030/D-8: S-0030/D-8
-S-0030/D-9: S-0030/D-9
-S-0030/summary: S-0030/summary
-S-0030 (§10): S-0030/questions
-S-0030 (§11): S-0030/decisions
-S-0030/phasing: S-0030/phasing
-S-0030/motivation: S-0030/motivation
-S-0030/current-state: S-0030/current-state
-S-0030/goals: S-0030/goals
-S-0030/what-is-superseded-and-the-boundary-that-makes-it-reversible: S-0030/design
-S-0030/what-is-superseded-and-the-boundary-that-makes-it-reversible: S-0030/what-is-superseded-and-the-boundary-that-makes-it-reversible
-S-0030/emitmanifest-ir-pydanticsemanticmanifest: S-0030/emitmanifest-ir-pydanticsemanticmanifest
-S-0030/the-adapter-and-the-render-only-client: S-0030/the-adapter-and-the-render-only-client
-S-0030/coverage-precheck-the-refusal-policy-preserved: S-0030/coverage-precheck-the-refusal-policy-preserved
-S-0030/name-bridging: S-0030/name-bridging
-S-0030/filters-the-highest-risk-surface: S-0030/filters-the-highest-risk-surface
-S-0030/row-policy: S-0030/row-policy
-S-0030/explanations: S-0030/explanations
-S-0030/verified-implementation-notes-m4-5-amendment-2026-08-07: S-0030/verified-implementation-notes-m4-5-amendment-2026-08-07
-S-0030/tests: S-0030/tests
-S-0030/docs: S-0030/docs
-S-0030/out-of-scope: S-0030/out-of-scope
-S-0030/risks: S-0030/risks
-S-0031: S-0031
-S-0031/D-1: S-0031/D-1
-S-0031/D-2: S-0031/D-2
-S-0031/D-3: S-0031/D-3
-S-0031/D-4: S-0031/D-4
-S-0031/D-5: S-0031/D-5
-S-0031/D-6: S-0031/D-6
-S-0031/D-7: S-0031/D-7
-S-0031/D-8: S-0031/D-8
-S-0031/D-9: S-0031/D-9
-S-0031/summary: S-0031/summary
-S-0031 (§10): S-0031/questions
-S-0031 (§11): S-0031/decisions
-S-0031/phasing: S-0031/phasing
-S-0031/motivation: S-0031/motivation
-S-0031/current-state: S-0031/current-state
-S-0031/goals: S-0031/goals
-S-0031/key-and-codec: S-0031/design
-S-0031/key-and-codec: S-0031/key-and-codec
-S-0031/two-level-cache: S-0031/two-level-cache
-S-0031/version-mismatch-is-a-miss-not-an-error: S-0031/version-mismatch-is-a-miss-not-an-error
-S-0031/purity-honesty-the-lru-is-process-global-mutable-state: S-0031/purity-honesty-the-lru-is-process-global-mutable-state
-S-0031/budgets: S-0031/budgets
-S-0031/tests: S-0031/tests
-S-0031/docs: S-0031/docs
-S-0031/out-of-scope: S-0031/out-of-scope
-S-0031/risks: S-0031/risks
-S-0032: S-0032
-S-0032/D-1: S-0032/D-1
-S-0032/D-2: S-0032/D-2
-S-0032/D-3: S-0032/D-3
-S-0032/D-4: S-0032/D-4
-S-0032/D-5: S-0032/D-5
-S-0032/D-7: S-0032/D-7
-S-0032/D-8: S-0032/D-8
-S-0032/D-1: S-0032/D-1
-S-0032/D-10: S-0032/D-10
-S-0032/D-11: S-0032/D-11
-S-0032/D-12: S-0032/D-12
-S-0032/D-13: S-0032/D-13
-S-0032/D-14: S-0032/D-14
-S-0032/D-15: S-0032/D-15
-S-0032/D-2: S-0032/D-2
-S-0032/D-3: S-0032/D-3
-S-0032/D-4: S-0032/D-4
-S-0032/D-5: S-0032/D-5
-S-0032/D-6: S-0032/D-6
-S-0032/D-7: S-0032/D-7
-S-0032/D-8: S-0032/D-8
-S-0032/D-9: S-0032/D-9
-S-0032/summary: S-0032/summary
-S-0032 (§10): S-0032/questions
-S-0032 (§11): S-0032/decisions
-S-0032/phasing: S-0032/phasing
-S-0032/motivation: S-0032/motivation
-S-0032/current-state: S-0032/current-state
-S-0032/goals: S-0032/goals
-S-0032/types-replaces-rfc-0011-d2-s-filterexpr-orderspec: S-0032/design
-S-0032/types-replaces-rfc-0011-d2-s-filterexpr-orderspec: S-0032/types-replaces-rfc-0011-d2-s-filterexpr-orderspec
-S-0032/normalize-before-refusing-planner-parse-py-new-public: S-0032/normalize-before-refusing-planner-parse-py-new-public
-S-0032/the-closed-list-what-cannot-cross: S-0032/the-closed-list-what-cannot-cross
-S-0032/rendering-amends-rfc-0013-5-6-r6: S-0032/rendering-amends-rfc-0013-5-6-r6
-S-0032/tests: S-0032/tests
-S-0032/docs: S-0032/docs
-S-0032/out-of-scope: S-0032/out-of-scope
-S-0032/risks: S-0032/risks
-S-0033: S-0033
-S-0033/D-1: S-0033/D-1
-S-0033/D-10: S-0033/D-10
-S-0033/D-11: S-0033/D-11
-S-0033/D-12: S-0033/D-12
-S-0033/D-13: S-0033/D-13
-S-0033/D-14: S-0033/D-14
-S-0033/D-15: S-0033/D-15
-S-0033/D-16: S-0033/D-16
-S-0033/D-17: S-0033/D-17
-S-0033/D-18: S-0033/D-18
-S-0033/D-19: S-0033/D-19
-S-0033/D-2: S-0033/D-2
-S-0033/D-20: S-0033/D-20
-S-0033/D-21: S-0033/D-21
-S-0033/D-22: S-0033/D-22
-S-0033/D-23: S-0033/D-23
-S-0033/D-24: S-0033/D-24
-S-0033/D-25: S-0033/D-25
-S-0033/D-26: S-0033/D-26
-S-0033/D-27: S-0033/D-27
-S-0033/D-28: S-0033/D-28
-S-0033/D-29: S-0033/D-29
-S-0033/D-3: S-0033/D-3
-S-0033/D-30: S-0033/D-30
-S-0033/D-31: S-0033/D-31
-S-0033/D-32: S-0033/D-32
-S-0033/D-33: S-0033/D-33
-S-0033/D-34: S-0033/D-34
-S-0033/D-35: S-0033/D-35
-S-0033/D-36: S-0033/D-36
-S-0033/D-37: S-0033/D-37
-S-0033/D-38: S-0033/D-38
-S-0033/D-39: S-0033/D-39
-S-0033/D-4: S-0033/D-4
-S-0033/D-45: S-0033/D-45
-S-0033/D-46: S-0033/D-46
-S-0033/D-47: S-0033/D-47
-S-0033/D-48: S-0033/D-48
-S-0033/D-49: S-0033/D-49
-S-0033/D-5: S-0033/D-5
-S-0033/D-50: S-0033/D-50
-S-0033/D-51: S-0033/D-51
-S-0033/D-52: S-0033/D-52
-S-0033/D-53: S-0033/D-53
-S-0033/D-54: S-0033/D-54
-S-0033/D-55: S-0033/D-55
-S-0033/D-56: S-0033/D-56
-S-0033/D-57: S-0033/D-57
-S-0033/D-58: S-0033/D-58
-S-0033/D-59: S-0033/D-59
-S-0033/D-6: S-0033/D-6
-S-0033/D-60: S-0033/D-60
-S-0033/D-61: S-0033/D-61
-S-0033/D-62: S-0033/D-62
-S-0033/D-63: S-0033/D-63
-S-0033/D-64: S-0033/D-64
-S-0033/D-65: S-0033/D-65
-S-0033/D-66: S-0033/D-66
-S-0033/D-67: S-0033/D-67
-S-0033/D-68: S-0033/D-68
-S-0033/D-69: S-0033/D-69
-S-0033/D-7: S-0033/D-7
-S-0033/D-70: S-0033/D-70
-S-0033/D-71: S-0033/D-71
-S-0033/D-72: S-0033/D-72
-S-0033/D-73: S-0033/D-73
-S-0033/D-74: S-0033/D-74
-S-0033/D-75: S-0033/D-75
-S-0033/D-76: S-0033/D-76
-S-0033/D-77: S-0033/D-77
-S-0033/D-78: S-0033/D-78
-S-0033/D-79: S-0033/D-79
-S-0033/D-8: S-0033/D-8
-S-0033/D-80: S-0033/D-80
-S-0033/D-81: S-0033/D-81
-S-0033/D-82: S-0033/D-82
-S-0033/D-83: S-0033/D-83
-S-0033/D-84: S-0033/D-84
-S-0033/D-85: S-0033/D-85
-S-0033/D-86: S-0033/D-86
-S-0033/D-87: S-0033/D-87
-S-0033/D-88: S-0033/D-88
-S-0033/D-89: S-0033/D-89
-S-0033/D-9: S-0033/D-9
-S-0033/D-90: S-0033/D-90
-S-0033/D-91: S-0033/D-91
-S-0033/D-92: S-0033/D-92
-S-0033/D-93: S-0033/D-93
-S-0033/D-94: S-0033/D-94
-S-0033/D-95: S-0033/D-95
-S-0033/D-96: S-0033/D-96
-S-0033/summary: S-0033/summary
-S-0033 (§10): S-0033/questions
-S-0033 (§11): S-0033/decisions
-S-0033/phasing: S-0033/phasing
-S-0033/motivation: S-0033/motivation
-S-0033/current-state: S-0033/current-state
-S-0033/goals: S-0033/goals
-S-0033/the-disposition-model: S-0033/design
-S-0033/the-disposition-model: S-0033/the-disposition-model
-S-0033/coercion-failure-is-a-rule-the-assert-boundary: S-0033/coercion-failure-is-a-rule-the-assert-boundary
-S-0033/spec-schema: S-0033/spec-schema
-S-0033/fixed-pipeline-order-and-lowering: S-0033/fixed-pipeline-order-and-lowering
-S-0033/schema-additions-and-the-array-capability: S-0033/schema-additions-and-the-array-capability
-S-0033/quarantine-one-reject-table-per-entity: S-0033/quarantine-one-reject-table-per-entity
-S-0033/plan-integration-rfc-0007-amendment: S-0033/plan-integration-rfc-0007-amendment
-S-0033/the-quality-mart: S-0033/the-quality-mart
-S-0033/guardrails-vs-quality-the-boundary: S-0033/guardrails-vs-quality-the-boundary
-S-0033/tests-rfc-0009-amendment: S-0033/tests-rfc-0009-amendment
-S-0033/docs: S-0033/docs
-S-0033/out-of-scope: S-0033/out-of-scope
-S-0033/risks: S-0033/risks
-S-0034: S-0034
-S-0034/D-1: S-0034/D-1
-S-0034/D-10: S-0034/D-10
-S-0034/D-11: S-0034/D-11
-S-0034/D-12: S-0034/D-12
-S-0034/D-13: S-0034/D-13
-S-0034/D-14: S-0034/D-14
-S-0034/D-15: S-0034/D-15
-S-0034/D-16: S-0034/D-16
-S-0034/D-17: S-0034/D-17
-S-0034/D-18: S-0034/D-18
-S-0034/D-19: S-0034/D-19
-S-0034/D-2: S-0034/D-2
-S-0034/D-20: S-0034/D-20
-S-0034/D-21: S-0034/D-21
-S-0034/D-22: S-0034/D-22
-S-0034/D-23: S-0034/D-23
-S-0034/D-24: S-0034/D-24
-S-0034/D-25: S-0034/D-25
-S-0034/D-26: S-0034/D-26
-S-0034/D-27: S-0034/D-27
-S-0034/D-28: S-0034/D-28
-S-0034/D-29: S-0034/D-29
-S-0034/D-3: S-0034/D-3
-S-0034/D-30: S-0034/D-30
-S-0034/D-31: S-0034/D-31
-S-0034/D-32: S-0034/D-32
-S-0034/D-33: S-0034/D-33
-S-0034/D-34: S-0034/D-34
-S-0034/D-35: S-0034/D-35
-S-0034/D-36: S-0034/D-36
-S-0034/D-37: S-0034/D-37
-S-0034/D-38: S-0034/D-38
-S-0034/D-39: S-0034/D-39
-S-0034/D-4: S-0034/D-4
-S-0034/D-40: S-0034/D-40
-S-0034/D-41: S-0034/D-41
-S-0034/D-42: S-0034/D-42
-S-0034/D-43: S-0034/D-43
-S-0034/D-44: S-0034/D-44
-S-0034/D-45: S-0034/D-45
-S-0034/D-46: S-0034/D-46
-S-0034/D-47: S-0034/D-47
-S-0034/D-48: S-0034/D-48
-S-0034/D-49: S-0034/D-49
-S-0034/D-5: S-0034/D-5
-S-0034/D-50: S-0034/D-50
-S-0034/D-51: S-0034/D-51
-S-0034/D-52: S-0034/D-52
-S-0034/D-53: S-0034/D-53
-S-0034/D-54: S-0034/D-54
-S-0034/D-55: S-0034/D-55
-S-0034/D-56: S-0034/D-56
-S-0034/D-6: S-0034/D-6
-S-0034/D-7: S-0034/D-7
-S-0034/D-8: S-0034/D-8
-S-0034/D-9: S-0034/D-9
-S-0034/summary: S-0034/summary
-S-0034 (§10): S-0034/questions
-S-0034 (§11): S-0034/decisions
-S-0034/phasing: S-0034/phasing
-S-0034/motivation: S-0034/motivation
-S-0034/current-state: S-0034/current-state
-S-0034/goals: S-0034/goals
-S-0034/the-four-tier-ladder: S-0034/design
-S-0034/the-four-tier-ladder: S-0034/the-four-tier-ladder
-S-0034/step-manifest: S-0034/step-manifest
-S-0034/purity-the-registry-is-a-compile-input: S-0034/purity-the-registry-is-a-compile-input
-S-0034/trust-the-declaration-verify-at-runtime: S-0034/trust-the-declaration-verify-at-runtime
-S-0034/determinism-tiers: S-0034/determinism-tiers
-S-0034/runtime-pinning: S-0034/runtime-pinning
-S-0034/multi-tenant-rule-parameterize-never-fork: S-0034/multi-tenant-rule-parameterize-never-fork
-S-0034/emission-and-the-dag: S-0034/emission-and-the-dag
-S-0034/tests: S-0034/tests
-S-0034/docs: S-0034/docs
-S-0034/out-of-scope: S-0034/out-of-scope
-S-0034/risks: S-0034/risks
-S-0035: S-0035
-S-0035/D-1: S-0035/D-1
-S-0035/D-10: S-0035/D-10
-S-0035/D-2: S-0035/D-2
-S-0035/D-3: S-0035/D-3
-S-0035/D-4: S-0035/D-4
-S-0035/D-5: S-0035/D-5
-S-0035/D-6: S-0035/D-6
-S-0035/D-7: S-0035/D-7
-S-0035/D-8: S-0035/D-8
-S-0035/D-9: S-0035/D-9
-S-0035/summary: S-0035/summary
-S-0035 (§10): S-0035/questions
-S-0035 (§11): S-0035/decisions
-S-0035/phasing: S-0035/phasing
-S-0035/motivation: S-0035/motivation
-S-0035/current-state: S-0035/current-state
-S-0035/goals: S-0035/goals
-S-0035/signature-closure: S-0035/design
-S-0035/signature-closure: S-0035/signature-closure
-S-0035/assertstepcontract-is-promoted: S-0035/assertstepcontract-is-promoted
-S-0035/queryplan-columns-additive-alias-closes-rfc-0009-d24: S-0035/queryplan-columns-additive-alias-closes-rfc-0009-d24
-S-0035/stability-policy: S-0035/stability-policy
-S-0035/the-document-version-keys-are-already-there-and-four-of-them: S-0035/the-document-version-keys-are-already-there-and-four-of-them
-S-0035/tests: S-0035/tests
-S-0035/docs: S-0035/docs
-S-0035/out-of-scope: S-0035/out-of-scope
-S-0035/risks: S-0035/risks
-S-0036: S-0036
-S-0036/D-1: S-0036/D-1
-S-0036/D-2: S-0036/D-2
-S-0036/D-3: S-0036/D-3
-S-0036/D-4: S-0036/D-4
-S-0036/D-5: S-0036/D-5
-S-0036/D-6: S-0036/D-6
-S-0036/D-7: S-0036/D-7
-S-0036/D-8: S-0036/D-8
-S-0036/summary: S-0036/summary
-S-0036 (§10): S-0036/questions
-S-0036 (§11): S-0036/decisions
-S-0036/phasing: S-0036/phasing
-S-0036/motivation: S-0036/motivation
-S-0036/current-state: S-0036/current-state
-S-0036/goals: S-0036/goals
-S-0036/split-by-stage-not-by-target: S-0036/design
-S-0036/split-by-stage-not-by-target: S-0036/split-by-stage-not-by-target
-S-0036/import-layering-three-new-contracts-not-four: S-0036/import-layering-three-new-contracts-not-four
-S-0036/plan-diff-py: S-0036/plan-diff-py
-S-0036/the-purity-guard-becomes-a-ci-gate-and-widens: S-0036/the-purity-guard-becomes-a-ci-gate-and-widens
-S-0036/the-refactor-is-proven-inert: S-0036/the-refactor-is-proven-inert
-S-0036/tests: S-0036/tests
-S-0036/docs: S-0036/docs
-S-0036/out-of-scope: S-0036/out-of-scope
-S-0036/risks: S-0036/risks
-S-0037: S-0037
-S-0037/D-1: S-0037/D-1
-S-0037/D-10: S-0037/D-10
-S-0037/D-11: S-0037/D-11
-S-0037/D-12: S-0037/D-12
-S-0037/D-2: S-0037/D-2
-S-0037/D-3: S-0037/D-3
-S-0037/D-4: S-0037/D-4
-S-0037/D-5: S-0037/D-5
-S-0037/D-6: S-0037/D-6
-S-0037/D-7: S-0037/D-7
-S-0037/D-8: S-0037/D-8
-S-0037/D-9: S-0037/D-9
-S-0037/summary: S-0037/summary
-S-0037 (§10): S-0037/questions
-S-0037 (§11): S-0037/decisions
-S-0037/phasing: S-0037/phasing
-S-0037/motivation: S-0037/motivation
-S-0037/current-state: S-0037/current-state
-S-0037/goals: S-0037/goals
-S-0037/bloomery-schema-json-schema-export: S-0037/design
-S-0037/bloomery-schema-json-schema-export: S-0037/bloomery-schema-json-schema-export
-S-0037/bloomery-cli-six-commands: S-0037/bloomery-cli-six-commands
-S-0037/the-cli-is-the-only-module-that-touches-the-filesystem: S-0037/the-cli-is-the-only-module-that-touches-the-filesystem
-S-0037/fix-suggestions-on-refusals: S-0037/fix-suggestions-on-refusals
-S-0037/tests: S-0037/tests
-S-0037/docs: S-0037/docs
-S-0037/out-of-scope: S-0037/out-of-scope
-S-0037/risks: S-0037/risks
-S-0038: S-0038
-S-0038/D-1: S-0038/D-1
-S-0038/D-2: S-0038/D-2
-S-0038/D-3: S-0038/D-3
-S-0038/D-4: S-0038/D-4
-S-0038/D-5: S-0038/D-5
-S-0038/D-6: S-0038/D-6
-S-0038/D-7: S-0038/D-7
-S-0038/D-8: S-0038/D-8
-S-0038/summary: S-0038/summary
-S-0038 (§10): S-0038/questions
-S-0038 (§11): S-0038/decisions
-S-0038/phasing: S-0038/phasing
-S-0038/motivation: S-0038/motivation
-S-0038/current-state: S-0038/current-state
-S-0038/goals: S-0038/goals
-S-0038/identity-resolution-is-a-step-permanently: S-0038/design
-S-0038/identity-resolution-is-a-step-permanently: S-0038/identity-resolution-is-a-step-permanently
-S-0038/dialects-costed-unbuilt: S-0038/dialects-costed-unbuilt
-S-0038/incremental-strategy-inference-closed-no: S-0038/incremental-strategy-inference-closed-no
-S-0038/the-cube-emitter-s-thinness-is-a-triage-note: S-0038/the-cube-emitter-s-thinness-is-a-triage-note
-S-0038/the-disposition-stated: S-0038/the-disposition-stated
-S-0038/tests: S-0038/tests
-S-0038/docs: S-0038/docs
-S-0038/out-of-scope: S-0038/out-of-scope
-S-0038/risks: S-0038/risks
-S-0039: S-0039
-S-0039/D-1: S-0039/D-1
-S-0039/D-10: S-0039/D-10
-S-0039/D-11: S-0039/D-11
-S-0039/D-2: S-0039/D-2
-S-0039/D-3: S-0039/D-3
-S-0039/D-4: S-0039/D-4
-S-0039/D-5: S-0039/D-5
-S-0039/D-6: S-0039/D-6
-S-0039/D-7: S-0039/D-7
-S-0039/D-8: S-0039/D-8
-S-0039/D-9: S-0039/D-9
-S-0039/summary: S-0039/summary
-S-0039 (§10): S-0039/questions
-S-0039 (§11): S-0039/decisions
-S-0039/phasing: S-0039/phasing
-S-0039/motivation: S-0039/motivation
-S-0039/current-state: S-0039/current-state
-S-0039/goals: S-0039/goals
-S-0039/the-type: S-0039/design
-S-0039/the-type: S-0039/the-type
-S-0039/partial-analysis-run-every-stage-that-can-run: S-0039/partial-analysis-run-every-stage-that-can-run
-S-0039/evaluate-composes-it-does-not-reimplement: S-0039/evaluate-composes-it-does-not-reimplement
-S-0039/consumers: S-0039/consumers
-S-0039/where-the-boundary-sits: S-0039/where-the-boundary-sits
-S-0039/tests: S-0039/tests
-S-0039/docs: S-0039/docs
-S-0039/out-of-scope: S-0039/out-of-scope
-S-0039/risks: S-0039/risks
-S-0040: S-0040
-S-0040/D-1: S-0040/D-1
-S-0040/D-10: S-0040/D-10
-S-0040/D-11: S-0040/D-11
-S-0040/D-12: S-0040/D-12
-S-0040/D-13: S-0040/D-13
-S-0040/D-14: S-0040/D-14
-S-0040/D-15: S-0040/D-15
-S-0040/D-16: S-0040/D-16
-S-0040/D-17: S-0040/D-17
-S-0040/D-2: S-0040/D-2
-S-0040/D-3: S-0040/D-3
-S-0040/D-4: S-0040/D-4
-S-0040/D-5: S-0040/D-5
-S-0040/D-6: S-0040/D-6
-S-0040/D-7: S-0040/D-7
-S-0040/D-8: S-0040/D-8
-S-0040/D-9: S-0040/D-9
-S-0040/summary: S-0040/summary
-S-0040 (§10): S-0040/questions
-S-0040 (§11): S-0040/decisions
-S-0040/phasing: S-0040/phasing
-S-0040/motivation: S-0040/motivation
-S-0040/current-state: S-0040/current-state
-S-0040/goals: S-0040/goals
-S-0040/phase-1-historicalfanout: S-0040/design
-S-0040/phase-1-historicalfanout: S-0040/phase-1-historicalfanout
-S-0040/phase-1-convert-refuses: S-0040/phase-1-convert-refuses
-S-0040/phase-2-the-as-of-join: S-0040/phase-2-the-as-of-join
-S-0040/phase-2-currency-as-a-declared-relation: S-0040/phase-2-currency-as-a-declared-relation
-S-0040/tests: S-0040/tests
-S-0040/docs: S-0040/docs
-S-0040/out-of-scope: S-0040/out-of-scope
-S-0040/risks: S-0040/risks
-S-0041: S-0041
-S-0041/D-1: S-0041/D-1
-S-0041/D-10: S-0041/D-10
-S-0041/D-11: S-0041/D-11
-S-0041/D-12: S-0041/D-12
-S-0041/D-13: S-0041/D-13
-S-0041/D-14: S-0041/D-14
-S-0041/D-15: S-0041/D-15
-S-0041/D-16: S-0041/D-16
-S-0041/D-17: S-0041/D-17
-S-0041/D-18: S-0041/D-18
-S-0041/D-19: S-0041/D-19
-S-0041/D-2: S-0041/D-2
-S-0041/D-20: S-0041/D-20
-S-0041/D-21: S-0041/D-21
-S-0041/D-22: S-0041/D-22
-S-0041/D-23: S-0041/D-23
-S-0041/D-24: S-0041/D-24
-S-0041/D-25: S-0041/D-25
-S-0041/D-26: S-0041/D-26
-S-0041/D-27: S-0041/D-27
-S-0041/D-28: S-0041/D-28
-S-0041/D-29: S-0041/D-29
-S-0041/D-3: S-0041/D-3
-S-0041/D-30: S-0041/D-30
-S-0041/D-31: S-0041/D-31
-S-0041/D-32: S-0041/D-32
-S-0041/D-33: S-0041/D-33
-S-0041/D-34: S-0041/D-34
-S-0041/D-35: S-0041/D-35
-S-0041/D-36: S-0041/D-36
-S-0041/D-4: S-0041/D-4
-S-0041/D-5: S-0041/D-5
-S-0041/D-6: S-0041/D-6
-S-0041/D-7: S-0041/D-7
-S-0041/D-8: S-0041/D-8
-S-0041/D-9: S-0041/D-9
-S-0041/summary: S-0041/summary
-S-0041 (§10): S-0041/questions
-S-0041 (§11): S-0041/decisions
-S-0041/phasing: S-0041/phasing
-S-0041/motivation: S-0041/motivation
-S-0041/current-state: S-0041/current-state
-S-0041/goals: S-0041/goals
-S-0041/what-a-project-writes: S-0041/design
-S-0041/what-a-project-writes: S-0041/what-a-project-writes
-S-0041/what-the-compiler-checks: S-0041/what-the-compiler-checks
-S-0041/what-is-emitted: S-0041/what-is-emitted
-S-0041/what-is-refused-at-run-time: S-0041/what-is-refused-at-run-time
-S-0041/how-it-diffs: S-0041/how-it-diffs
-S-0041/the-quality-system-boundary: S-0041/the-quality-system-boundary
-S-0041/where-the-lowered-expression-lives-answers-d25: S-0041/where-the-lowered-expression-lives-answers-d25
-S-0041/tests: S-0041/tests
-S-0041/docs: S-0041/docs
-S-0041/out-of-scope: S-0041/out-of-scope
-S-0041/risks: S-0041/risks
-S-0042: S-0042
-S-0042/D-1: S-0042/D-1
-S-0042/D-10: S-0042/D-10
-S-0042/D-11: S-0042/D-11
-S-0042/D-12: S-0042/D-12
-S-0042/D-13: S-0042/D-13
-S-0042/D-14: S-0042/D-14
-S-0042/D-15: S-0042/D-15
-S-0042/D-16: S-0042/D-16
-S-0042/D-17: S-0042/D-17
-S-0042/D-18: S-0042/D-18
-S-0042/D-19: S-0042/D-19
-S-0042/D-2: S-0042/D-2
-S-0042/D-20: S-0042/D-20
-S-0042/D-21: S-0042/D-21
-S-0042/D-22: S-0042/D-22
-S-0042/D-23: S-0042/D-23
-S-0042/D-24: S-0042/D-24
-S-0042/D-25: S-0042/D-25
-S-0042/D-26: S-0042/D-26
-S-0042/D-3: S-0042/D-3
-S-0042/D-4: S-0042/D-4
-S-0042/D-5: S-0042/D-5
-S-0042/D-6: S-0042/D-6
-S-0042/D-7: S-0042/D-7
-S-0042/D-8: S-0042/D-8
-S-0042/D-9: S-0042/D-9
-S-0042/summary: S-0042/summary
-S-0042 (§10): S-0042/questions
-S-0042 (§11): S-0042/decisions
-S-0042/phasing: S-0042/phasing
-S-0042/motivation: S-0042/motivation
-S-0042/current-state: S-0042/current-state
-S-0042/goals: S-0042/goals
-S-0042/the-docs-floor-claims-not-links: S-0042/design
-S-0042/the-docs-floor-claims-not-links: S-0042/the-docs-floor-claims-not-links
-S-0042/per-package-coverage-floors: S-0042/per-package-coverage-floors
-S-0042/the-perf-gate: S-0042/the-perf-gate
-S-0042/rfcs-retired-md: S-0042/rfcs-retired-md
-S-0042/the-release-act: S-0042/the-release-act
-S-0042/tests: S-0042/tests
-S-0042/docs: S-0042/docs
-S-0042/out-of-scope: S-0042/out-of-scope
-S-0042/risks: S-0042/risks
-S-0043: S-0043
-S-0043/D-1: S-0043/D-1
-S-0043/D-10: S-0043/D-10
-S-0043/D-2: S-0043/D-2
-S-0043/D-3: S-0043/D-3
-S-0043/D-4: S-0043/D-4
-S-0043/D-5: S-0043/D-5
-S-0043/D-6: S-0043/D-6
-S-0043/D-7: S-0043/D-7
-S-0043/D-8: S-0043/D-8
-S-0043/D-9: S-0043/D-9
-S-0043/summary: S-0043/summary
-S-0043 (§10): S-0043/questions
-S-0043 (§11): S-0043/decisions
-S-0043/phasing: S-0043/phasing
-S-0043/motivation: S-0043/motivation
-S-0043/current-state: S-0043/current-state
-S-0043/goals: S-0043/goals
-S-0043/what-a-singular-test-is: S-0043/design
-S-0043/what-a-singular-test-is: S-0043/what-a-singular-test-is
-S-0043/what-is-emitted: S-0043/what-is-emitted
-S-0043/where-the-audits-come-from-and-the-one-thing-that-has-to-mov: S-0043/where-the-audits-come-from-and-the-one-thing-that-has-to-mov
-S-0043/which-refusals-lift-and-which-do-not: S-0043/which-refusals-lift-and-which-do-not
-S-0043/blocking-and-the-two-honest-weakenings: S-0043/blocking-and-the-two-honest-weakenings
-S-0043/severity-and-why-reconcile-stays-refused: S-0043/severity-and-why-reconcile-stays-refused
-S-0043/tests: S-0043/tests
-S-0043/docs: S-0043/docs
-S-0043/out-of-scope: S-0043/out-of-scope
-S-0043/risks: S-0043/risks
-S-0044: S-0044
-S-0044/D-1: S-0044/D-1
-S-0044/D-2: S-0044/D-2
-S-0044/D-3: S-0044/D-3
-S-0044/D-4: S-0044/D-4
-S-0044/D-5: S-0044/D-5
-S-0044/D-6: S-0044/D-6
-S-0044/D-7: S-0044/D-7
-S-0044/summary: S-0044/summary
-S-0044/what-was-measured: S-0044/what-was-measured
-S-0044/why-the-toutc-fix-does-not-generalise: S-0044/why-the-toutc-fix-does-not-generalise
-S-0044/options: S-0044/options
-S-0044 (§5): S-0044/decisions
-S-0044/what-fixed-looks-like: S-0044/what-fixed-looks-like
-S-0044/out-of-scope: S-0044/out-of-scope
-S-0045: S-0045
-S-0045/D-1: S-0045/D-1
-S-0045/D-2: S-0045/D-2
-S-0045/D-3: S-0045/D-3
-S-0045/D-4: S-0045/D-4
-S-0045/D-5: S-0045/D-5
-S-0045/summary: S-0045/summary
-S-0045/what-was-measured: S-0045/what-was-measured
-S-0045/the-fix-and-why-it-is-not-a-choice: S-0045/the-fix-and-why-it-is-not-a-choice
-S-0045 (§4): S-0045/decisions
-S-0045/what-fixed-looks-like: S-0045/what-fixed-looks-like
-S-0045/out-of-scope: S-0045/out-of-scope
-S-0045/d5-decided-where-a-declared-vs-produced-check-can-live: S-0045/d5-decided-where-a-declared-vs-produced-check-can-live
-S-0046: S-0046
-S-0046/D-1: S-0046/D-1
-S-0046/D-2: S-0046/D-2
-S-0046/D-3: S-0046/D-3
-S-0046/D-4: S-0046/D-4
-S-0046/D-5: S-0046/D-5
-S-0046/D-6: S-0046/D-6
-S-0046/summary: S-0046/summary
-S-0046/what-was-measured: S-0046/what-was-measured
-S-0046 (§3): S-0046/decisions
-S-0046/what-fixed-looks-like: S-0046/what-fixed-looks-like
-S-0046/out-of-scope: S-0046/out-of-scope
-S-0047: S-0047
-S-0047/D-1: S-0047/D-1
-S-0047/D-10: S-0047/D-10
-S-0047/D-2: S-0047/D-2
-S-0047/D-3: S-0047/D-3
-S-0047/D-4: S-0047/D-4
-S-0047/D-5: S-0047/D-5
-S-0047/D-6: S-0047/D-6
-S-0047/D-7: S-0047/D-7
-S-0047/D-8: S-0047/D-8
-S-0047/D-9: S-0047/D-9
-S-0047/summary: S-0047/summary
-S-0047 (§10): S-0047/questions
-S-0047 (§11): S-0047/decisions
-S-0047/phasing: S-0047/phasing
-S-0047/motivation: S-0047/motivation
-S-0047/current-state: S-0047/current-state
-S-0047/goals: S-0047/goals
-S-0047/the-value: S-0047/design
-S-0047/the-value: S-0047/the-value
-S-0047/what-open-means-exactly: S-0047/what-open-means-exactly
-S-0047/the-two-gaps-and-why-the-distinction-is-the-point: S-0047/the-two-gaps-and-why-the-distinction-is-the-point
-S-0047/termination-argued: S-0047/termination-argued
-S-0047/where-it-lives-and-where-it-does-not: S-0047/where-it-lives-and-where-it-does-not
-S-0047/tests: S-0047/tests
-S-0047/docs: S-0047/docs
-S-0047/out-of-scope: S-0047/out-of-scope
-S-0047/risks: S-0047/risks
-S-0048: S-0048
-S-0048/D-1: S-0048/D-1
-S-0048/D-2: S-0048/D-2
-S-0048/D-3: S-0048/D-3
-S-0048/D-4: S-0048/D-4
-S-0048/D-5: S-0048/D-5
-S-0048/D-6: S-0048/D-6
-S-0048/D-7: S-0048/D-7
-S-0048/D-8: S-0048/D-8
-S-0048/summary: S-0048/summary
-S-0048 (§10): S-0048/questions
-S-0048 (§11): S-0048/decisions
-S-0048/phasing: S-0048/phasing
-S-0048/motivation: S-0048/motivation
-S-0048/current-state: S-0048/current-state
-S-0048/goals: S-0048/goals
-S-0048/the-traversal-returns-a-sub-dag-not-paths: S-0048/design
-S-0048/the-traversal-returns-a-sub-dag-not-paths: S-0048/the-traversal-returns-a-sub-dag-not-paths
-S-0048/the-boundary-with-rfc-0030-s-provenance: S-0048/the-boundary-with-rfc-0030-s-provenance
-S-0048/every-label-is-handled-and-the-vocabulary-is-closed-here: S-0048/every-label-is-handled-and-the-vocabulary-is-closed-here
-S-0048/resolution-carries-the-graph: S-0048/resolution-carries-the-graph
-S-0048/cli: S-0048/cli
-S-0048/tests: S-0048/tests
-S-0048/docs: S-0048/docs
-S-0048/out-of-scope: S-0048/out-of-scope
-S-0048/risks: S-0048/risks
-S-0049: S-0049
-S-0049/D-1: S-0049/D-1
-S-0049/D-10: S-0049/D-10
-S-0049/D-11: S-0049/D-11
-S-0049/D-2: S-0049/D-2
-S-0049/D-3: S-0049/D-3
-S-0049/D-4: S-0049/D-4
-S-0049/D-5: S-0049/D-5
-S-0049/D-6: S-0049/D-6
-S-0049/D-7: S-0049/D-7
-S-0049/D-8: S-0049/D-8
-S-0049/D-9: S-0049/D-9
-S-0049/summary: S-0049/summary
-S-0049 (§10): S-0049/questions
-S-0049 (§11): S-0049/decisions
-S-0049/phasing: S-0049/phasing
-S-0049/motivation: S-0049/motivation
-S-0049/current-state: S-0049/current-state
-S-0049/goals: S-0049/goals
-S-0049/mapping-document: S-0049/design
-S-0049/mapping-document: S-0049/mapping-document
-S-0049/fieldprovenance-mapping: S-0049/fieldprovenance-mapping
-S-0049/what-the-readers-do-with-it: S-0049/what-the-readers-do-with-it
-S-0049/sorting: S-0049/sorting
-S-0049/tests: S-0049/tests
-S-0049/docs: S-0049/docs
-S-0049/out-of-scope: S-0049/out-of-scope
-S-0049/risks: S-0049/risks
-S-0004: S-0004
-S-0050: S-0050
-S-0050/D-1: S-0050/D-1
-S-0050/D-10: S-0050/D-10
-S-0050/D-11: S-0050/D-11
-S-0050/D-12: S-0050/D-12
-S-0050/D-13: S-0050/D-13
-S-0050/D-14: S-0050/D-14
-S-0050/D-15: S-0050/D-15
-S-0050/D-2: S-0050/D-2
-S-0050/D-3: S-0050/D-3
-S-0050/D-4: S-0050/D-4
-S-0050/D-5: S-0050/D-5
-S-0050/D-6: S-0050/D-6
-S-0050/D-7: S-0050/D-7
-S-0050/D-8: S-0050/D-8
-S-0050/D-9: S-0050/D-9
-S-0050/summary: S-0050/summary
-S-0050/risks: S-0050/risks
-S-0050/verification-sketch: S-0050/verification-sketch
-S-0050/implementation-checklist: S-0050/implementation-checklist
-S-0050 (§13): S-0050/decisions
-S-0050/motivation: S-0050/motivation
-S-0050/the-shape-of-the-addition: S-0050/the-shape-of-the-addition
-S-0050/design-derived-metrics-and-offsets: S-0050/design-derived-metrics-and-offsets
-S-0050/design-cumulative-windows: S-0050/design-cumulative-windows
-S-0050/design-metric-filters: S-0050/design-metric-filters
-S-0050/design-the-two-semantic-targets: S-0050/design-the-two-semantic-targets
-S-0050/design-the-planner: S-0050/design-the-planner
-S-0050/what-is-deliberately-absent: S-0050/what-is-deliberately-absent
-S-0051: S-0051
-S-0051/D-1: S-0051/D-1
-S-0051/D-2: S-0051/D-2
-S-0051/D-3: S-0051/D-3
-S-0051/D-4: S-0051/D-4
-S-0051/D-5: S-0051/D-5
-S-0051/D-6: S-0051/D-6
-S-0051/D-7: S-0051/D-7
-S-0051/summary: S-0051/summary
-S-0051 (§10): S-0051/questions
-S-0051 (§11): S-0051/decisions
-S-0051/phasing: S-0051/phasing
-S-0051/motivation: S-0051/motivation
-S-0051/current-state-the-pre-p2c-baseline: S-0051/current-state-the-pre-p2c-baseline
-S-0051/goals: S-0051/goals
-S-0051/current-state-the-pre-p2c-baseline: S-0051/design
-S-0051/why-d10-survives-being-reopened: S-0051/why-d10-survives-being-reopened
-S-0051/the-provenance-literals-move-down-one-level: S-0051/the-provenance-literals-move-down-one-level
-S-0051/replay-branches-on-sourcerelation: S-0051/replay-branches-on-sourcerelation
-S-0051/what-is-refused-still: S-0051/what-is-refused-still
-S-0051/tests: S-0051/tests
-S-0051/docs: S-0051/docs
-S-0051/out-of-scope: S-0051/out-of-scope
-S-0051/risks: S-0051/risks
-S-0052: S-0052
-S-0052/D-1: S-0052/D-1
-S-0052/D-2: S-0052/D-2
-S-0052/D-3: S-0052/D-3
-S-0052/D-4: S-0052/D-4
-S-0052/D-5: S-0052/D-5
-S-0052/D-6: S-0052/D-6
-S-0052/D-7: S-0052/D-7
-S-0052/D-8: S-0052/D-8
-S-0052/summary: S-0052/summary
-S-0052 (§10): S-0052/questions
-S-0052 (§11): S-0052/decisions
-S-0052/phasing: S-0052/phasing
-S-0052/motivation: S-0052/motivation
-S-0052/current-state: S-0052/current-state
-S-0052/goals: S-0052/goals
-S-0052/the-guard-and-where-it-lives: S-0052/design
-S-0052/the-guard-and-where-it-lives: S-0052/the-guard-and-where-it-lives
-S-0052/z-is-kept-and-why-that-is-a-line-rather-than-an-oversight: S-0052/z-is-kept-and-why-that-is-a-line-rather-than-an-oversight
-S-0052/why-null-and-not-the-right-answer: S-0052/why-null-and-not-the-right-answer
-S-0052/tests: S-0052/tests
-S-0052/docs: S-0052/docs
-S-0052/out-of-scope: S-0052/out-of-scope
-S-0052/risks: S-0052/risks
-S-0017: S-0017
-S-0053: S-0053
-S-0053/D-1: S-0053/D-1
-S-0053/D-10: S-0053/D-10
-S-0053/D-11: S-0053/D-11
-S-0053/D-12: S-0053/D-12
-S-0053/D-2: S-0053/D-2
-S-0053/D-3: S-0053/D-3
-S-0053/D-4: S-0053/D-4
-S-0053/D-5: S-0053/D-5
-S-0053/D-6: S-0053/D-6
-S-0053/D-7: S-0053/D-7
-S-0053/D-8: S-0053/D-8
-S-0053/D-9: S-0053/D-9
-S-0053/summary: S-0053/summary
-S-0053 (§10): S-0053/questions
-S-0053 (§11): S-0053/decisions
-S-0053/phasing: S-0053/phasing
-S-0053/current-state: S-0053/current-state
-S-0053/minimum-semantic-type: S-0053/minimum-semantic-type
-S-0053/additivity-algebra: S-0053/additivity-algebra
-S-0053/units-and-currency: S-0053/units-and-currency
-S-0053/derived-measures: S-0053/derived-measures
-S-0053/backward-compatibility: S-0053/backward-compatibility
-S-0053/diagnostics: S-0053/diagnostics
-S-0053/tests: S-0053/tests
-S-0005: S-0005
-S-0054: S-0054
-S-0054/D-1: S-0054/D-1
-S-0054/D-10: S-0054/D-10
-S-0054/D-11: S-0054/D-11
-S-0054/D-2: S-0054/D-2
-S-0054/D-3: S-0054/D-3
-S-0054/D-4: S-0054/D-4
-S-0054/D-5: S-0054/D-5
-S-0054/D-6: S-0054/D-6
-S-0054/D-7: S-0054/D-7
-S-0054/D-8: S-0054/D-8
-S-0054/D-9: S-0054/D-9
-S-0054 §: S-0054/11a-revised-phasing-supersedes-11
-S-0054/summary: S-0054/summary
-S-0054 (§10): S-0054/decisions
-S-0054/phasing: S-0054/phasing
-S-0054/current-state: S-0054/current-state
-S-0054/initial-capability: S-0054/initial-capability
-S-0054/semanticplan-ir: S-0054/semanticplan-ir
-S-0054/planning-rule: S-0054/planning-rule
-S-0054/target-lowering: S-0054/target-lowering
-S-0054/the-mart-contract-does-not-move: S-0054/the-mart-contract-does-not-move
-S-0054/tests: S-0054/tests
-S-0054 (§9): S-0054/questions
-S-0055: S-0055
-S-0055/D-1: S-0055/D-1
-S-0055/D-10: S-0055/D-10
-S-0055/D-11: S-0055/D-11
-S-0055/D-12: S-0055/D-12
-S-0055/D-13: S-0055/D-13
-S-0055/D-14: S-0055/D-14
-S-0055/D-15: S-0055/D-15
-S-0055/D-16: S-0055/D-16
-S-0055/D-17: S-0055/D-17
-S-0055/D-18: S-0055/D-18
-S-0055/D-2: S-0055/D-2
-S-0055/D-3: S-0055/D-3
-S-0055/D-4: S-0055/D-4
-S-0055/D-5: S-0055/D-5
-S-0055/D-6: S-0055/D-6
-S-0055/D-7: S-0055/D-7
-S-0055/D-8: S-0055/D-8
-S-0055/D-9: S-0055/D-9
-S-0055 §: S-0055/13a-phasing-restated
-S-0055/summary: S-0055/summary
-S-0055/tests: S-0055/tests
-S-0055 (§11): S-0055/questions
-S-0055 (§12): S-0055/decisions
-S-0055/phasing: S-0055/phasing
-S-0055/preconditions: S-0055/preconditions
-S-0055/metric-partitioning: S-0055/metric-partitioning
-S-0055/branch-plan: S-0055/branch-plan
-S-0055/join-of-aggregate-branches: S-0055/join-of-aggregate-branches
-S-0055/filters: S-0055/filters
-S-0055/derived-metrics: S-0055/derived-metrics
-S-0055/measure-classes-held-back: S-0055/measure-classes-held-back
-S-0055/cost-is-secondary-to-soundness: S-0055/cost-is-secondary-to-soundness
-S-0056: S-0056
-S-0056/D-1: S-0056/D-1
-S-0056/D-10: S-0056/D-10
-S-0056/D-11: S-0056/D-11
-S-0056/D-12: S-0056/D-12
-S-0056/D-13: S-0056/D-13
-S-0056/D-2: S-0056/D-2
-S-0056/D-3: S-0056/D-3
-S-0056/D-4: S-0056/D-4
-S-0056/D-5: S-0056/D-5
-S-0056/D-6: S-0056/D-6
-S-0056/D-7: S-0056/D-7
-S-0056/D-8: S-0056/D-8
-S-0056/D-9: S-0056/D-9
-S-0056/inclusion-rule: S-0056/inclusion-rule
-S-0056 (§10): S-0056/decisions
-S-0056/phasing: S-0056/phasing
-S-0056/why-this-is-not-the-dirty-corpus: S-0056/why-this-is-not-the-dirty-corpus
-S-0056/initial-case-set: S-0056/initial-case-set
-S-0056/case-layout: S-0056/case-layout
-S-0056/expected-artifacts: S-0056/expected-artifacts
-S-0056/engine-execution: S-0056/engine-execution
-S-0056/sourcing-and-regression-policy: S-0056/sourcing-and-regression-policy
-S-0056/corpus-as-design-gate: S-0056/corpus-as-design-gate
-S-0056 (§9): S-0056/questions
-S-0006: S-0006
-S-0057: S-0057
-S-0057/D-1: S-0057/D-1
-S-0057/D-2: S-0057/D-2
-S-0057/D-3: S-0057/D-3
-S-0057/D-4: S-0057/D-4
-S-0057/D-5: S-0057/D-5
-S-0057/D-6: S-0057/D-6
-S-0057/D-7: S-0057/D-7
-S-0057/D-8: S-0057/D-8
-S-0057/summary: S-0057/summary
-S-0057/current-state: S-0057/current-state
-S-0057/bloomery-check: S-0057/bloomery-check
-S-0057/why-not-start-with-bloomery-check-dbtproject: S-0057/why-not-start-with-bloomery-check-dbtproject
-S-0057/p2-mechanical-imports: S-0057/p2-mechanical-imports
-S-0057/ci-integration: S-0057/ci-integration
-S-0057 (§7): S-0057/questions
-S-0057 (§8): S-0057/decisions
-S-0057/phasing: S-0057/phasing
-S-0058: S-0058
-S-0058/D-1: S-0058/D-1
-S-0058/D-2: S-0058/D-2
-S-0058/D-3: S-0058/D-3
-S-0058/D-4: S-0058/D-4
-S-0058/D-5: S-0058/D-5
-S-0058/D-6: S-0058/D-6
-S-0058/D-7: S-0058/D-7
-S-0058/the-core-claim: S-0058/the-core-claim
-S-0058 (§10): S-0058/decisions
-S-0058/phasing: S-0058/phasing
-S-0058/the-planner-claim: S-0058/the-planner-claim
-S-0058/representation-versus-answerability: S-0058/representation-versus-answerability
-S-0058/the-closed-world-statement: S-0058/the-closed-world-statement
-S-0058/the-target-engine-boundary: S-0058/the-target-engine-boundary
-S-0058/what-bloomery-explicitly-does-not-prove: S-0058/what-bloomery-explicitly-does-not-prove
-S-0058/readme-positioning: S-0058/readme-positioning
-S-0058/the-documentation-test: S-0058/the-documentation-test
-S-0058 (§9): S-0058/questions
-S-0012: S-0012
-S-0013: S-0013
-S-0014: S-0014
-S-0015: S-0015
-S-0016: S-0016
-S-0059: S-0059
-S-0059/D-1: S-0059/D-1
-S-0059/D-10: S-0059/D-10
-S-0059/D-11: S-0059/D-11
-S-0059/D-12: S-0059/D-12
-S-0059/D-13: S-0059/D-13
-S-0059/D-2: S-0059/D-2
-S-0059/D-3: S-0059/D-3
-S-0059/D-4: S-0059/D-4
-S-0059/D-5: S-0059/D-5
-S-0059/D-6: S-0059/D-6
-S-0059/D-7: S-0059/D-7
-S-0059/D-8: S-0059/D-8
-S-0059/D-9: S-0059/D-9
-S-0059/summary: S-0059/summary
-S-0059 (§10): S-0059/questions
-S-0059 (§11): S-0059/decisions
-S-0059/phasing: S-0059/phasing
-S-0059/motivation: S-0059/motivation
-S-0059/current-state: S-0059/current-state
-S-0059/goals: S-0059/goals
-S-0059/metricflow-as-a-fourth-core-target: S-0059/design
-S-0059/metricflow-as-a-fourth-core-target: S-0059/metricflow-as-a-fourth-core-target
-S-0059/the-node-id-collision-refused-at-its-cause: S-0059/the-node-id-collision-refused-at-its-cause
-S-0059/onfail-flag-on-a-tier-2-output: S-0059/onfail-flag-on-a-tier-2-output
-S-0059/the-two-stale-rationales: S-0059/the-two-stale-rationales
-S-0059/tests: S-0059/tests
-S-0059/docs: S-0059/docs
-S-0059/out-of-scope: S-0059/out-of-scope
-S-0059/risks: S-0059/risks
-S-0060: S-0060
-S-0060/D-1: S-0060/D-1
-S-0060/D-10: S-0060/D-10
-S-0060/D-11: S-0060/D-11
-S-0060/D-12: S-0060/D-12
-S-0060/D-13: S-0060/D-13
-S-0060/D-14: S-0060/D-14
-S-0060/D-15: S-0060/D-15
-S-0060/D-2: S-0060/D-2
-S-0060/D-3: S-0060/D-3
-S-0060/D-4: S-0060/D-4
-S-0060/D-5: S-0060/D-5
-S-0060/D-6: S-0060/D-6
-S-0060/D-7: S-0060/D-7
-S-0060/D-8: S-0060/D-8
-S-0060/D-9: S-0060/D-9
-S-0060/summary: S-0060/summary
-S-0060 (§10): S-0060/questions
-S-0060 (§11): S-0060/decisions
-S-0060/phasing: S-0060/phasing
-S-0060/motivation: S-0060/motivation
-S-0060/current-state: S-0060/current-state
-S-0060/goals: S-0060/goals
-S-0060/the-reject-table: S-0060/design
-S-0060/the-reject-table: S-0060/the-reject-table
-S-0060/replay-as-a-run-operation-macro: S-0060/replay-as-a-run-operation-macro
-S-0060/the-reconcile-model-and-its-audit: S-0060/the-reconcile-model-and-its-audit
-S-0060/the-quality-mart-and-a-refusal-deleted-rather-than-narrowed: S-0060/the-quality-mart-and-a-refusal-deleted-rather-than-narrowed
-S-0060/what-stays-refused: S-0060/what-stays-refused
-S-0060/tests: S-0060/tests
-S-0060/docs: S-0060/docs
-S-0060/out-of-scope: S-0060/out-of-scope
-S-0060/risks: S-0060/risks
-S-0011: S-0011
-S-0061: S-0061
-S-0061/D-1: S-0061/D-1
-S-0061/D-2: S-0061/D-2
-S-0061/D-3: S-0061/D-3
-S-0061/D-4: S-0061/D-4
-S-0061/D-5: S-0061/D-5
-S-0061/D-6: S-0061/D-6
-S-0061/D-7: S-0061/D-7
-S-0061/summary: S-0061/summary
-S-0061 (§10): S-0061/questions
-S-0061 (§11): S-0061/decisions
-S-0061/phasing: S-0061/phasing
-S-0061/motivation: S-0061/motivation
-S-0061/current-state-measured: S-0061/current-state-measured
-S-0061/goals: S-0061/goals
-S-0061/current-state-measured: S-0061/design
-S-0061/the-artifact: S-0061/the-artifact
-S-0061/why-start-is-derived-rather-than-declared: S-0061/why-start-is-derived-rather-than-declared
-S-0061/the-project-with-no-date-dimension: S-0061/the-project-with-no-date-dimension
-S-0061/tests: S-0061/tests
-S-0061/docs: S-0061/docs
-S-0061/out-of-scope: S-0061/out-of-scope
-S-0061/risks: S-0061/risks
-S-0062: S-0062
-S-0062/D-1: S-0062/D-1
-S-0062/D-10: S-0062/D-10
-S-0062/D-11: S-0062/D-11
-S-0062/D-12: S-0062/D-12
-S-0062/D-2: S-0062/D-2
-S-0062/D-3: S-0062/D-3
-S-0062/D-4: S-0062/D-4
-S-0062/D-5: S-0062/D-5
-S-0062/D-6: S-0062/D-6
-S-0062/D-7: S-0062/D-7
-S-0062/D-8: S-0062/D-8
-S-0062/D-9: S-0062/D-9
-S-0062/summary: S-0062/summary
-S-0062 (§10): S-0062/questions
-S-0062 (§11): S-0062/decisions
-S-0062/phasing: S-0062/phasing
-S-0062/motivation: S-0062/motivation
-S-0062/current-state: S-0062/current-state
-S-0062/goals: S-0062/goals
-S-0062/owner: S-0062/design
-S-0062/owner: S-0062/owner
-S-0062/classification: S-0062/classification
-S-0062/grants: S-0062/grants
-S-0062/what-the-tenancy-guard-requires: S-0062/what-the-tenancy-guard-requires
-S-0062/tests: S-0062/tests
-S-0062/docs: S-0062/docs
-S-0062/out-of-scope: S-0062/out-of-scope
-S-0062/risks: S-0062/risks
-S-0063: S-0063
-S-0063/D-1: S-0063/D-1
-S-0063/D-2: S-0063/D-2
-S-0063/D-7: S-0063/D-7
-S-0063/D-3: S-0063/D-3
-S-0063/D-4: S-0063/D-4
-S-0063/D-5: S-0063/D-5
-S-0063/D-6: S-0063/D-6
-S-0063/D-7: S-0063/D-7
-S-0063/summary: S-0063/summary
-S-0063 (§10): S-0063/questions
-S-0063 (§11): S-0063/decisions
-S-0063/phasing: S-0063/phasing
-S-0063/motivation: S-0063/motivation
-S-0063/current-state: S-0063/current-state
-S-0063/goals: S-0063/goals
-S-0063/the-document: S-0063/design
-S-0063/the-document: S-0063/the-document
-S-0063/the-graph: S-0063/the-graph
-S-0063/targets: S-0063/targets
-S-0063/plan: S-0063/plan
-S-0063/tests: S-0063/tests
-S-0063/docs: S-0063/docs
-S-0063/out-of-scope: S-0063/out-of-scope
-S-0063/risks: S-0063/risks
-S-0064: S-0064
-S-0064/D-1: S-0064/D-1
-S-0064/D-10: S-0064/D-10
-S-0064/D-2: S-0064/D-2
-S-0064/D-8: S-0064/D-8
-S-0064/D-9: S-0064/D-9
-S-0064/D-10: S-0064/D-10
-S-0064/D-3: S-0064/D-3
-S-0064/D-4: S-0064/D-4
-S-0064/D-5: S-0064/D-5
-S-0064/D-6: S-0064/D-6
-S-0064/D-7: S-0064/D-7
-S-0064/D-8: S-0064/D-8
-S-0064/D-9: S-0064/D-9
-S-0064/summary: S-0064/summary
-S-0064 (§10): S-0064/questions
-S-0064 (§11): S-0064/decisions
-S-0064/phasing: S-0064/phasing
-S-0064/motivation: S-0064/motivation
-S-0064/current-state: S-0064/current-state
-S-0064/goals: S-0064/goals
-S-0064/the-spec-surface: S-0064/design
-S-0064/the-spec-surface: S-0064/the-spec-surface
-S-0064/a-one-relation-several-mappings: S-0064/a-one-relation-several-mappings
-S-0064/targets: S-0064/targets
-S-0064/what-a-reader-is-told: S-0064/what-a-reader-is-told
-S-0064/tests: S-0064/tests
-S-0064/docs: S-0064/docs
-S-0064/out-of-scope: S-0064/out-of-scope
-S-0064/risks: S-0064/risks
-S-0065: S-0065
-S-0065/D-1: S-0065/D-1
-S-0065/D-10: S-0065/D-10
-S-0065/D-11: S-0065/D-11
-S-0065/D-12: S-0065/D-12
-S-0065/D-13: S-0065/D-13
-S-0065/D-14: S-0065/D-14
-S-0065/D-15: S-0065/D-15
-S-0065/D-16: S-0065/D-16
-S-0065/D-2: S-0065/D-2
-S-0065/D-3: S-0065/D-3
-S-0065/D-4: S-0065/D-4
-S-0065/D-5: S-0065/D-5
-S-0065/D-6: S-0065/D-6
-S-0065/D-7: S-0065/D-7
-S-0065/D-8: S-0065/D-8
-S-0065/D-9: S-0065/D-9
-S-0065/summary: S-0065/summary
-S-0065 (§10): S-0065/questions
-S-0065 (§11): S-0065/decisions
-S-0065/phasing: S-0065/phasing
-S-0065/motivation: S-0065/motivation
-S-0065/current-state: S-0065/current-state
-S-0065/goals: S-0065/goals
-S-0065/overview: S-0065/design
-S-0065/the-shape: S-0065/the-shape
-S-0065/the-obligation: S-0065/the-obligation
-S-0065/targets: S-0065/targets
-S-0065/tests: S-0065/tests
-S-0065/docs: S-0065/docs
-S-0065/out-of-scope: S-0065/out-of-scope
-S-0065/risks: S-0065/risks
-S-0002: S-0002
-S-0003: S-0003
-S-0066: S-0066
-S-0066/D-1: S-0066/D-1
-S-0066/D-10: S-0066/D-10
-S-0066/D-2: S-0066/D-2
-S-0066/D-3: S-0066/D-3
-S-0066/D-4: S-0066/D-4
-S-0066/D-5: S-0066/D-5
-S-0066/D-6: S-0066/D-6
-S-0066/D-7: S-0066/D-7
-S-0066/D-8: S-0066/D-8
-S-0066/D-9: S-0066/D-9
-S-0066/summary: S-0066/summary
-S-0066 (§10): S-0066/questions
-S-0066 (§11): S-0066/decisions
-S-0066/phasing: S-0066/phasing
-S-0066/motivation: S-0066/motivation
-S-0066/current-state: S-0066/current-state
-S-0066/goals: S-0066/goals
-S-0066/the-input-currency-is-one-of-three-things: S-0066/design
-S-0066/the-input-currency-is-one-of-three-things: S-0066/the-input-currency-is-one-of-three-things
-S-0066/from-stays-and-is-checked: S-0066/from-stays-and-is-checked
-S-0066/the-column-s-currency-is-the-chain-s-last-conversion: S-0066/the-column-s-currency-is-the-chain-s-last-conversion
-S-0066/r009-and-what-it-may-cite: S-0066/r009-and-what-it-may-cite
-S-0066/tests: S-0066/tests
-S-0066/docs: S-0066/docs
-S-0066/out-of-scope: S-0066/out-of-scope
-S-0066/risks: S-0066/risks
-S-0067: S-0067
-S-0067/D-1: S-0067/D-1
-S-0067/D-10: S-0067/D-10
-S-0067/D-11: S-0067/D-11
-S-0067/D-12: S-0067/D-12
-S-0067/D-13: S-0067/D-13
-S-0067/D-14: S-0067/D-14
-S-0067/D-15: S-0067/D-15
-S-0067/D-16: S-0067/D-16
-S-0067/D-2: S-0067/D-2
-S-0067/D-3: S-0067/D-3
-S-0067/D-4: S-0067/D-4
-S-0067/D-5: S-0067/D-5
-S-0067/D-6: S-0067/D-6
-S-0067/D-7: S-0067/D-7
-S-0067/D-8: S-0067/D-8
-S-0067/D-9: S-0067/D-9
-S-0067/summary: S-0067/summary
-S-0067 (§10): S-0067/questions
-S-0067 (§11): S-0067/decisions
-S-0067/phasing: S-0067/phasing
-S-0067/motivation: S-0067/motivation
-S-0067/current-state: S-0067/current-state
-S-0067/goals: S-0067/goals
-S-0067/the-field: S-0067/design
-S-0067/the-field: S-0067/the-field
-S-0067/node-id-construction: S-0067/node-id-construction
-S-0067/what-plan-gains: S-0067/what-plan-gains
-S-0067/display: S-0067/display
-S-0067/tests: S-0067/tests
-S-0067/docs: S-0067/docs
-S-0067/out-of-scope: S-0067/out-of-scope
-S-0067/risks: S-0067/risks
-S-0068: S-0068
-S-0068/D-1: S-0068/D-1
-S-0068/D-2: S-0068/D-2
-S-0068/D-3: S-0068/D-3
-S-0068/D-4: S-0068/D-4
-S-0068/D-5: S-0068/D-5
-S-0068/D-6: S-0068/D-6
-S-0068/summary: S-0068/summary
-S-0068 (§10): S-0068/questions
-S-0068 (§11): S-0068/decisions
-S-0068/phasing: S-0068/phasing
-S-0068/motivation: S-0068/motivation
-S-0068/current-state: S-0068/current-state
-S-0068/goals: S-0068/goals
-S-0068/where-history-comes-from: S-0068/design
-S-0068/where-history-comes-from: S-0068/where-history-comes-from
-S-0068/the-resolution-step: S-0068/the-resolution-step
-S-0068/what-a-refusal-looks-like: S-0068/what-a-refusal-looks-like
-S-0068/tests: S-0068/tests
-S-0068/docs: S-0068/docs
-S-0068/out-of-scope: S-0068/out-of-scope
-S-0068/risks: S-0068/risks
-S-0069: S-0069
-S-0069/D-1: S-0069/D-1
-S-0069/D-10: S-0069/D-10
-S-0069/D-11: S-0069/D-11
-S-0069/D-12: S-0069/D-12
-S-0069/D-13: S-0069/D-13
-S-0069/D-2: S-0069/D-2
-S-0069/D-3: S-0069/D-3
-S-0069/D-4: S-0069/D-4
-S-0069/D-5: S-0069/D-5
-S-0069/D-6: S-0069/D-6
-S-0069/D-7: S-0069/D-7
-S-0069/D-8: S-0069/D-8
-S-0069/D-9: S-0069/D-9
-S-0069/summary: S-0069/summary
-S-0069 (§10): S-0069/questions
-S-0069 (§11): S-0069/decisions
-S-0069/phasing: S-0069/phasing
-S-0069/motivation: S-0069/motivation
-S-0069/current-state: S-0069/current-state
-S-0069/goals: S-0069/goals
-S-0069/the-edge: S-0069/design
-S-0069/the-edge: S-0069/the-edge
-S-0069/where-the-versions-come-from: S-0069/where-the-versions-come-from
-S-0069/the-command-surface: S-0069/the-command-surface
-S-0069/relation-to-the-proof-ir: S-0069/relation-to-the-proof-ir
-S-0069/tests: S-0069/tests
-S-0069/docs: S-0069/docs
-S-0069/out-of-scope: S-0069/out-of-scope
-S-0069/risks: S-0069/risks
-S-0070: S-0070
-S-0070/D-1: S-0070/D-1
-S-0070/D-10: S-0070/D-10
-S-0070/D-11: S-0070/D-11
-S-0070/D-12: S-0070/D-12
-S-0070/D-13: S-0070/D-13
-S-0070/D-14: S-0070/D-14
-S-0070/D-15: S-0070/D-15
-S-0070/D-16: S-0070/D-16
-S-0070/D-17: S-0070/D-17
-S-0070/D-18: S-0070/D-18
-S-0070/D-19: S-0070/D-19
-S-0070/D-2: S-0070/D-2
-S-0070/D-20: S-0070/D-20
-S-0070/D-21: S-0070/D-21
-S-0070/D-3: S-0070/D-3
-S-0070/D-4: S-0070/D-4
-S-0070/D-5: S-0070/D-5
-S-0070/D-6: S-0070/D-6
-S-0070/D-7: S-0070/D-7
-S-0070/D-8: S-0070/D-8
-S-0070/D-9: S-0070/D-9
-S-0070/summary: S-0070/summary
-S-0070 (§10): S-0070/questions
-S-0070 (§11): S-0070/decisions
-S-0070/phasing: S-0070/phasing
-S-0070/motivation: S-0070/motivation
-S-0070/current-state: S-0070/current-state
-S-0070/goals: S-0070/goals
-S-0070/the-grades-and-what-they-project-from: S-0070/design
-S-0070/the-grades-and-what-they-project-from: S-0070/the-grades-and-what-they-project-from
-S-0070/the-annotation: S-0070/the-annotation
-S-0070/the-refusal: S-0070/the-refusal
-S-0070/tests: S-0070/tests
-S-0070/docs: S-0070/docs
-S-0070/out-of-scope: S-0070/out-of-scope
-S-0070/risks: S-0070/risks
-S-0071: S-0071
-S-0071/D-1: S-0071/D-1
-S-0071/D-2: S-0071/D-2
-S-0071/D-3: S-0071/D-3
-S-0071/D-4: S-0071/D-4
-S-0071/D-5: S-0071/D-5
-S-0071/D-6: S-0071/D-6
-S-0071/D-7: S-0071/D-7
-S-0071/D-8: S-0071/D-8
-S-0071/summary: S-0071/summary
-S-0071 (§10): S-0071/questions
-S-0071 (§11): S-0071/decisions
-S-0071/phasing: S-0071/phasing
-S-0071/motivation: S-0071/motivation
-S-0071/current-state: S-0071/current-state
-S-0071/goals: S-0071/goals
-S-0071/the-shape-of-the-addition: S-0071/design
-S-0071/the-shape-of-the-addition: S-0071/the-shape-of-the-addition
-S-0071/compute-arithmetic-above-an-aggregate: S-0071/compute-arithmetic-above-an-aggregate
-S-0071/reduce-one-named-dimension-collapsed-by-a-declared-rule: S-0071/reduce-one-named-dimension-collapsed-by-a-declared-rule
-S-0071/window-accumulation-across-rows-at-query-time: S-0071/window-accumulation-across-rows-at-query-time
-S-0071/per-measure-restriction: S-0071/per-measure-restriction
-S-0071/making-the-field-non-optional: S-0071/making-the-field-non-optional
-S-0071/tests: S-0071/tests
-S-0071/docs: S-0071/docs
-S-0071/out-of-scope: S-0071/out-of-scope
-S-0071/risks: S-0071/risks
-S-0072: S-0072
-S-0072/D-1: S-0072/D-1
-S-0072/D-2: S-0072/D-2
-S-0072/D-3: S-0072/D-3
-S-0072/D-4: S-0072/D-4
-S-0072/D-5: S-0072/D-5
-S-0072/D-6: S-0072/D-6
-S-0072/D-7: S-0072/D-7
-S-0072/D-8: S-0072/D-8
-S-0072/D-9: S-0072/D-9
-S-0072/summary: S-0072/summary
-S-0072 (§10): S-0072/questions
-S-0072 (§11): S-0072/decisions
-S-0072/phasing: S-0072/phasing
-S-0072/motivation: S-0072/motivation
-S-0072/current-state: S-0072/current-state
-S-0072/goals: S-0072/goals
-S-0072/the-node: S-0072/design
-S-0072/the-node: S-0072/the-node
-S-0072/the-edges: S-0072/the-edges
-S-0072/what-is-deliberately-absent-and-why: S-0072/what-is-deliberately-absent-and-why
-S-0072/rollups: S-0072/rollups
-S-0072/tests: S-0072/tests
-S-0072/docs: S-0072/docs
-S-0072/out-of-scope: S-0072/out-of-scope
-S-0072/risks: S-0072/risks
-S-0073: S-0073
-S-0073/D-1: S-0073/D-1
-S-0073/D-2: S-0073/D-2
-S-0073/D-3: S-0073/D-3
-S-0073/D-4: S-0073/D-4
-S-0073/D-5: S-0073/D-5
-S-0073/D-6: S-0073/D-6
-S-0073/summary: S-0073/summary
-S-0073 (§10): S-0073/questions
-S-0073 (§11): S-0073/decisions
-S-0073/phasing: S-0073/phasing
-S-0073/motivation: S-0073/motivation
-S-0073/current-state: S-0073/current-state
-S-0073/goals: S-0073/goals
-S-0073/the-decision: S-0073/design
-S-0073/the-decision: S-0073/the-decision
-S-0073/why-the-cli-is-the-wrong-place-for-the-convenience: S-0073/why-the-cli-is-the-wrong-place-for-the-convenience
-S-0073/what-ships-instead: S-0073/what-ships-instead
-S-0073/tests: S-0073/tests
-S-0073/docs: S-0073/docs
-S-0073/out-of-scope: S-0073/out-of-scope
-S-0073/risks: S-0073/risks
-S-0074: S-0074
-S-0074/D-1: S-0074/D-1
-S-0074/D-10: S-0074/D-10
-S-0074/D-11: S-0074/D-11
-S-0074/D-12: S-0074/D-12
-S-0074/D-13: S-0074/D-13
-S-0074/D-14: S-0074/D-14
-S-0074/D-2: S-0074/D-2
-S-0074/D-3: S-0074/D-3
-S-0074/D-4: S-0074/D-4
-S-0074/D-5: S-0074/D-5
-S-0074/D-6: S-0074/D-6
-S-0074/D-7: S-0074/D-7
-S-0074/D-8: S-0074/D-8
-S-0074/D-9: S-0074/D-9
-S-0074/summary: S-0074/summary
-S-0074 (§10): S-0074/questions
-S-0074 (§11): S-0074/decisions
-S-0074/phasing: S-0074/phasing
-S-0074/motivation: S-0074/motivation
-S-0074/current-state: S-0074/current-state
-S-0074/goals: S-0074/goals
-S-0074/the-value: S-0074/design
-S-0074/the-value: S-0074/the-value
-S-0074/identity: S-0074/identity
-S-0074/bloomery-never-parses-an-instant: S-0074/bloomery-never-parses-an-instant
-S-0074/the-surface: S-0074/the-surface
-S-0074/tests: S-0074/tests
-S-0074/docs: S-0074/docs
-S-0074/out-of-scope: S-0074/out-of-scope
-S-0074/risks: S-0074/risks
-S-0075: S-0075
-S-0075/D-1: S-0075/D-1
-S-0075/D-10: S-0075/D-10
-S-0075/D-2: S-0075/D-2
-S-0075/D-3: S-0075/D-3
-S-0075/D-4: S-0075/D-4
-S-0075/D-5: S-0075/D-5
-S-0075/D-6: S-0075/D-6
-S-0075/D-7: S-0075/D-7
-S-0075/D-8: S-0075/D-8
-S-0075/D-9: S-0075/D-9
-S-0075/summary: S-0075/summary
-S-0075 (§10): S-0075/questions
-S-0075 (§11): S-0075/decisions
-S-0075/phasing: S-0075/phasing
-S-0075/motivation: S-0075/motivation
-S-0075/current-state: S-0075/current-state
-S-0075/goals: S-0075/goals
-S-0075/why-metricflow-and-not-dbt: S-0075/design
-S-0075/why-metricflow-and-not-dbt: S-0075/why-metricflow-and-not-dbt
-S-0075/the-mapping-field-by-field: S-0075/the-mapping-field-by-field
-S-0075/where-the-provenance-lives: S-0075/where-the-provenance-lives
-S-0075/when-two-relationships-are-the-same-relationship: S-0075/when-two-relationships-are-the-same-relationship
-S-0075/the-command: S-0075/the-command
-S-0075/tests: S-0075/tests
-S-0075/docs: S-0075/docs
-S-0075/out-of-scope: S-0075/out-of-scope
-S-0075/risks: S-0075/risks
-S-0008: S-0008
-S-0009: S-0009
-S-0010: S-0010
-S-0076: S-0076
-S-0076/D-1: S-0076/D-1
-S-0076/D-2: S-0076/D-2
-S-0076/D-3: S-0076/D-3
-S-0076/D-4: S-0076/D-4
-S-0076/D-5: S-0076/D-5
-S-0076/D-6: S-0076/D-6
-S-0076/D-7: S-0076/D-7
-S-0076/D-8: S-0076/D-8
-S-0076/summary: S-0076/summary
-S-0076 (§10): S-0076/questions
-S-0076 (§11): S-0076/decisions
-S-0076/phasing: S-0076/phasing
-S-0076/motivation: S-0076/motivation
-S-0076/current-state: S-0076/current-state
-S-0076/goals: S-0076/goals
-S-0076/toutc-s-argument-is-already-the-declaration: S-0076/design
-S-0076/toutc-s-argument-is-already-the-declaration: S-0076/toutc-s-argument-is-already-the-declaration
-S-0076/zonein-is-how-a-utc-source-says-so: S-0076/zonein-is-how-a-utc-source-says-so
-S-0076/r018-and-where-it-fires: S-0076/r018-and-where-it-fires
-S-0076 (§5.4): S-0076/alternatives
-S-0076/tests: S-0076/tests
-S-0076/docs: S-0076/docs
-S-0076/out-of-scope: S-0076/out-of-scope
-S-0076/risks: S-0076/risks
-S-0077: S-0077
-S-0077/D-1: S-0077/D-1
-S-0077/D-10: S-0077/D-10
-S-0077/D-11: S-0077/D-11
-S-0077/D-12: S-0077/D-12
-S-0077/D-13: S-0077/D-13
-S-0077/D-14: S-0077/D-14
-S-0077/D-15: S-0077/D-15
-S-0077/D-16: S-0077/D-16
-S-0077/D-17: S-0077/D-17
-S-0077/D-18: S-0077/D-18
-S-0077/D-2: S-0077/D-2
-S-0077/D-3: S-0077/D-3
-S-0077/D-4: S-0077/D-4
-S-0077/D-5: S-0077/D-5
-S-0077/D-6: S-0077/D-6
-S-0077/D-7: S-0077/D-7
-S-0077/D-8: S-0077/D-8
-S-0077/D-9: S-0077/D-9
-S-0077/summary: S-0077/summary
-S-0077 (§10): S-0077/questions
-S-0077 (§11): S-0077/decisions
-S-0077/phasing: S-0077/phasing
-S-0077/motivation: S-0077/motivation
-S-0077/current-state: S-0077/current-state
-S-0077/goals: S-0077/goals
-S-0077/the-refusal-is-the-product: S-0077/design
-S-0077/the-refusal-is-the-product: S-0077/the-refusal-is-the-product
-S-0077/operand-restrictions-must-agree-whether-or-not-zero-is-invol: S-0077/operand-restrictions-must-agree-whether-or-not-zero-is-invol
-S-0077/what-the-refusal-says: S-0077/what-the-refusal-says
-S-0077 (§5.4): S-0077/alternatives
-S-0077/tests: S-0077/tests
-S-0077/docs: S-0077/docs
-S-0077/out-of-scope: S-0077/out-of-scope
-S-0077/risks: S-0077/risks
-S-0007: S-0007
+# Keys are the old citations' own form: `RFC 0001`, `RFC 0001 §5.1`, `RFC 0001 D3`
+# (lettered and aliased ids too: `RFC 0056 D2a`, `RFC 0015 D-Q1`). Rebuilt 2026-12-13
+# from the RFC texts at accaa849^ (S-0078/D-1): the citation rewrite had turned
+# the keys into their own values, and 60 of them collided.
+RFC 0001: S-0018
+RFC 0001 D1: S-0018/D-1
+RFC 0001 D10: S-0018/D-10
+RFC 0001 D11: S-0018/D-11
+RFC 0001 D12: S-0018/D-12
+RFC 0001 D2: S-0018/D-2
+RFC 0001 D3: S-0018/D-3
+RFC 0001 D4: S-0018/D-4
+RFC 0001 D5: S-0018/D-5
+RFC 0001 D6: S-0018/D-6
+RFC 0001 D7: S-0018/D-7
+RFC 0001 D8: S-0018/D-8
+RFC 0001 D9: S-0018/D-9
+'RFC 0001 §1': S-0018/summary
+'RFC 0001 §10': S-0018/questions
+'RFC 0001 §11': S-0018/decisions
+'RFC 0001 §12': S-0018/phasing
+'RFC 0001 §2': S-0018/motivation
+'RFC 0001 §3': S-0018/current-state
+'RFC 0001 §4': S-0018/goals
+'RFC 0001 §5': S-0018/design
+'RFC 0001 §5.1': S-0018/layout
+'RFC 0001 §5.2': S-0018/pyproject
+'RFC 0001 §5.3': S-0018/justfile
+'RFC 0001 §5.4': S-0018/workflows
+'RFC 0001 §5.5': S-0018/docs-section
+'RFC 0001 §5.6': S-0018/process-files
+'RFC 0001 §6': S-0018/tests
+'RFC 0001 §7': S-0018/docs
+'RFC 0001 §8': S-0018/out-of-scope
+'RFC 0001 §9': S-0018/risks
+RFC 0002: S-0019
+RFC 0002 D1: S-0019/D-1
+RFC 0002 D10: S-0019/D-10
+RFC 0002 D14: S-0019/D-14
+RFC 0002 D2: S-0019/D-2
+RFC 0002 D3: S-0019/D-3
+RFC 0002 D4: S-0019/D-4
+RFC 0002 D5: S-0019/D-5
+RFC 0002 D6: S-0019/D-6
+RFC 0002 D7: S-0019/D-7
+RFC 0002 D8: S-0019/D-8
+RFC 0002 D9: S-0019/D-9
+'RFC 0002 §1': S-0019/summary
+'RFC 0002 §10': S-0019/questions
+'RFC 0002 §11': S-0019/decisions
+'RFC 0002 §12': S-0019/phasing
+'RFC 0002 §2': S-0019/motivation
+'RFC 0002 §3': S-0019/current-state
+'RFC 0002 §4': S-0019/goals
+'RFC 0002 §5': S-0019/design
+'RFC 0002 §5.1': S-0019/module-layout
+'RFC 0002 §5.2': S-0019/the-base-model
+'RFC 0002 §5.3': S-0019/source-paths
+'RFC 0002 §5.4': S-0019/error-hierarchy
+'RFC 0002 §5.5': S-0019/spec-model-surface
+'RFC 0002 §5.6': S-0019/yaml-parsing
+'RFC 0002 §6': S-0019/tests
+'RFC 0002 §7': S-0019/docs
+'RFC 0002 §8': S-0019/out-of-scope
+'RFC 0002 §9': S-0019/risks
+RFC 0003: S-0020
+RFC 0003 D1: S-0020/D-1
+RFC 0003 D10: S-0020/D-10
+RFC 0003 D11: S-0020/D-11
+RFC 0003 D2: S-0020/D-2
+RFC 0003 D3: S-0020/D-3
+RFC 0003 D4: S-0020/D-4
+RFC 0003 D5: S-0020/D-5
+RFC 0003 D6: S-0020/D-6
+RFC 0003 D7: S-0020/D-7
+RFC 0003 D8: S-0020/D-8
+RFC 0003 D9: S-0020/D-9
+'RFC 0003 §1': S-0020/summary
+'RFC 0003 §10': S-0020/questions
+'RFC 0003 §11': S-0020/decisions
+'RFC 0003 §12': S-0020/phasing
+'RFC 0003 §2': S-0020/motivation
+'RFC 0003 §3': S-0020/current-state
+'RFC 0003 §4': S-0020/goals
+'RFC 0003 §5': S-0020/design
+'RFC 0003 §5.1': S-0020/ir-shape
+'RFC 0003 §5.2': S-0020/sql-expressions-in-the-ir-sqlexpr
+'RFC 0003 §5.3': S-0020/ordering-rules
+'RFC 0003 §5.4': S-0020/fingerprint
+'RFC 0003 §5.5': S-0020/determinism-rules-package-wide
+'RFC 0003 §5.6': S-0020/determinism-tests-the-enforcement
+'RFC 0003 §6': S-0020/tests
+'RFC 0003 §7': S-0020/docs
+'RFC 0003 §8': S-0020/out-of-scope
+'RFC 0003 §9': S-0020/risks
+RFC 0004: S-0021
+RFC 0004 D1: S-0021/D-1
+RFC 0004 D2: S-0021/D-2
+RFC 0004 D3: S-0021/D-3
+RFC 0004 D4: S-0021/D-4
+RFC 0004 D5: S-0021/D-5
+RFC 0004 D6: S-0021/D-6
+RFC 0004 D7: S-0021/D-7
+'RFC 0004 §1': S-0021/summary
+'RFC 0004 §10': S-0021/questions
+'RFC 0004 §11': S-0021/decisions
+'RFC 0004 §12': S-0021/phasing
+'RFC 0004 §2': S-0021/motivation
+'RFC 0004 §3': S-0021/current-state
+'RFC 0004 §4': S-0021/goals
+'RFC 0004 §5': S-0021/design
+'RFC 0004 §5.1': S-0021/logical-types-bloomery-typing-types-py
+'RFC 0004 §5.2': S-0021/transform-declaration-bloomery-transforms-registry-py
+'RFC 0004 §5.3': S-0021/the-registry-closed-default-sorted-iteration-overlay-extensi
+'RFC 0004 §5.4': S-0021/typecheck-stage-bloomery-typing-check-py
+'RFC 0004 §6': S-0021/tests
+'RFC 0004 §7': S-0021/docs
+'RFC 0004 §8': S-0021/out-of-scope
+'RFC 0004 §9': S-0021/risks
+RFC 0005: S-0022
+RFC 0005 D1: S-0022/D-1
+RFC 0005 D2: S-0022/D-2
+RFC 0005 D3: S-0022/D-3
+RFC 0005 D4: S-0022/D-4
+RFC 0005 D5: S-0022/D-5
+RFC 0005 D6: S-0022/D-6
+RFC 0005 D7: S-0022/D-7
+'RFC 0005 §1': S-0022/summary
+'RFC 0005 §10': S-0022/questions
+'RFC 0005 §11': S-0022/decisions
+'RFC 0005 §12': S-0022/phasing
+'RFC 0005 §2': S-0022/motivation
+'RFC 0005 §3': S-0022/current-state
+'RFC 0005 §4': S-0022/goals
+'RFC 0005 §5': S-0022/design
+'RFC 0005 §5.1': S-0022/the-graph-bloomery-resolve-graph-py
+'RFC 0005 §5.2': S-0022/recipe-validation-bloomery-resolve-recipes-py
+'RFC 0005 §5.3': S-0022/availability-and-reachability-bloomery-resolve-reach-py
+'RFC 0005 §5.4': S-0022/cycles-and-ordering-bloomery-resolve-order-py
+'RFC 0005 §5.5': S-0022/cross-spec-reference-validation-bloomery-resolve-refs-py
+'RFC 0005 §5.6': S-0022/the-result-type-and-api-bloomery-resolve-init-py
+'RFC 0005 §6': S-0022/tests
+'RFC 0005 §7': S-0022/docs
+'RFC 0005 §8': S-0022/out-of-scope
+'RFC 0005 §9': S-0022/risks
+RFC 0006: S-0023
+RFC 0006 D1: S-0023/D-1
+RFC 0006 D10: S-0023/D-10
+RFC 0006 D11: S-0023/D-11
+RFC 0006 D2: S-0023/D-2
+RFC 0006 D3: S-0023/D-3
+RFC 0006 D4: S-0023/D-4
+RFC 0006 D5: S-0023/D-5
+RFC 0006 D6: S-0023/D-6
+RFC 0006 D7: S-0023/D-7
+RFC 0006 D8: S-0023/D-8
+RFC 0006 D9: S-0023/D-9
+'RFC 0006 §1': S-0023/summary
+'RFC 0006 §10': S-0023/questions
+'RFC 0006 §11': S-0023/decisions
+'RFC 0006 §12': S-0023/phasing
+'RFC 0006 §2': S-0023/motivation
+'RFC 0006 §3': S-0023/current-state
+'RFC 0006 §4': S-0023/goals
+'RFC 0006 §5': S-0023/design
+'RFC 0006 §5.1': S-0023/stage-shape
+'RFC 0006 §5.2': S-0023/metadata-provenance-unit-tax-basis-currency
+'RFC 0006 §5.3': S-0023/grain-the-fan-out-guard
+'RFC 0006 §5.4': S-0023/additivity
+'RFC 0006 §5.5': S-0023/path-conflict-the-guardrail-that-does-not-raise
+'RFC 0006 §5.6': S-0023/range-sanity
+'RFC 0006 §5.7': S-0023/worked-examples
+'RFC 0006 §6': S-0023/tests
+'RFC 0006 §7': S-0023/docs
+'RFC 0006 §8': S-0023/out-of-scope
+'RFC 0006 §9': S-0023/risks
+RFC 0007: S-0024
+RFC 0007 D1: S-0024/D-1
+RFC 0007 D2: S-0024/D-2
+RFC 0007 D3: S-0024/D-3
+RFC 0007 D4: S-0024/D-4
+RFC 0007 D5: S-0024/D-5
+RFC 0007 D6: S-0024/D-6
+RFC 0007 D7: S-0024/D-7
+RFC 0007 D8: S-0024/D-8
+'RFC 0007 §1': S-0024/summary
+'RFC 0007 §10': S-0024/questions
+'RFC 0007 §11': S-0024/decisions
+'RFC 0007 §12': S-0024/phasing
+'RFC 0007 §2': S-0024/motivation
+'RFC 0007 §3': S-0024/current-state
+'RFC 0007 §4': S-0024/goals
+'RFC 0007 §5': S-0024/design
+'RFC 0007 §5.1': S-0024/public-shape
+'RFC 0007 §5.2': S-0024/the-diff-walk
+'RFC 0007 §5.3': S-0024/explicit-rename
+'RFC 0007 §5.4': S-0024/expand-contract-enforcement
+'RFC 0007 §5.5': S-0024/worked-example-evolutionv1-v5
+'RFC 0007 §6': S-0024/tests
+'RFC 0007 §7': S-0024/docs
+'RFC 0007 §8': S-0024/out-of-scope
+'RFC 0007 §9': S-0024/risks
+RFC 0008: S-0025
+RFC 0008 D1: S-0025/D-1
+RFC 0008 D10: S-0025/D-10
+RFC 0008 D11: S-0025/D-11
+RFC 0008 D12: S-0025/D-12
+RFC 0008 D13: S-0025/D-13
+RFC 0008 D14: S-0025/D-14
+RFC 0008 D16: S-0025/D-16
+RFC 0008 D17: S-0025/D-17
+RFC 0008 D18: S-0025/D-18
+RFC 0008 D19: S-0025/D-19
+RFC 0008 D2: S-0025/D-2
+RFC 0008 D20: S-0025/D-20
+RFC 0008 D21: S-0025/D-21
+RFC 0008 D22: S-0025/D-22
+RFC 0008 D3: S-0025/D-3
+RFC 0008 D4: S-0025/D-4
+RFC 0008 D5: S-0025/D-5
+RFC 0008 D6: S-0025/D-6
+RFC 0008 D7: S-0025/D-7
+RFC 0008 D8: S-0025/D-8
+RFC 0008 D9: S-0025/D-9
+'RFC 0008 §1': S-0025/summary
+'RFC 0008 §10': S-0025/questions
+'RFC 0008 §11': S-0025/decisions
+'RFC 0008 §12': S-0025/phasing
+'RFC 0008 §2': S-0025/motivation
+'RFC 0008 §3': S-0025/current-state
+'RFC 0008 §4': S-0025/goals
+'RFC 0008 §5': S-0025/design
+'RFC 0008 §5.1': S-0025/ports
+'RFC 0008 §5.2': S-0025/lowering
+'RFC 0008 §5.3': S-0025/sqlmesh-emitter-primary
+'RFC 0008 §5.4': S-0025/cube-emitter-semantic
+'RFC 0008 §5.5': S-0025/dbt-emitter-compatibility
+'RFC 0008 §5.6': S-0025/settled-open-questions
+'RFC 0008 §5.7': S-0025/alternatives
+'RFC 0008 §6': S-0025/tests
+'RFC 0008 §7': S-0025/docs
+'RFC 0008 §8': S-0025/out-of-scope
+'RFC 0008 §9': S-0025/risks
+RFC 0009: S-0026
+RFC 0009 D1: S-0026/D-1
+RFC 0009 D10: S-0026/D-10
+RFC 0009 D11: S-0026/D-11
+RFC 0009 D12: S-0026/D-12
+RFC 0009 D13: S-0026/D-13
+RFC 0009 D14: S-0026/D-14
+RFC 0009 D15: S-0026/D-15
+RFC 0009 D16: S-0026/D-16
+RFC 0009 D17: S-0026/D-17
+RFC 0009 D18: S-0026/D-18
+RFC 0009 D19: S-0026/D-19
+RFC 0009 D2: S-0026/D-2
+RFC 0009 D20: S-0026/D-20
+RFC 0009 D21: S-0026/D-21
+RFC 0009 D22: S-0026/D-22
+RFC 0009 D23: S-0026/D-23
+RFC 0009 D24: S-0026/D-24
+RFC 0009 D25: S-0026/D-25
+RFC 0009 D26: S-0026/D-26
+RFC 0009 D3: S-0026/D-3
+RFC 0009 D4: S-0026/D-4
+RFC 0009 D5: S-0026/D-5
+RFC 0009 D6: S-0026/D-6
+RFC 0009 D7: S-0026/D-7
+RFC 0009 D8: S-0026/D-8
+RFC 0009 D9: S-0026/D-9
+'RFC 0009 §1': S-0026/summary
+'RFC 0009 §10': S-0026/questions
+'RFC 0009 §11': S-0026/decisions
+'RFC 0009 §12': S-0026/phasing
+'RFC 0009 §2': S-0026/motivation
+'RFC 0009 §3': S-0026/current-state
+'RFC 0009 §4': S-0026/goals
+'RFC 0009 §5': S-0026/design
+'RFC 0009 §5.1': S-0026/layout-and-markers
+'RFC 0009 §5.10': S-0026/planner-test-obligations-rfcs-0011-0013
+'RFC 0009 §5.2': S-0026/tier-contracts
+'RFC 0009 §5.3': S-0026/fixture-corpus
+'RFC 0009 §5.4': S-0026/golden-workflow
+'RFC 0009 §5.5': S-0026/property-invariants
+'RFC 0009 §5.6': S-0026/guard-tests-determinism-and-tenant-agnosticism
+'RFC 0009 §5.7': S-0026/coverage
+'RFC 0009 §5.8': S-0026/equivalence-tier-three-way-metricflow-cube-reference-sql
+'RFC 0009 §5.9': S-0026/benchmark-lane-tests-bench
+'RFC 0009 §6': S-0026/tests
+'RFC 0009 §7': S-0026/docs
+'RFC 0009 §8': S-0026/out-of-scope
+'RFC 0009 §9': S-0026/risks
+RFC 0010: S-0027
+RFC 0010 D1: S-0027/D-1
+RFC 0010 D2: S-0027/D-2
+RFC 0010 D3: S-0027/D-3
+RFC 0010 D4: S-0027/D-4
+RFC 0010 D5: S-0027/D-5
+RFC 0010 D6: S-0027/D-6
+RFC 0010 D7: S-0027/D-7
+RFC 0010 D8: S-0027/D-8
+RFC 0010 D9: S-0027/D-9
+'RFC 0010 §1': S-0027/summary
+'RFC 0010 §10': S-0027/questions
+'RFC 0010 §11': S-0027/decisions
+'RFC 0010 §12': S-0027/phasing
+'RFC 0010 §2': S-0027/motivation
+'RFC 0010 §3': S-0027/current-state
+'RFC 0010 §4': S-0027/goals
+'RFC 0010 §5': S-0027/design
+'RFC 0010 §5.1': S-0027/spec-kind
+'RFC 0010 §5.2': S-0027/date-roles
+'RFC 0010 §5.3': S-0027/dimensionref
+'RFC 0010 §5.4': S-0027/martir
+'RFC 0010 §5.5': S-0027/validation-compile-errors-batched-with-guardrails
+'RFC 0010 §6': S-0027/tests
+'RFC 0010 §7': S-0027/docs
+'RFC 0010 §8': S-0027/out-of-scope
+'RFC 0010 §9': S-0027/risks
+RFC 0011: S-0028
+RFC 0011 D1: S-0028/D-1
+RFC 0011 D10: S-0028/D-10
+RFC 0011 D11: S-0028/D-11
+RFC 0011 D12: S-0028/D-12
+RFC 0011 D13: S-0028/D-13
+RFC 0011 D2: S-0028/D-2
+RFC 0011 D3: S-0028/D-3
+RFC 0011 D4: S-0028/D-4
+RFC 0011 D5: S-0028/D-5
+RFC 0011 D6: S-0028/D-6
+RFC 0011 D7: S-0028/D-7
+RFC 0011 D8: S-0028/D-8
+RFC 0011 D9: S-0028/D-9
+'RFC 0011 §1': S-0028/summary
+'RFC 0011 §10': S-0028/questions
+'RFC 0011 §11': S-0028/decisions
+'RFC 0011 §12': S-0028/phasing
+'RFC 0011 §2': S-0028/motivation
+'RFC 0011 §3': S-0028/current-state
+'RFC 0011 §4': S-0028/goals
+'RFC 0011 §5': S-0028/design
+'RFC 0011 §5.1': S-0028/the-fourth-port
+'RFC 0011 §5.2': S-0028/request-and-response-types
+'RFC 0011 §5.3': S-0028/algorithm-and-refusals
+'RFC 0011 §5.4': S-0028/additivity-lowering-d4-implement-exactly
+'RFC 0011 §5.5': S-0028/role-played-dimensions-d3-consumer-side
+'RFC 0011 §5.6': S-0028/explanation-d8
+'RFC 0011 §5.7': S-0028/tenant-agnosticism-d9
+'RFC 0011 §6': S-0028/tests
+'RFC 0011 §7': S-0028/docs
+'RFC 0011 §8': S-0028/out-of-scope
+'RFC 0011 §9': S-0028/risks
+RFC 0012: S-0029
+RFC 0012 D1: S-0029/D-1
+RFC 0012 D2: S-0029/D-2
+RFC 0012 D3: S-0029/D-3
+RFC 0012 D4: S-0029/D-4
+RFC 0012 D5: S-0029/D-5
+RFC 0012 D6: S-0029/D-6
+RFC 0012 D7: S-0029/D-7
+RFC 0012 D8: S-0029/D-8
+'RFC 0012 §1': S-0029/summary
+'RFC 0012 §10': S-0029/questions
+'RFC 0012 §11': S-0029/decisions
+'RFC 0012 §12': S-0029/phasing
+'RFC 0012 §2': S-0029/motivation
+'RFC 0012 §3': S-0029/current-state
+'RFC 0012 §4': S-0029/goals
+'RFC 0012 §5': S-0029/design
+'RFC 0012 §5.1': S-0029/shape
+'RFC 0012 §5.2': S-0029/serialization-canonical-json
+'RFC 0012 §5.3': S-0029/versioning-refusal-cache-key
+'RFC 0012 §5.4': S-0029/planner-input
+'RFC 0012 §6': S-0029/tests
+'RFC 0012 §7': S-0029/docs
+'RFC 0012 §8': S-0029/out-of-scope
+'RFC 0012 §9': S-0029/risks
+RFC 0013: S-0030
+RFC 0013 D1: S-0030/D-1
+RFC 0013 D10: S-0030/D-10
+RFC 0013 D11: S-0030/D-11
+RFC 0013 D12: S-0030/D-12
+RFC 0013 D13: S-0030/D-13
+RFC 0013 D14: S-0030/D-14
+RFC 0013 D15: S-0030/D-15
+RFC 0013 D16: S-0030/D-16
+RFC 0013 D2: S-0030/D-2
+RFC 0013 D3: S-0030/D-3
+RFC 0013 D4: S-0030/D-4
+RFC 0013 D5: S-0030/D-5
+RFC 0013 D6: S-0030/D-6
+RFC 0013 D7: S-0030/D-7
+RFC 0013 D8: S-0030/D-8
+RFC 0013 D9: S-0030/D-9
+'RFC 0013 §1': S-0030/summary
+'RFC 0013 §10': S-0030/questions
+'RFC 0013 §11': S-0030/decisions
+'RFC 0013 §12': S-0030/phasing
+'RFC 0013 §2': S-0030/motivation
+'RFC 0013 §3': S-0030/current-state
+'RFC 0013 §4': S-0030/goals
+'RFC 0013 §5': S-0030/design
+'RFC 0013 §5.1': S-0030/what-is-superseded-and-the-boundary-that-makes-it-reversible
+'RFC 0013 §5.2': S-0030/emitmanifest-ir-pydanticsemanticmanifest
+'RFC 0013 §5.3': S-0030/the-adapter-and-the-render-only-client
+'RFC 0013 §5.4': S-0030/coverage-precheck-the-refusal-policy-preserved
+'RFC 0013 §5.5': S-0030/name-bridging
+'RFC 0013 §5.6': S-0030/filters-the-highest-risk-surface
+'RFC 0013 §5.7': S-0030/row-policy
+'RFC 0013 §5.8': S-0030/explanations
+'RFC 0013 §5.9': S-0030/verified-implementation-notes-m4-5-amendment-2026-08-07
+'RFC 0013 §6': S-0030/tests
+'RFC 0013 §7': S-0030/docs
+'RFC 0013 §8': S-0030/out-of-scope
+'RFC 0013 §9': S-0030/risks
+RFC 0014: S-0031
+RFC 0014 D1: S-0031/D-1
+RFC 0014 D2: S-0031/D-2
+RFC 0014 D3: S-0031/D-3
+RFC 0014 D4: S-0031/D-4
+RFC 0014 D5: S-0031/D-5
+RFC 0014 D6: S-0031/D-6
+RFC 0014 D7: S-0031/D-7
+RFC 0014 D8: S-0031/D-8
+RFC 0014 D9: S-0031/D-9
+'RFC 0014 §1': S-0031/summary
+'RFC 0014 §10': S-0031/questions
+'RFC 0014 §11': S-0031/decisions
+'RFC 0014 §12': S-0031/phasing
+'RFC 0014 §2': S-0031/motivation
+'RFC 0014 §3': S-0031/current-state
+'RFC 0014 §4': S-0031/goals
+'RFC 0014 §5': S-0031/design
+'RFC 0014 §5.1': S-0031/key-and-codec
+'RFC 0014 §5.2': S-0031/two-level-cache
+'RFC 0014 §5.3': S-0031/version-mismatch-is-a-miss-not-an-error
+'RFC 0014 §5.4': S-0031/purity-honesty-the-lru-is-process-global-mutable-state
+'RFC 0014 §5.5': S-0031/budgets
+'RFC 0014 §6': S-0031/tests
+'RFC 0014 §7': S-0031/docs
+'RFC 0014 §8': S-0031/out-of-scope
+'RFC 0014 §9': S-0031/risks
+RFC 0015: S-0032
+RFC 0015 D-Q1: S-0032/D-1
+RFC 0015 D-Q2: S-0032/D-2
+RFC 0015 D-Q3: S-0032/D-3
+RFC 0015 D-Q4: S-0032/D-4
+RFC 0015 D-Q5: S-0032/D-5
+RFC 0015 D-Q6: S-0032/D-7
+RFC 0015 D-Q7: S-0032/D-8
+RFC 0015 D1: S-0032/D-1
+RFC 0015 D10: S-0032/D-10
+RFC 0015 D11: S-0032/D-11
+RFC 0015 D12: S-0032/D-12
+RFC 0015 D13: S-0032/D-13
+RFC 0015 D14: S-0032/D-14
+RFC 0015 D15: S-0032/D-15
+RFC 0015 D2: S-0032/D-2
+RFC 0015 D3: S-0032/D-3
+RFC 0015 D4: S-0032/D-4
+RFC 0015 D5: S-0032/D-5
+RFC 0015 D6: S-0032/D-6
+RFC 0015 D7: S-0032/D-7
+RFC 0015 D8: S-0032/D-8
+RFC 0015 D9: S-0032/D-9
+'RFC 0015 §1': S-0032/summary
+'RFC 0015 §10': S-0032/questions
+'RFC 0015 §11': S-0032/decisions
+'RFC 0015 §12': S-0032/phasing
+'RFC 0015 §2': S-0032/motivation
+'RFC 0015 §3': S-0032/current-state
+'RFC 0015 §4': S-0032/goals
+'RFC 0015 §5': S-0032/design
+'RFC 0015 §5.1': S-0032/types-replaces-rfc-0011-d2-s-filterexpr-orderspec
+'RFC 0015 §5.2': S-0032/normalize-before-refusing-planner-parse-py-new-public
+'RFC 0015 §5.3': S-0032/the-closed-list-what-cannot-cross
+'RFC 0015 §5.4': S-0032/rendering-amends-rfc-0013-5-6-r6
+'RFC 0015 §6': S-0032/tests
+'RFC 0015 §7': S-0032/docs
+'RFC 0015 §8': S-0032/out-of-scope
+'RFC 0015 §9': S-0032/risks
+RFC 0016: S-0033
+RFC 0016 D1: S-0033/D-1
+RFC 0016 D10: S-0033/D-10
+RFC 0016 D11: S-0033/D-11
+RFC 0016 D12: S-0033/D-12
+RFC 0016 D13: S-0033/D-13
+RFC 0016 D14: S-0033/D-14
+RFC 0016 D15: S-0033/D-15
+RFC 0016 D16: S-0033/D-16
+RFC 0016 D17: S-0033/D-17
+RFC 0016 D18: S-0033/D-18
+RFC 0016 D19: S-0033/D-19
+RFC 0016 D2: S-0033/D-2
+RFC 0016 D20: S-0033/D-20
+RFC 0016 D21: S-0033/D-21
+RFC 0016 D22: S-0033/D-22
+RFC 0016 D23: S-0033/D-23
+RFC 0016 D24: S-0033/D-24
+RFC 0016 D25: S-0033/D-25
+RFC 0016 D26: S-0033/D-26
+RFC 0016 D27: S-0033/D-27
+RFC 0016 D28: S-0033/D-28
+RFC 0016 D29: S-0033/D-29
+RFC 0016 D3: S-0033/D-3
+RFC 0016 D30: S-0033/D-30
+RFC 0016 D31: S-0033/D-31
+RFC 0016 D32: S-0033/D-32
+RFC 0016 D33: S-0033/D-33
+RFC 0016 D34: S-0033/D-34
+RFC 0016 D35: S-0033/D-35
+RFC 0016 D36: S-0033/D-36
+RFC 0016 D37: S-0033/D-37
+RFC 0016 D38: S-0033/D-38
+RFC 0016 D39: S-0033/D-39
+RFC 0016 D4: S-0033/D-4
+RFC 0016 D45: S-0033/D-45
+RFC 0016 D46: S-0033/D-46
+RFC 0016 D47: S-0033/D-47
+RFC 0016 D48: S-0033/D-48
+RFC 0016 D49: S-0033/D-49
+RFC 0016 D5: S-0033/D-5
+RFC 0016 D50: S-0033/D-50
+RFC 0016 D51: S-0033/D-51
+RFC 0016 D52: S-0033/D-52
+RFC 0016 D53: S-0033/D-53
+RFC 0016 D54: S-0033/D-54
+RFC 0016 D55: S-0033/D-55
+RFC 0016 D56: S-0033/D-56
+RFC 0016 D57: S-0033/D-57
+RFC 0016 D58: S-0033/D-58
+RFC 0016 D59: S-0033/D-59
+RFC 0016 D6: S-0033/D-6
+RFC 0016 D60: S-0033/D-60
+RFC 0016 D61: S-0033/D-61
+RFC 0016 D62: S-0033/D-62
+RFC 0016 D63: S-0033/D-63
+RFC 0016 D64: S-0033/D-64
+RFC 0016 D65: S-0033/D-65
+RFC 0016 D66: S-0033/D-66
+RFC 0016 D67: S-0033/D-67
+RFC 0016 D68: S-0033/D-68
+RFC 0016 D69: S-0033/D-69
+RFC 0016 D7: S-0033/D-7
+RFC 0016 D70: S-0033/D-70
+RFC 0016 D71: S-0033/D-71
+RFC 0016 D72: S-0033/D-72
+RFC 0016 D73: S-0033/D-73
+RFC 0016 D74: S-0033/D-74
+RFC 0016 D75: S-0033/D-75
+RFC 0016 D76: S-0033/D-76
+RFC 0016 D77: S-0033/D-77
+RFC 0016 D78: S-0033/D-78
+RFC 0016 D79: S-0033/D-79
+RFC 0016 D8: S-0033/D-8
+RFC 0016 D80: S-0033/D-80
+RFC 0016 D81: S-0033/D-81
+RFC 0016 D82: S-0033/D-82
+RFC 0016 D83: S-0033/D-83
+RFC 0016 D84: S-0033/D-84
+RFC 0016 D85: S-0033/D-85
+RFC 0016 D86: S-0033/D-86
+RFC 0016 D87: S-0033/D-87
+RFC 0016 D88: S-0033/D-88
+RFC 0016 D89: S-0033/D-89
+RFC 0016 D9: S-0033/D-9
+RFC 0016 D90: S-0033/D-90
+RFC 0016 D91: S-0033/D-91
+RFC 0016 D92: S-0033/D-92
+RFC 0016 D93: S-0033/D-93
+RFC 0016 D94: S-0033/D-94
+RFC 0016 D95: S-0033/D-95
+RFC 0016 D96: S-0033/D-96
+'RFC 0016 §1': S-0033/summary
+'RFC 0016 §10': S-0033/questions
+'RFC 0016 §11': S-0033/decisions
+'RFC 0016 §12': S-0033/phasing
+'RFC 0016 §2': S-0033/motivation
+'RFC 0016 §3': S-0033/current-state
+'RFC 0016 §4': S-0033/goals
+'RFC 0016 §5': S-0033/design
+'RFC 0016 §5.1': S-0033/the-disposition-model
+'RFC 0016 §5.2': S-0033/coercion-failure-is-a-rule-the-assert-boundary
+'RFC 0016 §5.3': S-0033/spec-schema
+'RFC 0016 §5.4': S-0033/fixed-pipeline-order-and-lowering
+'RFC 0016 §5.5': S-0033/schema-additions-and-the-array-capability
+'RFC 0016 §5.6': S-0033/quarantine-one-reject-table-per-entity
+'RFC 0016 §5.7': S-0033/plan-integration-rfc-0007-amendment
+'RFC 0016 §5.8': S-0033/the-quality-mart
+'RFC 0016 §5.9': S-0033/guardrails-vs-quality-the-boundary
+'RFC 0016 §6': S-0033/tests-rfc-0009-amendment
+'RFC 0016 §7': S-0033/docs
+'RFC 0016 §8': S-0033/out-of-scope
+'RFC 0016 §9': S-0033/risks
+RFC 0017: S-0034
+RFC 0017 D1: S-0034/D-1
+RFC 0017 D10: S-0034/D-10
+RFC 0017 D11: S-0034/D-11
+RFC 0017 D12: S-0034/D-12
+RFC 0017 D13: S-0034/D-13
+RFC 0017 D14: S-0034/D-14
+RFC 0017 D15: S-0034/D-15
+RFC 0017 D16: S-0034/D-16
+RFC 0017 D17: S-0034/D-17
+RFC 0017 D18: S-0034/D-18
+RFC 0017 D19: S-0034/D-19
+RFC 0017 D2: S-0034/D-2
+RFC 0017 D20: S-0034/D-20
+RFC 0017 D21: S-0034/D-21
+RFC 0017 D22: S-0034/D-22
+RFC 0017 D23: S-0034/D-23
+RFC 0017 D24: S-0034/D-24
+RFC 0017 D25: S-0034/D-25
+RFC 0017 D26: S-0034/D-26
+RFC 0017 D27: S-0034/D-27
+RFC 0017 D28: S-0034/D-28
+RFC 0017 D29: S-0034/D-29
+RFC 0017 D3: S-0034/D-3
+RFC 0017 D30: S-0034/D-30
+RFC 0017 D31: S-0034/D-31
+RFC 0017 D32: S-0034/D-32
+RFC 0017 D33: S-0034/D-33
+RFC 0017 D34: S-0034/D-34
+RFC 0017 D35: S-0034/D-35
+RFC 0017 D36: S-0034/D-36
+RFC 0017 D37: S-0034/D-37
+RFC 0017 D38: S-0034/D-38
+RFC 0017 D39: S-0034/D-39
+RFC 0017 D4: S-0034/D-4
+RFC 0017 D40: S-0034/D-40
+RFC 0017 D41: S-0034/D-41
+RFC 0017 D42: S-0034/D-42
+RFC 0017 D43: S-0034/D-43
+RFC 0017 D44: S-0034/D-44
+RFC 0017 D45: S-0034/D-45
+RFC 0017 D46: S-0034/D-46
+RFC 0017 D47: S-0034/D-47
+RFC 0017 D48: S-0034/D-48
+RFC 0017 D49: S-0034/D-49
+RFC 0017 D5: S-0034/D-5
+RFC 0017 D50: S-0034/D-50
+RFC 0017 D51: S-0034/D-51
+RFC 0017 D52: S-0034/D-52
+RFC 0017 D53: S-0034/D-53
+RFC 0017 D54: S-0034/D-54
+RFC 0017 D55: S-0034/D-55
+RFC 0017 D56: S-0034/D-56
+RFC 0017 D6: S-0034/D-6
+RFC 0017 D7: S-0034/D-7
+RFC 0017 D8: S-0034/D-8
+RFC 0017 D9: S-0034/D-9
+'RFC 0017 §1': S-0034/summary
+'RFC 0017 §10': S-0034/questions
+'RFC 0017 §11': S-0034/decisions
+'RFC 0017 §12': S-0034/phasing
+'RFC 0017 §2': S-0034/motivation
+'RFC 0017 §3': S-0034/current-state
+'RFC 0017 §4': S-0034/goals
+'RFC 0017 §5': S-0034/design
+'RFC 0017 §5.1': S-0034/the-four-tier-ladder
+'RFC 0017 §5.2': S-0034/step-manifest
+'RFC 0017 §5.3': S-0034/purity-the-registry-is-a-compile-input
+'RFC 0017 §5.4': S-0034/trust-the-declaration-verify-at-runtime
+'RFC 0017 §5.5': S-0034/determinism-tiers
+'RFC 0017 §5.6': S-0034/runtime-pinning
+'RFC 0017 §5.7': S-0034/multi-tenant-rule-parameterize-never-fork
+'RFC 0017 §5.8': S-0034/emission-and-the-dag
+'RFC 0017 §6': S-0034/tests
+'RFC 0017 §7': S-0034/docs
+'RFC 0017 §8': S-0034/out-of-scope
+'RFC 0017 §9': S-0034/risks
+RFC 0018: S-0035
+RFC 0018 D1: S-0035/D-1
+RFC 0018 D10: S-0035/D-10
+RFC 0018 D2: S-0035/D-2
+RFC 0018 D3: S-0035/D-3
+RFC 0018 D4: S-0035/D-4
+RFC 0018 D5: S-0035/D-5
+RFC 0018 D6: S-0035/D-6
+RFC 0018 D7: S-0035/D-7
+RFC 0018 D8: S-0035/D-8
+RFC 0018 D9: S-0035/D-9
+'RFC 0018 §1': S-0035/summary
+'RFC 0018 §10': S-0035/questions
+'RFC 0018 §11': S-0035/decisions
+'RFC 0018 §12': S-0035/phasing
+'RFC 0018 §2': S-0035/motivation
+'RFC 0018 §3': S-0035/current-state
+'RFC 0018 §4': S-0035/goals
+'RFC 0018 §5': S-0035/design
+'RFC 0018 §5.1': S-0035/signature-closure
+'RFC 0018 §5.2': S-0035/assertstepcontract-is-promoted
+'RFC 0018 §5.3': S-0035/queryplan-columns-additive-alias-closes-rfc-0009-d24
+'RFC 0018 §5.4': S-0035/stability-policy
+'RFC 0018 §5.5': S-0035/the-document-version-keys-are-already-there-and-four-of-them
+'RFC 0018 §6': S-0035/tests
+'RFC 0018 §7': S-0035/docs
+'RFC 0018 §8': S-0035/out-of-scope
+'RFC 0018 §9': S-0035/risks
+RFC 0019: S-0036
+RFC 0019 D1: S-0036/D-1
+RFC 0019 D2: S-0036/D-2
+RFC 0019 D3: S-0036/D-3
+RFC 0019 D4: S-0036/D-4
+RFC 0019 D5: S-0036/D-5
+RFC 0019 D6: S-0036/D-6
+RFC 0019 D7: S-0036/D-7
+RFC 0019 D8: S-0036/D-8
+'RFC 0019 §1': S-0036/summary
+'RFC 0019 §10': S-0036/questions
+'RFC 0019 §11': S-0036/decisions
+'RFC 0019 §12': S-0036/phasing
+'RFC 0019 §2': S-0036/motivation
+'RFC 0019 §3': S-0036/current-state
+'RFC 0019 §4': S-0036/goals
+'RFC 0019 §5': S-0036/design
+'RFC 0019 §5.1': S-0036/split-by-stage-not-by-target
+'RFC 0019 §5.2': S-0036/import-layering-three-new-contracts-not-four
+'RFC 0019 §5.3': S-0036/plan-diff-py
+'RFC 0019 §5.4': S-0036/the-purity-guard-becomes-a-ci-gate-and-widens
+'RFC 0019 §5.5': S-0036/the-refactor-is-proven-inert
+'RFC 0019 §6': S-0036/tests
+'RFC 0019 §7': S-0036/docs
+'RFC 0019 §8': S-0036/out-of-scope
+'RFC 0019 §9': S-0036/risks
+RFC 0020: S-0037
+RFC 0020 D1: S-0037/D-1
+RFC 0020 D10: S-0037/D-10
+RFC 0020 D11: S-0037/D-11
+RFC 0020 D12: S-0037/D-12
+RFC 0020 D2: S-0037/D-2
+RFC 0020 D3: S-0037/D-3
+RFC 0020 D4: S-0037/D-4
+RFC 0020 D5: S-0037/D-5
+RFC 0020 D6: S-0037/D-6
+RFC 0020 D7: S-0037/D-7
+RFC 0020 D8: S-0037/D-8
+RFC 0020 D9: S-0037/D-9
+'RFC 0020 §1': S-0037/summary
+'RFC 0020 §10': S-0037/questions
+'RFC 0020 §11': S-0037/decisions
+'RFC 0020 §12': S-0037/phasing
+'RFC 0020 §2': S-0037/motivation
+'RFC 0020 §3': S-0037/current-state
+'RFC 0020 §4': S-0037/goals
+'RFC 0020 §5': S-0037/design
+'RFC 0020 §5.1': S-0037/bloomery-schema-json-schema-export
+'RFC 0020 §5.2': S-0037/bloomery-cli-six-commands
+'RFC 0020 §5.3': S-0037/the-cli-is-the-only-module-that-touches-the-filesystem
+'RFC 0020 §5.4': S-0037/fix-suggestions-on-refusals
+'RFC 0020 §6': S-0037/tests
+'RFC 0020 §7': S-0037/docs
+'RFC 0020 §8': S-0037/out-of-scope
+'RFC 0020 §9': S-0037/risks
+RFC 0021: S-0038
+RFC 0021 D1: S-0038/D-1
+RFC 0021 D2: S-0038/D-2
+RFC 0021 D3: S-0038/D-3
+RFC 0021 D4: S-0038/D-4
+RFC 0021 D5: S-0038/D-5
+RFC 0021 D6: S-0038/D-6
+RFC 0021 D7: S-0038/D-7
+RFC 0021 D8: S-0038/D-8
+'RFC 0021 §1': S-0038/summary
+'RFC 0021 §10': S-0038/questions
+'RFC 0021 §11': S-0038/decisions
+'RFC 0021 §12': S-0038/phasing
+'RFC 0021 §2': S-0038/motivation
+'RFC 0021 §3': S-0038/current-state
+'RFC 0021 §4': S-0038/goals
+'RFC 0021 §5': S-0038/design
+'RFC 0021 §5.1': S-0038/identity-resolution-is-a-step-permanently
+'RFC 0021 §5.2': S-0038/dialects-costed-unbuilt
+'RFC 0021 §5.3': S-0038/incremental-strategy-inference-closed-no
+'RFC 0021 §5.4': S-0038/the-cube-emitter-s-thinness-is-a-triage-note
+'RFC 0021 §5.5': S-0038/the-disposition-stated
+'RFC 0021 §6': S-0038/tests
+'RFC 0021 §7': S-0038/docs
+'RFC 0021 §8': S-0038/out-of-scope
+'RFC 0021 §9': S-0038/risks
+RFC 0022: S-0039
+RFC 0022 D1: S-0039/D-1
+RFC 0022 D10: S-0039/D-10
+RFC 0022 D11: S-0039/D-11
+RFC 0022 D2: S-0039/D-2
+RFC 0022 D3: S-0039/D-3
+RFC 0022 D4: S-0039/D-4
+RFC 0022 D5: S-0039/D-5
+RFC 0022 D6: S-0039/D-6
+RFC 0022 D7: S-0039/D-7
+RFC 0022 D8: S-0039/D-8
+RFC 0022 D9: S-0039/D-9
+'RFC 0022 §1': S-0039/summary
+'RFC 0022 §10': S-0039/questions
+'RFC 0022 §11': S-0039/decisions
+'RFC 0022 §12': S-0039/phasing
+'RFC 0022 §2': S-0039/motivation
+'RFC 0022 §3': S-0039/current-state
+'RFC 0022 §4': S-0039/goals
+'RFC 0022 §5': S-0039/design
+'RFC 0022 §5.1': S-0039/the-type
+'RFC 0022 §5.2': S-0039/partial-analysis-run-every-stage-that-can-run
+'RFC 0022 §5.3': S-0039/evaluate-composes-it-does-not-reimplement
+'RFC 0022 §5.4': S-0039/consumers
+'RFC 0022 §5.5': S-0039/where-the-boundary-sits
+'RFC 0022 §6': S-0039/tests
+'RFC 0022 §7': S-0039/docs
+'RFC 0022 §8': S-0039/out-of-scope
+'RFC 0022 §9': S-0039/risks
+RFC 0023: S-0040
+RFC 0023 D1: S-0040/D-1
+RFC 0023 D10: S-0040/D-10
+RFC 0023 D11: S-0040/D-11
+RFC 0023 D12: S-0040/D-12
+RFC 0023 D13: S-0040/D-13
+RFC 0023 D14: S-0040/D-14
+RFC 0023 D15: S-0040/D-15
+RFC 0023 D16: S-0040/D-16
+RFC 0023 D17: S-0040/D-17
+RFC 0023 D2: S-0040/D-2
+RFC 0023 D3: S-0040/D-3
+RFC 0023 D4: S-0040/D-4
+RFC 0023 D5: S-0040/D-5
+RFC 0023 D6: S-0040/D-6
+RFC 0023 D7: S-0040/D-7
+RFC 0023 D8: S-0040/D-8
+RFC 0023 D9: S-0040/D-9
+'RFC 0023 §1': S-0040/summary
+'RFC 0023 §10': S-0040/questions
+'RFC 0023 §11': S-0040/decisions
+'RFC 0023 §12': S-0040/phasing
+'RFC 0023 §2': S-0040/motivation
+'RFC 0023 §3': S-0040/current-state
+'RFC 0023 §4': S-0040/goals
+'RFC 0023 §5': S-0040/design
+'RFC 0023 §5.1': S-0040/phase-1-historicalfanout
+'RFC 0023 §5.2': S-0040/phase-1-convert-refuses
+'RFC 0023 §5.3': S-0040/phase-2-the-as-of-join
+'RFC 0023 §5.4': S-0040/phase-2-currency-as-a-declared-relation
+'RFC 0023 §6': S-0040/tests
+'RFC 0023 §7': S-0040/docs
+'RFC 0023 §8': S-0040/out-of-scope
+'RFC 0023 §9': S-0040/risks
+RFC 0024: S-0041
+RFC 0024 D1: S-0041/D-1
+RFC 0024 D10: S-0041/D-10
+RFC 0024 D11: S-0041/D-11
+RFC 0024 D12: S-0041/D-12
+RFC 0024 D13: S-0041/D-13
+RFC 0024 D14: S-0041/D-14
+RFC 0024 D15: S-0041/D-15
+RFC 0024 D16: S-0041/D-16
+RFC 0024 D17: S-0041/D-17
+RFC 0024 D18: S-0041/D-18
+RFC 0024 D19: S-0041/D-19
+RFC 0024 D2: S-0041/D-2
+RFC 0024 D20: S-0041/D-20
+RFC 0024 D21: S-0041/D-21
+RFC 0024 D22: S-0041/D-22
+RFC 0024 D23: S-0041/D-23
+RFC 0024 D24: S-0041/D-24
+RFC 0024 D25: S-0041/D-25
+RFC 0024 D26: S-0041/D-26
+RFC 0024 D27: S-0041/D-27
+RFC 0024 D28: S-0041/D-28
+RFC 0024 D29: S-0041/D-29
+RFC 0024 D3: S-0041/D-3
+RFC 0024 D30: S-0041/D-30
+RFC 0024 D31: S-0041/D-31
+RFC 0024 D32: S-0041/D-32
+RFC 0024 D33: S-0041/D-33
+RFC 0024 D34: S-0041/D-34
+RFC 0024 D35: S-0041/D-35
+RFC 0024 D36: S-0041/D-36
+RFC 0024 D4: S-0041/D-4
+RFC 0024 D5: S-0041/D-5
+RFC 0024 D6: S-0041/D-6
+RFC 0024 D7: S-0041/D-7
+RFC 0024 D8: S-0041/D-8
+RFC 0024 D9: S-0041/D-9
+'RFC 0024 §1': S-0041/summary
+'RFC 0024 §10': S-0041/questions
+'RFC 0024 §11': S-0041/decisions
+'RFC 0024 §12': S-0041/phasing
+'RFC 0024 §2': S-0041/motivation
+'RFC 0024 §3': S-0041/current-state
+'RFC 0024 §4': S-0041/goals
+'RFC 0024 §5': S-0041/design
+'RFC 0024 §5.1': S-0041/what-a-project-writes
+'RFC 0024 §5.2': S-0041/what-the-compiler-checks
+'RFC 0024 §5.3': S-0041/what-is-emitted
+'RFC 0024 §5.4': S-0041/what-is-refused-at-run-time
+'RFC 0024 §5.5': S-0041/how-it-diffs
+'RFC 0024 §5.6': S-0041/the-quality-system-boundary
+'RFC 0024 §5.7': S-0041/where-the-lowered-expression-lives-answers-d25
+'RFC 0024 §6': S-0041/tests
+'RFC 0024 §7': S-0041/docs
+'RFC 0024 §8': S-0041/out-of-scope
+'RFC 0024 §9': S-0041/risks
+RFC 0025: S-0042
+RFC 0025 D1: S-0042/D-1
+RFC 0025 D10: S-0042/D-10
+RFC 0025 D11: S-0042/D-11
+RFC 0025 D12: S-0042/D-12
+RFC 0025 D13: S-0042/D-13
+RFC 0025 D14: S-0042/D-14
+RFC 0025 D15: S-0042/D-15
+RFC 0025 D16: S-0042/D-16
+RFC 0025 D17: S-0042/D-17
+RFC 0025 D18: S-0042/D-18
+RFC 0025 D19: S-0042/D-19
+RFC 0025 D2: S-0042/D-2
+RFC 0025 D20: S-0042/D-20
+RFC 0025 D21: S-0042/D-21
+RFC 0025 D22: S-0042/D-22
+RFC 0025 D23: S-0042/D-23
+RFC 0025 D24: S-0042/D-24
+RFC 0025 D25: S-0042/D-25
+RFC 0025 D26: S-0042/D-26
+RFC 0025 D3: S-0042/D-3
+RFC 0025 D4: S-0042/D-4
+RFC 0025 D5: S-0042/D-5
+RFC 0025 D6: S-0042/D-6
+RFC 0025 D7: S-0042/D-7
+RFC 0025 D8: S-0042/D-8
+RFC 0025 D9: S-0042/D-9
+'RFC 0025 §1': S-0042/summary
+'RFC 0025 §10': S-0042/questions
+'RFC 0025 §11': S-0042/decisions
+'RFC 0025 §12': S-0042/phasing
+'RFC 0025 §2': S-0042/motivation
+'RFC 0025 §3': S-0042/current-state
+'RFC 0025 §4': S-0042/goals
+'RFC 0025 §5': S-0042/design
+'RFC 0025 §5.1': S-0042/the-docs-floor-claims-not-links
+'RFC 0025 §5.2': S-0042/per-package-coverage-floors
+'RFC 0025 §5.3': S-0042/the-perf-gate
+'RFC 0025 §5.4': S-0042/rfcs-retired-md
+'RFC 0025 §5.5': S-0042/the-release-act
+'RFC 0025 §6': S-0042/tests
+'RFC 0025 §7': S-0042/docs
+'RFC 0025 §8': S-0042/out-of-scope
+'RFC 0025 §9': S-0042/risks
+RFC 0026: S-0043
+RFC 0026 D1: S-0043/D-1
+RFC 0026 D10: S-0043/D-10
+RFC 0026 D2: S-0043/D-2
+RFC 0026 D3: S-0043/D-3
+RFC 0026 D4: S-0043/D-4
+RFC 0026 D5: S-0043/D-5
+RFC 0026 D6: S-0043/D-6
+RFC 0026 D7: S-0043/D-7
+RFC 0026 D8: S-0043/D-8
+RFC 0026 D9: S-0043/D-9
+'RFC 0026 §1': S-0043/summary
+'RFC 0026 §10': S-0043/questions
+'RFC 0026 §11': S-0043/decisions
+'RFC 0026 §12': S-0043/phasing
+'RFC 0026 §2': S-0043/motivation
+'RFC 0026 §3': S-0043/current-state
+'RFC 0026 §4': S-0043/goals
+'RFC 0026 §5': S-0043/design
+'RFC 0026 §5.1': S-0043/what-a-singular-test-is
+'RFC 0026 §5.2': S-0043/what-is-emitted
+'RFC 0026 §5.3': S-0043/where-the-audits-come-from-and-the-one-thing-that-has-to-mov
+'RFC 0026 §5.4': S-0043/which-refusals-lift-and-which-do-not
+'RFC 0026 §5.5': S-0043/blocking-and-the-two-honest-weakenings
+'RFC 0026 §5.6': S-0043/severity-and-why-reconcile-stays-refused
+'RFC 0026 §6': S-0043/tests
+'RFC 0026 §7': S-0043/docs
+'RFC 0026 §8': S-0043/out-of-scope
+'RFC 0026 §9': S-0043/risks
+RFC 0027: S-0044
+RFC 0027 D1: S-0044/D-1
+RFC 0027 D2: S-0044/D-2
+RFC 0027 D3: S-0044/D-3
+RFC 0027 D4: S-0044/D-4
+RFC 0027 D5: S-0044/D-5
+RFC 0027 D6: S-0044/D-6
+RFC 0027 D7: S-0044/D-7
+'RFC 0027 §1': S-0044/summary
+'RFC 0027 §2': S-0044/what-was-measured
+'RFC 0027 §3': S-0044/why-the-toutc-fix-does-not-generalise
+'RFC 0027 §4': S-0044/options
+'RFC 0027 §5': S-0044/decisions
+'RFC 0027 §6': S-0044/what-fixed-looks-like
+'RFC 0027 §7': S-0044/out-of-scope
+RFC 0028: S-0045
+RFC 0028 D1: S-0045/D-1
+RFC 0028 D2: S-0045/D-2
+RFC 0028 D3: S-0045/D-3
+RFC 0028 D4: S-0045/D-4
+RFC 0028 D5: S-0045/D-5
+'RFC 0028 §1': S-0045/summary
+'RFC 0028 §2': S-0045/what-was-measured
+'RFC 0028 §3': S-0045/the-fix-and-why-it-is-not-a-choice
+'RFC 0028 §4': S-0045/decisions
+'RFC 0028 §5': S-0045/what-fixed-looks-like
+'RFC 0028 §6': S-0045/out-of-scope
+'RFC 0028 §7': S-0045/d5-decided-where-a-declared-vs-produced-check-can-live
+RFC 0029: S-0046
+RFC 0029 D1: S-0046/D-1
+RFC 0029 D2: S-0046/D-2
+RFC 0029 D3: S-0046/D-3
+RFC 0029 D4: S-0046/D-4
+RFC 0029 D5: S-0046/D-5
+RFC 0029 D6: S-0046/D-6
+'RFC 0029 §1': S-0046/summary
+'RFC 0029 §2': S-0046/what-was-measured
+'RFC 0029 §3': S-0046/decisions
+'RFC 0029 §4': S-0046/what-fixed-looks-like
+'RFC 0029 §5': S-0046/out-of-scope
+RFC 0030: S-0047
+RFC 0030 D1: S-0047/D-1
+RFC 0030 D10: S-0047/D-10
+RFC 0030 D2: S-0047/D-2
+RFC 0030 D3: S-0047/D-3
+RFC 0030 D4: S-0047/D-4
+RFC 0030 D5: S-0047/D-5
+RFC 0030 D6: S-0047/D-6
+RFC 0030 D7: S-0047/D-7
+RFC 0030 D8: S-0047/D-8
+RFC 0030 D9: S-0047/D-9
+'RFC 0030 §1': S-0047/summary
+'RFC 0030 §10': S-0047/questions
+'RFC 0030 §11': S-0047/decisions
+'RFC 0030 §12': S-0047/phasing
+'RFC 0030 §2': S-0047/motivation
+'RFC 0030 §3': S-0047/current-state
+'RFC 0030 §4': S-0047/goals
+'RFC 0030 §5': S-0047/design
+'RFC 0030 §5.1': S-0047/the-value
+'RFC 0030 §5.2': S-0047/what-open-means-exactly
+'RFC 0030 §5.3': S-0047/the-two-gaps-and-why-the-distinction-is-the-point
+'RFC 0030 §5.4': S-0047/termination-argued
+'RFC 0030 §5.5': S-0047/where-it-lives-and-where-it-does-not
+'RFC 0030 §6': S-0047/tests
+'RFC 0030 §7': S-0047/docs
+'RFC 0030 §8': S-0047/out-of-scope
+'RFC 0030 §9': S-0047/risks
+RFC 0031: S-0048
+RFC 0031 D1: S-0048/D-1
+RFC 0031 D2: S-0048/D-2
+RFC 0031 D3: S-0048/D-3
+RFC 0031 D4: S-0048/D-4
+RFC 0031 D5: S-0048/D-5
+RFC 0031 D6: S-0048/D-6
+RFC 0031 D7: S-0048/D-7
+RFC 0031 D8: S-0048/D-8
+'RFC 0031 §1': S-0048/summary
+'RFC 0031 §10': S-0048/questions
+'RFC 0031 §11': S-0048/decisions
+'RFC 0031 §12': S-0048/phasing
+'RFC 0031 §2': S-0048/motivation
+'RFC 0031 §3': S-0048/current-state
+'RFC 0031 §4': S-0048/goals
+'RFC 0031 §5': S-0048/design
+'RFC 0031 §5.1': S-0048/the-traversal-returns-a-sub-dag-not-paths
+'RFC 0031 §5.2': S-0048/the-boundary-with-rfc-0030-s-provenance
+'RFC 0031 §5.3': S-0048/every-label-is-handled-and-the-vocabulary-is-closed-here
+'RFC 0031 §5.4': S-0048/resolution-carries-the-graph
+'RFC 0031 §5.5': S-0048/cli
+'RFC 0031 §6': S-0048/tests
+'RFC 0031 §7': S-0048/docs
+'RFC 0031 §8': S-0048/out-of-scope
+'RFC 0031 §9': S-0048/risks
+RFC 0032: S-0049
+RFC 0032 D1: S-0049/D-1
+RFC 0032 D10: S-0049/D-10
+RFC 0032 D11: S-0049/D-11
+RFC 0032 D2: S-0049/D-2
+RFC 0032 D3: S-0049/D-3
+RFC 0032 D4: S-0049/D-4
+RFC 0032 D5: S-0049/D-5
+RFC 0032 D6: S-0049/D-6
+RFC 0032 D7: S-0049/D-7
+RFC 0032 D8: S-0049/D-8
+RFC 0032 D9: S-0049/D-9
+'RFC 0032 §1': S-0049/summary
+'RFC 0032 §10': S-0049/questions
+'RFC 0032 §11': S-0049/decisions
+'RFC 0032 §12': S-0049/phasing
+'RFC 0032 §2': S-0049/motivation
+'RFC 0032 §3': S-0049/current-state
+'RFC 0032 §4': S-0049/goals
+'RFC 0032 §5': S-0049/design
+'RFC 0032 §5.1': S-0049/mapping-document
+'RFC 0032 §5.2': S-0049/fieldprovenance-mapping
+'RFC 0032 §5.3': S-0049/what-the-readers-do-with-it
+'RFC 0032 §5.4': S-0049/sorting
+'RFC 0032 §6': S-0049/tests
+'RFC 0032 §7': S-0049/docs
+'RFC 0032 §8': S-0049/out-of-scope
+'RFC 0032 §9': S-0049/risks
+RFC 0033: S-0004
+RFC 0034: S-0050
+RFC 0034 D1: S-0050/D-1
+RFC 0034 D10: S-0050/D-10
+RFC 0034 D11: S-0050/D-11
+RFC 0034 D12: S-0050/D-12
+RFC 0034 D13: S-0050/D-13
+RFC 0034 D14: S-0050/D-14
+RFC 0034 D15: S-0050/D-15
+RFC 0034 D2: S-0050/D-2
+RFC 0034 D3: S-0050/D-3
+RFC 0034 D4: S-0050/D-4
+RFC 0034 D5: S-0050/D-5
+RFC 0034 D6: S-0050/D-6
+RFC 0034 D7: S-0050/D-7
+RFC 0034 D8: S-0050/D-8
+RFC 0034 D9: S-0050/D-9
+'RFC 0034 §1': S-0050/summary
+'RFC 0034 §10': S-0050/risks
+'RFC 0034 §11': S-0050/verification-sketch
+'RFC 0034 §12': S-0050/implementation-checklist
+'RFC 0034 §13': S-0050/decisions
+'RFC 0034 §2': S-0050/motivation
+'RFC 0034 §3': S-0050/the-shape-of-the-addition
+'RFC 0034 §4': S-0050/design-derived-metrics-and-offsets
+'RFC 0034 §5': S-0050/design-cumulative-windows
+'RFC 0034 §6': S-0050/design-metric-filters
+'RFC 0034 §7': S-0050/design-the-two-semantic-targets
+'RFC 0034 §8': S-0050/design-the-planner
+'RFC 0034 §9': S-0050/what-is-deliberately-absent
+RFC 0035: S-0051
+RFC 0035 D1: S-0051/D-1
+RFC 0035 D2: S-0051/D-2
+RFC 0035 D3: S-0051/D-3
+RFC 0035 D4: S-0051/D-4
+RFC 0035 D5: S-0051/D-5
+RFC 0035 D6: S-0051/D-6
+RFC 0035 D7: S-0051/D-7
+'RFC 0035 §1': S-0051/summary
+'RFC 0035 §10': S-0051/questions
+'RFC 0035 §11': S-0051/decisions
+'RFC 0035 §12': S-0051/phasing
+'RFC 0035 §2': S-0051/motivation
+'RFC 0035 §3': S-0051/current-state-the-pre-p2c-baseline
+'RFC 0035 §4': S-0051/goals
+'RFC 0035 §5': S-0051/design
+'RFC 0035 §5.1': S-0051/why-d10-survives-being-reopened
+'RFC 0035 §5.2': S-0051/the-provenance-literals-move-down-one-level
+'RFC 0035 §5.3': S-0051/replay-branches-on-sourcerelation
+'RFC 0035 §5.4': S-0051/what-is-refused-still
+'RFC 0035 §6': S-0051/tests
+'RFC 0035 §7': S-0051/docs
+'RFC 0035 §8': S-0051/out-of-scope
+'RFC 0035 §9': S-0051/risks
+RFC 0036: S-0052
+RFC 0036 D1: S-0052/D-1
+RFC 0036 D2: S-0052/D-2
+RFC 0036 D3: S-0052/D-3
+RFC 0036 D4: S-0052/D-4
+RFC 0036 D5: S-0052/D-5
+RFC 0036 D6: S-0052/D-6
+RFC 0036 D7: S-0052/D-7
+RFC 0036 D8: S-0052/D-8
+'RFC 0036 §1': S-0052/summary
+'RFC 0036 §10': S-0052/questions
+'RFC 0036 §11': S-0052/decisions
+'RFC 0036 §12': S-0052/phasing
+'RFC 0036 §2': S-0052/motivation
+'RFC 0036 §3': S-0052/current-state
+'RFC 0036 §4': S-0052/goals
+'RFC 0036 §5': S-0052/design
+'RFC 0036 §5.1': S-0052/the-guard-and-where-it-lives
+'RFC 0036 §5.2': S-0052/z-is-kept-and-why-that-is-a-line-rather-than-an-oversight
+'RFC 0036 §5.3': S-0052/why-null-and-not-the-right-answer
+'RFC 0036 §6': S-0052/tests
+'RFC 0036 §7': S-0052/docs
+'RFC 0036 §8': S-0052/out-of-scope
+'RFC 0036 §9': S-0052/risks
+RFC 0037: S-0017
+RFC 0038: S-0053
+RFC 0038 D1: S-0053/D-1
+RFC 0038 D10: S-0053/D-10
+RFC 0038 D11: S-0053/D-11
+RFC 0038 D12: S-0053/D-12
+RFC 0038 D2: S-0053/D-2
+RFC 0038 D3: S-0053/D-3
+RFC 0038 D4: S-0053/D-4
+RFC 0038 D5: S-0053/D-5
+RFC 0038 D6: S-0053/D-6
+RFC 0038 D7: S-0053/D-7
+RFC 0038 D8: S-0053/D-8
+RFC 0038 D9: S-0053/D-9
+'RFC 0038 §1': S-0053/summary
+'RFC 0038 §10': S-0053/questions
+'RFC 0038 §11': S-0053/decisions
+'RFC 0038 §12': S-0053/phasing
+'RFC 0038 §2': S-0053/current-state
+'RFC 0038 §3': S-0053/minimum-semantic-type
+'RFC 0038 §4': S-0053/additivity-algebra
+'RFC 0038 §5': S-0053/units-and-currency
+'RFC 0038 §6': S-0053/derived-measures
+'RFC 0038 §7': S-0053/backward-compatibility
+'RFC 0038 §8': S-0053/diagnostics
+'RFC 0038 §9': S-0053/tests
+RFC 0039: S-0005
+RFC 0040: S-0054
+RFC 0040 D1: S-0054/D-1
+RFC 0040 D10: S-0054/D-10
+RFC 0040 D11: S-0054/D-11
+RFC 0040 D2: S-0054/D-2
+RFC 0040 D3: S-0054/D-3
+RFC 0040 D4: S-0054/D-4
+RFC 0040 D5: S-0054/D-5
+RFC 0040 D6: S-0054/D-6
+RFC 0040 D7: S-0054/D-7
+RFC 0040 D8: S-0054/D-8
+RFC 0040 D9: S-0054/D-9
+'RFC 0040 §11a': S-0054/11a-revised-phasing-supersedes-11
+'RFC 0040 §1': S-0054/summary
+'RFC 0040 §10': S-0054/decisions
+'RFC 0040 §11': S-0054/phasing
+'RFC 0040 §2': S-0054/current-state
+'RFC 0040 §3': S-0054/initial-capability
+'RFC 0040 §4': S-0054/semanticplan-ir
+'RFC 0040 §5': S-0054/planning-rule
+'RFC 0040 §6': S-0054/target-lowering
+'RFC 0040 §7': S-0054/the-mart-contract-does-not-move
+'RFC 0040 §8': S-0054/tests
+'RFC 0040 §9': S-0054/questions
+RFC 0041: S-0055
+RFC 0041 D1: S-0055/D-1
+RFC 0041 D10: S-0055/D-10
+RFC 0041 D11: S-0055/D-11
+RFC 0041 D12: S-0055/D-12
+RFC 0041 D13: S-0055/D-13
+RFC 0041 D14: S-0055/D-14
+RFC 0041 D15: S-0055/D-15
+RFC 0041 D16: S-0055/D-16
+RFC 0041 D17: S-0055/D-17
+RFC 0041 D18: S-0055/D-18
+RFC 0041 D2: S-0055/D-2
+RFC 0041 D3: S-0055/D-3
+RFC 0041 D4: S-0055/D-4
+RFC 0041 D5: S-0055/D-5
+RFC 0041 D6: S-0055/D-6
+RFC 0041 D7: S-0055/D-7
+RFC 0041 D8: S-0055/D-8
+RFC 0041 D9: S-0055/D-9
+'RFC 0041 §13a': S-0055/13a-phasing-restated
+'RFC 0041 §1': S-0055/summary
+'RFC 0041 §10': S-0055/tests
+'RFC 0041 §11': S-0055/questions
+'RFC 0041 §12': S-0055/decisions
+'RFC 0041 §13': S-0055/phasing
+'RFC 0041 §2': S-0055/preconditions
+'RFC 0041 §3': S-0055/metric-partitioning
+'RFC 0041 §4': S-0055/branch-plan
+'RFC 0041 §5': S-0055/join-of-aggregate-branches
+'RFC 0041 §6': S-0055/filters
+'RFC 0041 §7': S-0055/derived-metrics
+'RFC 0041 §8': S-0055/measure-classes-held-back
+'RFC 0041 §9': S-0055/cost-is-secondary-to-soundness
+RFC 0042: S-0056
+RFC 0042 D1: S-0056/D-1
+RFC 0042 D10: S-0056/D-10
+RFC 0042 D11: S-0056/D-11
+RFC 0042 D12: S-0056/D-12
+RFC 0042 D13: S-0056/D-13
+RFC 0042 D2: S-0056/D-2
+RFC 0042 D3: S-0056/D-3
+RFC 0042 D4: S-0056/D-4
+RFC 0042 D5: S-0056/D-5
+RFC 0042 D6: S-0056/D-6
+RFC 0042 D7: S-0056/D-7
+RFC 0042 D8: S-0056/D-8
+RFC 0042 D9: S-0056/D-9
+'RFC 0042 §1': S-0056/inclusion-rule
+'RFC 0042 §10': S-0056/decisions
+'RFC 0042 §11': S-0056/phasing
+'RFC 0042 §2': S-0056/why-this-is-not-the-dirty-corpus
+'RFC 0042 §3': S-0056/initial-case-set
+'RFC 0042 §4': S-0056/case-layout
+'RFC 0042 §5': S-0056/expected-artifacts
+'RFC 0042 §6': S-0056/engine-execution
+'RFC 0042 §7': S-0056/sourcing-and-regression-policy
+'RFC 0042 §8': S-0056/corpus-as-design-gate
+'RFC 0042 §9': S-0056/questions
+RFC 0043: S-0006
+RFC 0044: S-0057
+RFC 0044 D1: S-0057/D-1
+RFC 0044 D2: S-0057/D-2
+RFC 0044 D3: S-0057/D-3
+RFC 0044 D4: S-0057/D-4
+RFC 0044 D5: S-0057/D-5
+RFC 0044 D6: S-0057/D-6
+RFC 0044 D7: S-0057/D-7
+RFC 0044 D8: S-0057/D-8
+'RFC 0044 §1': S-0057/summary
+'RFC 0044 §2': S-0057/current-state
+'RFC 0044 §3': S-0057/bloomery-check
+'RFC 0044 §4': S-0057/why-not-start-with-bloomery-check-dbtproject
+'RFC 0044 §5': S-0057/p2-mechanical-imports
+'RFC 0044 §6': S-0057/ci-integration
+'RFC 0044 §7': S-0057/questions
+'RFC 0044 §8': S-0057/decisions
+'RFC 0044 §9': S-0057/phasing
+RFC 0045: S-0058
+RFC 0045 D1: S-0058/D-1
+RFC 0045 D2: S-0058/D-2
+RFC 0045 D3: S-0058/D-3
+RFC 0045 D4: S-0058/D-4
+RFC 0045 D5: S-0058/D-5
+RFC 0045 D6: S-0058/D-6
+RFC 0045 D7: S-0058/D-7
+'RFC 0045 §1': S-0058/the-core-claim
+'RFC 0045 §10': S-0058/decisions
+'RFC 0045 §11': S-0058/phasing
+'RFC 0045 §2': S-0058/the-planner-claim
+'RFC 0045 §3': S-0058/representation-versus-answerability
+'RFC 0045 §4': S-0058/the-closed-world-statement
+'RFC 0045 §5': S-0058/the-target-engine-boundary
+'RFC 0045 §6': S-0058/what-bloomery-explicitly-does-not-prove
+'RFC 0045 §7': S-0058/readme-positioning
+'RFC 0045 §8': S-0058/the-documentation-test
+'RFC 0045 §9': S-0058/questions
+RFC 0046: S-0012
+RFC 0047: S-0013
+RFC 0048: S-0014
+RFC 0049: S-0015
+RFC 0050: S-0016
+RFC 0051: S-0059
+RFC 0051 D1: S-0059/D-1
+RFC 0051 D10: S-0059/D-10
+RFC 0051 D11: S-0059/D-11
+RFC 0051 D12: S-0059/D-12
+RFC 0051 D13: S-0059/D-13
+RFC 0051 D2: S-0059/D-2
+RFC 0051 D3: S-0059/D-3
+RFC 0051 D4: S-0059/D-4
+RFC 0051 D5: S-0059/D-5
+RFC 0051 D6: S-0059/D-6
+RFC 0051 D7: S-0059/D-7
+RFC 0051 D8: S-0059/D-8
+RFC 0051 D9: S-0059/D-9
+'RFC 0051 §1': S-0059/summary
+'RFC 0051 §10': S-0059/questions
+'RFC 0051 §11': S-0059/decisions
+'RFC 0051 §12': S-0059/phasing
+'RFC 0051 §2': S-0059/motivation
+'RFC 0051 §3': S-0059/current-state
+'RFC 0051 §4': S-0059/goals
+'RFC 0051 §5': S-0059/design
+'RFC 0051 §5.1': S-0059/metricflow-as-a-fourth-core-target
+'RFC 0051 §5.2': S-0059/the-node-id-collision-refused-at-its-cause
+'RFC 0051 §5.3': S-0059/onfail-flag-on-a-tier-2-output
+'RFC 0051 §5.4': S-0059/the-two-stale-rationales
+'RFC 0051 §6': S-0059/tests
+'RFC 0051 §7': S-0059/docs
+'RFC 0051 §8': S-0059/out-of-scope
+'RFC 0051 §9': S-0059/risks
+RFC 0052: S-0060
+RFC 0052 D1: S-0060/D-1
+RFC 0052 D10: S-0060/D-10
+RFC 0052 D11: S-0060/D-11
+RFC 0052 D12: S-0060/D-12
+RFC 0052 D13: S-0060/D-13
+RFC 0052 D14: S-0060/D-14
+RFC 0052 D15: S-0060/D-15
+RFC 0052 D2: S-0060/D-2
+RFC 0052 D3: S-0060/D-3
+RFC 0052 D4: S-0060/D-4
+RFC 0052 D5: S-0060/D-5
+RFC 0052 D6: S-0060/D-6
+RFC 0052 D7: S-0060/D-7
+RFC 0052 D8: S-0060/D-8
+RFC 0052 D9: S-0060/D-9
+'RFC 0052 §1': S-0060/summary
+'RFC 0052 §10': S-0060/questions
+'RFC 0052 §11': S-0060/decisions
+'RFC 0052 §12': S-0060/phasing
+'RFC 0052 §2': S-0060/motivation
+'RFC 0052 §3': S-0060/current-state
+'RFC 0052 §4': S-0060/goals
+'RFC 0052 §5': S-0060/design
+'RFC 0052 §5.1': S-0060/the-reject-table
+'RFC 0052 §5.2': S-0060/replay-as-a-run-operation-macro
+'RFC 0052 §5.3': S-0060/the-reconcile-model-and-its-audit
+'RFC 0052 §5.4': S-0060/the-quality-mart-and-a-refusal-deleted-rather-than-narrowed
+'RFC 0052 §5.5': S-0060/what-stays-refused
+'RFC 0052 §6': S-0060/tests
+'RFC 0052 §7': S-0060/docs
+'RFC 0052 §8': S-0060/out-of-scope
+'RFC 0052 §9': S-0060/risks
+RFC 0053: S-0011
+RFC 0054: S-0061
+RFC 0054 D1: S-0061/D-1
+RFC 0054 D2: S-0061/D-2
+RFC 0054 D3: S-0061/D-3
+RFC 0054 D4: S-0061/D-4
+RFC 0054 D5: S-0061/D-5
+RFC 0054 D6: S-0061/D-6
+RFC 0054 D7: S-0061/D-7
+'RFC 0054 §1': S-0061/summary
+'RFC 0054 §10': S-0061/questions
+'RFC 0054 §11': S-0061/decisions
+'RFC 0054 §12': S-0061/phasing
+'RFC 0054 §2': S-0061/motivation
+'RFC 0054 §3': S-0061/current-state-measured
+'RFC 0054 §4': S-0061/goals
+'RFC 0054 §5': S-0061/design
+'RFC 0054 §5.1': S-0061/the-artifact
+'RFC 0054 §5.2': S-0061/why-start-is-derived-rather-than-declared
+'RFC 0054 §5.3': S-0061/the-project-with-no-date-dimension
+'RFC 0054 §6': S-0061/tests
+'RFC 0054 §7': S-0061/docs
+'RFC 0054 §8': S-0061/out-of-scope
+'RFC 0054 §9': S-0061/risks
+RFC 0055: S-0062
+RFC 0055 D1: S-0062/D-1
+RFC 0055 D10: S-0062/D-10
+RFC 0055 D11: S-0062/D-11
+RFC 0055 D12: S-0062/D-12
+RFC 0055 D2: S-0062/D-2
+RFC 0055 D3: S-0062/D-3
+RFC 0055 D4: S-0062/D-4
+RFC 0055 D5: S-0062/D-5
+RFC 0055 D6: S-0062/D-6
+RFC 0055 D7: S-0062/D-7
+RFC 0055 D8: S-0062/D-8
+RFC 0055 D9: S-0062/D-9
+'RFC 0055 §1': S-0062/summary
+'RFC 0055 §10': S-0062/questions
+'RFC 0055 §11': S-0062/decisions
+'RFC 0055 §12': S-0062/phasing
+'RFC 0055 §2': S-0062/motivation
+'RFC 0055 §3': S-0062/current-state
+'RFC 0055 §4': S-0062/goals
+'RFC 0055 §5': S-0062/design
+'RFC 0055 §5.1': S-0062/owner
+'RFC 0055 §5.2': S-0062/classification
+'RFC 0055 §5.3': S-0062/grants
+'RFC 0055 §5.4': S-0062/what-the-tenancy-guard-requires
+'RFC 0055 §6': S-0062/tests
+'RFC 0055 §7': S-0062/docs
+'RFC 0055 §8': S-0062/out-of-scope
+'RFC 0055 §9': S-0062/risks
+RFC 0056: S-0063
+RFC 0056 D1: S-0063/D-1
+RFC 0056 D2: S-0063/D-2
+RFC 0056 D2a: S-0063/D-7
+RFC 0056 D3: S-0063/D-3
+RFC 0056 D4: S-0063/D-4
+RFC 0056 D5: S-0063/D-5
+RFC 0056 D6: S-0063/D-6
+RFC 0056 D7: S-0063/D-7
+'RFC 0056 §1': S-0063/summary
+'RFC 0056 §10': S-0063/questions
+'RFC 0056 §11': S-0063/decisions
+'RFC 0056 §12': S-0063/phasing
+'RFC 0056 §2': S-0063/motivation
+'RFC 0056 §3': S-0063/current-state
+'RFC 0056 §4': S-0063/goals
+'RFC 0056 §5': S-0063/design
+'RFC 0056 §5.1': S-0063/the-document
+'RFC 0056 §5.2': S-0063/the-graph
+'RFC 0056 §5.3': S-0063/targets
+'RFC 0056 §5.4': S-0063/plan
+'RFC 0056 §6': S-0063/tests
+'RFC 0056 §7': S-0063/docs
+'RFC 0056 §8': S-0063/out-of-scope
+'RFC 0056 §9': S-0063/risks
+RFC 0057: S-0064
+RFC 0057 D1: S-0064/D-1
+RFC 0057 D10: S-0064/D-10
+RFC 0057 D2: S-0064/D-2
+RFC 0057 D2a: S-0064/D-8
+RFC 0057 D2b: S-0064/D-9
+RFC 0057 D2c: S-0064/D-10
+RFC 0057 D3: S-0064/D-3
+RFC 0057 D4: S-0064/D-4
+RFC 0057 D5: S-0064/D-5
+RFC 0057 D6: S-0064/D-6
+RFC 0057 D7: S-0064/D-7
+RFC 0057 D8: S-0064/D-8
+RFC 0057 D9: S-0064/D-9
+'RFC 0057 §1': S-0064/summary
+'RFC 0057 §10': S-0064/questions
+'RFC 0057 §11': S-0064/decisions
+'RFC 0057 §12': S-0064/phasing
+'RFC 0057 §2': S-0064/motivation
+'RFC 0057 §3': S-0064/current-state
+'RFC 0057 §4': S-0064/goals
+'RFC 0057 §5': S-0064/design
+'RFC 0057 §5.1': S-0064/the-spec-surface
+'RFC 0057 §5.2a': S-0064/a-one-relation-several-mappings
+'RFC 0057 §5.3': S-0064/targets
+'RFC 0057 §5.4': S-0064/what-a-reader-is-told
+'RFC 0057 §6': S-0064/tests
+'RFC 0057 §7': S-0064/docs
+'RFC 0057 §8': S-0064/out-of-scope
+'RFC 0057 §9': S-0064/risks
+RFC 0058: S-0065
+RFC 0058 D1: S-0065/D-1
+RFC 0058 D10: S-0065/D-10
+RFC 0058 D11: S-0065/D-11
+RFC 0058 D12: S-0065/D-12
+RFC 0058 D13: S-0065/D-13
+RFC 0058 D14: S-0065/D-14
+RFC 0058 D15: S-0065/D-15
+RFC 0058 D16: S-0065/D-16
+RFC 0058 D2: S-0065/D-2
+RFC 0058 D3: S-0065/D-3
+RFC 0058 D4: S-0065/D-4
+RFC 0058 D5: S-0065/D-5
+RFC 0058 D6: S-0065/D-6
+RFC 0058 D7: S-0065/D-7
+RFC 0058 D8: S-0065/D-8
+RFC 0058 D9: S-0065/D-9
+'RFC 0058 §1': S-0065/summary
+'RFC 0058 §10': S-0065/questions
+'RFC 0058 §11': S-0065/decisions
+'RFC 0058 §12': S-0065/phasing
+'RFC 0058 §2': S-0065/motivation
+'RFC 0058 §3': S-0065/current-state
+'RFC 0058 §4': S-0065/goals
+'RFC 0058 §5': S-0065/design
+'RFC 0058 §5.1': S-0065/the-shape
+'RFC 0058 §5.2': S-0065/the-obligation
+'RFC 0058 §5.3': S-0065/targets
+'RFC 0058 §6': S-0065/tests
+'RFC 0058 §7': S-0065/docs
+'RFC 0058 §8': S-0065/out-of-scope
+'RFC 0058 §9': S-0065/risks
+RFC 0059: S-0002
+RFC 0060: S-0003
+RFC 0061: S-0066
+RFC 0061 D1: S-0066/D-1
+RFC 0061 D10: S-0066/D-10
+RFC 0061 D2: S-0066/D-2
+RFC 0061 D3: S-0066/D-3
+RFC 0061 D4: S-0066/D-4
+RFC 0061 D5: S-0066/D-5
+RFC 0061 D6: S-0066/D-6
+RFC 0061 D7: S-0066/D-7
+RFC 0061 D8: S-0066/D-8
+RFC 0061 D9: S-0066/D-9
+'RFC 0061 §1': S-0066/summary
+'RFC 0061 §10': S-0066/questions
+'RFC 0061 §11': S-0066/decisions
+'RFC 0061 §12': S-0066/phasing
+'RFC 0061 §2': S-0066/motivation
+'RFC 0061 §3': S-0066/current-state
+'RFC 0061 §4': S-0066/goals
+'RFC 0061 §5': S-0066/design
+'RFC 0061 §5.1': S-0066/the-input-currency-is-one-of-three-things
+'RFC 0061 §5.2': S-0066/from-stays-and-is-checked
+'RFC 0061 §5.3': S-0066/the-column-s-currency-is-the-chain-s-last-conversion
+'RFC 0061 §5.4': S-0066/r009-and-what-it-may-cite
+'RFC 0061 §6': S-0066/tests
+'RFC 0061 §7': S-0066/docs
+'RFC 0061 §8': S-0066/out-of-scope
+'RFC 0061 §9': S-0066/risks
+RFC 0062: S-0067
+RFC 0062 D1: S-0067/D-1
+RFC 0062 D10: S-0067/D-10
+RFC 0062 D11: S-0067/D-11
+RFC 0062 D12: S-0067/D-12
+RFC 0062 D13: S-0067/D-13
+RFC 0062 D14: S-0067/D-14
+RFC 0062 D15: S-0067/D-15
+RFC 0062 D16: S-0067/D-16
+RFC 0062 D2: S-0067/D-2
+RFC 0062 D3: S-0067/D-3
+RFC 0062 D4: S-0067/D-4
+RFC 0062 D5: S-0067/D-5
+RFC 0062 D6: S-0067/D-6
+RFC 0062 D7: S-0067/D-7
+RFC 0062 D8: S-0067/D-8
+RFC 0062 D9: S-0067/D-9
+'RFC 0062 §1': S-0067/summary
+'RFC 0062 §10': S-0067/questions
+'RFC 0062 §11': S-0067/decisions
+'RFC 0062 §12': S-0067/phasing
+'RFC 0062 §2': S-0067/motivation
+'RFC 0062 §3': S-0067/current-state
+'RFC 0062 §4': S-0067/goals
+'RFC 0062 §5': S-0067/design
+'RFC 0062 §5.1': S-0067/the-field
+'RFC 0062 §5.2': S-0067/node-id-construction
+'RFC 0062 §5.3': S-0067/what-plan-gains
+'RFC 0062 §5.4': S-0067/display
+'RFC 0062 §6': S-0067/tests
+'RFC 0062 §7': S-0067/docs
+'RFC 0062 §8': S-0067/out-of-scope
+'RFC 0062 §9': S-0067/risks
+RFC 0063: S-0068
+RFC 0063 D1: S-0068/D-1
+RFC 0063 D2: S-0068/D-2
+RFC 0063 D3: S-0068/D-3
+RFC 0063 D4: S-0068/D-4
+RFC 0063 D5: S-0068/D-5
+RFC 0063 D6: S-0068/D-6
+'RFC 0063 §1': S-0068/summary
+'RFC 0063 §10': S-0068/questions
+'RFC 0063 §11': S-0068/decisions
+'RFC 0063 §12': S-0068/phasing
+'RFC 0063 §2': S-0068/motivation
+'RFC 0063 §3': S-0068/current-state
+'RFC 0063 §4': S-0068/goals
+'RFC 0063 §5': S-0068/design
+'RFC 0063 §5.1': S-0068/where-history-comes-from
+'RFC 0063 §5.2': S-0068/the-resolution-step
+'RFC 0063 §5.3': S-0068/what-a-refusal-looks-like
+'RFC 0063 §6': S-0068/tests
+'RFC 0063 §7': S-0068/docs
+'RFC 0063 §8': S-0068/out-of-scope
+'RFC 0063 §9': S-0068/risks
+RFC 0064: S-0069
+RFC 0064 D1: S-0069/D-1
+RFC 0064 D10: S-0069/D-10
+RFC 0064 D11: S-0069/D-11
+RFC 0064 D12: S-0069/D-12
+RFC 0064 D13: S-0069/D-13
+RFC 0064 D2: S-0069/D-2
+RFC 0064 D3: S-0069/D-3
+RFC 0064 D4: S-0069/D-4
+RFC 0064 D5: S-0069/D-5
+RFC 0064 D6: S-0069/D-6
+RFC 0064 D7: S-0069/D-7
+RFC 0064 D8: S-0069/D-8
+RFC 0064 D9: S-0069/D-9
+'RFC 0064 §1': S-0069/summary
+'RFC 0064 §10': S-0069/questions
+'RFC 0064 §11': S-0069/decisions
+'RFC 0064 §12': S-0069/phasing
+'RFC 0064 §2': S-0069/motivation
+'RFC 0064 §3': S-0069/current-state
+'RFC 0064 §4': S-0069/goals
+'RFC 0064 §5': S-0069/design
+'RFC 0064 §5.1': S-0069/the-edge
+'RFC 0064 §5.2': S-0069/where-the-versions-come-from
+'RFC 0064 §5.3': S-0069/the-command-surface
+'RFC 0064 §5.4': S-0069/relation-to-the-proof-ir
+'RFC 0064 §6': S-0069/tests
+'RFC 0064 §7': S-0069/docs
+'RFC 0064 §8': S-0069/out-of-scope
+'RFC 0064 §9': S-0069/risks
+RFC 0065: S-0070
+RFC 0065 D1: S-0070/D-1
+RFC 0065 D10: S-0070/D-10
+RFC 0065 D11: S-0070/D-11
+RFC 0065 D12: S-0070/D-12
+RFC 0065 D13: S-0070/D-13
+RFC 0065 D14: S-0070/D-14
+RFC 0065 D15: S-0070/D-15
+RFC 0065 D16: S-0070/D-16
+RFC 0065 D17: S-0070/D-17
+RFC 0065 D18: S-0070/D-18
+RFC 0065 D19: S-0070/D-19
+RFC 0065 D2: S-0070/D-2
+RFC 0065 D20: S-0070/D-20
+RFC 0065 D21: S-0070/D-21
+RFC 0065 D3: S-0070/D-3
+RFC 0065 D4: S-0070/D-4
+RFC 0065 D5: S-0070/D-5
+RFC 0065 D6: S-0070/D-6
+RFC 0065 D7: S-0070/D-7
+RFC 0065 D8: S-0070/D-8
+RFC 0065 D9: S-0070/D-9
+'RFC 0065 §1': S-0070/summary
+'RFC 0065 §10': S-0070/questions
+'RFC 0065 §11': S-0070/decisions
+'RFC 0065 §12': S-0070/phasing
+'RFC 0065 §2': S-0070/motivation
+'RFC 0065 §3': S-0070/current-state
+'RFC 0065 §4': S-0070/goals
+'RFC 0065 §5': S-0070/design
+'RFC 0065 §5.1': S-0070/the-grades-and-what-they-project-from
+'RFC 0065 §5.2': S-0070/the-annotation
+'RFC 0065 §5.3': S-0070/the-refusal
+'RFC 0065 §6': S-0070/tests
+'RFC 0065 §7': S-0070/docs
+'RFC 0065 §8': S-0070/out-of-scope
+'RFC 0065 §9': S-0070/risks
+RFC 0066: S-0071
+RFC 0066 D1: S-0071/D-1
+RFC 0066 D2: S-0071/D-2
+RFC 0066 D3: S-0071/D-3
+RFC 0066 D4: S-0071/D-4
+RFC 0066 D5: S-0071/D-5
+RFC 0066 D6: S-0071/D-6
+RFC 0066 D7: S-0071/D-7
+RFC 0066 D8: S-0071/D-8
+'RFC 0066 §1': S-0071/summary
+'RFC 0066 §10': S-0071/questions
+'RFC 0066 §11': S-0071/decisions
+'RFC 0066 §12': S-0071/phasing
+'RFC 0066 §2': S-0071/motivation
+'RFC 0066 §3': S-0071/current-state
+'RFC 0066 §4': S-0071/goals
+'RFC 0066 §5': S-0071/design
+'RFC 0066 §5.1': S-0071/the-shape-of-the-addition
+'RFC 0066 §5.2': S-0071/compute-arithmetic-above-an-aggregate
+'RFC 0066 §5.3': S-0071/reduce-one-named-dimension-collapsed-by-a-declared-rule
+'RFC 0066 §5.4': S-0071/window-accumulation-across-rows-at-query-time
+'RFC 0066 §5.5': S-0071/per-measure-restriction
+'RFC 0066 §5.6': S-0071/making-the-field-non-optional
+'RFC 0066 §6': S-0071/tests
+'RFC 0066 §7': S-0071/docs
+'RFC 0066 §8': S-0071/out-of-scope
+'RFC 0066 §9': S-0071/risks
+RFC 0067: S-0072
+RFC 0067 D1: S-0072/D-1
+RFC 0067 D2: S-0072/D-2
+RFC 0067 D3: S-0072/D-3
+RFC 0067 D4: S-0072/D-4
+RFC 0067 D5: S-0072/D-5
+RFC 0067 D6: S-0072/D-6
+RFC 0067 D7: S-0072/D-7
+RFC 0067 D8: S-0072/D-8
+RFC 0067 D9: S-0072/D-9
+'RFC 0067 §1': S-0072/summary
+'RFC 0067 §10': S-0072/questions
+'RFC 0067 §11': S-0072/decisions
+'RFC 0067 §12': S-0072/phasing
+'RFC 0067 §2': S-0072/motivation
+'RFC 0067 §3': S-0072/current-state
+'RFC 0067 §4': S-0072/goals
+'RFC 0067 §5': S-0072/design
+'RFC 0067 §5.1': S-0072/the-node
+'RFC 0067 §5.2': S-0072/the-edges
+'RFC 0067 §5.3': S-0072/what-is-deliberately-absent-and-why
+'RFC 0067 §5.4': S-0072/rollups
+'RFC 0067 §6': S-0072/tests
+'RFC 0067 §7': S-0072/docs
+'RFC 0067 §8': S-0072/out-of-scope
+'RFC 0067 §9': S-0072/risks
+RFC 0068: S-0073
+RFC 0068 D1: S-0073/D-1
+RFC 0068 D2: S-0073/D-2
+RFC 0068 D3: S-0073/D-3
+RFC 0068 D4: S-0073/D-4
+RFC 0068 D5: S-0073/D-5
+RFC 0068 D6: S-0073/D-6
+'RFC 0068 §1': S-0073/summary
+'RFC 0068 §10': S-0073/questions
+'RFC 0068 §11': S-0073/decisions
+'RFC 0068 §12': S-0073/phasing
+'RFC 0068 §2': S-0073/motivation
+'RFC 0068 §3': S-0073/current-state
+'RFC 0068 §4': S-0073/goals
+'RFC 0068 §5': S-0073/design
+'RFC 0068 §5.1': S-0073/the-decision
+'RFC 0068 §5.2': S-0073/why-the-cli-is-the-wrong-place-for-the-convenience
+'RFC 0068 §5.3': S-0073/what-ships-instead
+'RFC 0068 §6': S-0073/tests
+'RFC 0068 §7': S-0073/docs
+'RFC 0068 §8': S-0073/out-of-scope
+'RFC 0068 §9': S-0073/risks
+RFC 0069: S-0074
+RFC 0069 D1: S-0074/D-1
+RFC 0069 D10: S-0074/D-10
+RFC 0069 D11: S-0074/D-11
+RFC 0069 D12: S-0074/D-12
+RFC 0069 D13: S-0074/D-13
+RFC 0069 D14: S-0074/D-14
+RFC 0069 D2: S-0074/D-2
+RFC 0069 D3: S-0074/D-3
+RFC 0069 D4: S-0074/D-4
+RFC 0069 D5: S-0074/D-5
+RFC 0069 D6: S-0074/D-6
+RFC 0069 D7: S-0074/D-7
+RFC 0069 D8: S-0074/D-8
+RFC 0069 D9: S-0074/D-9
+'RFC 0069 §1': S-0074/summary
+'RFC 0069 §10': S-0074/questions
+'RFC 0069 §11': S-0074/decisions
+'RFC 0069 §12': S-0074/phasing
+'RFC 0069 §2': S-0074/motivation
+'RFC 0069 §3': S-0074/current-state
+'RFC 0069 §4': S-0074/goals
+'RFC 0069 §5': S-0074/design
+'RFC 0069 §5.1': S-0074/the-value
+'RFC 0069 §5.2': S-0074/identity
+'RFC 0069 §5.3': S-0074/bloomery-never-parses-an-instant
+'RFC 0069 §5.4': S-0074/the-surface
+'RFC 0069 §6': S-0074/tests
+'RFC 0069 §7': S-0074/docs
+'RFC 0069 §8': S-0074/out-of-scope
+'RFC 0069 §9': S-0074/risks
+RFC 0070: S-0075
+RFC 0070 D1: S-0075/D-1
+RFC 0070 D10: S-0075/D-10
+RFC 0070 D2: S-0075/D-2
+RFC 0070 D3: S-0075/D-3
+RFC 0070 D4: S-0075/D-4
+RFC 0070 D5: S-0075/D-5
+RFC 0070 D6: S-0075/D-6
+RFC 0070 D7: S-0075/D-7
+RFC 0070 D8: S-0075/D-8
+RFC 0070 D9: S-0075/D-9
+'RFC 0070 §1': S-0075/summary
+'RFC 0070 §10': S-0075/questions
+'RFC 0070 §11': S-0075/decisions
+'RFC 0070 §12': S-0075/phasing
+'RFC 0070 §2': S-0075/motivation
+'RFC 0070 §3': S-0075/current-state
+'RFC 0070 §4': S-0075/goals
+'RFC 0070 §5': S-0075/design
+'RFC 0070 §5.1': S-0075/why-metricflow-and-not-dbt
+'RFC 0070 §5.2': S-0075/the-mapping-field-by-field
+'RFC 0070 §5.3': S-0075/where-the-provenance-lives
+'RFC 0070 §5.4': S-0075/when-two-relationships-are-the-same-relationship
+'RFC 0070 §5.5': S-0075/the-command
+'RFC 0070 §6': S-0075/tests
+'RFC 0070 §7': S-0075/docs
+'RFC 0070 §8': S-0075/out-of-scope
+'RFC 0070 §9': S-0075/risks
+RFC 0071: S-0008
+RFC 0072: S-0009
+RFC 0073: S-0010
+RFC 0074: S-0076
+RFC 0074 D1: S-0076/D-1
+RFC 0074 D2: S-0076/D-2
+RFC 0074 D3: S-0076/D-3
+RFC 0074 D4: S-0076/D-4
+RFC 0074 D5: S-0076/D-5
+RFC 0074 D6: S-0076/D-6
+RFC 0074 D7: S-0076/D-7
+RFC 0074 D8: S-0076/D-8
+'RFC 0074 §1': S-0076/summary
+'RFC 0074 §10': S-0076/questions
+'RFC 0074 §11': S-0076/decisions
+'RFC 0074 §12': S-0076/phasing
+'RFC 0074 §2': S-0076/motivation
+'RFC 0074 §3': S-0076/current-state
+'RFC 0074 §4': S-0076/goals
+'RFC 0074 §5': S-0076/design
+'RFC 0074 §5.1': S-0076/toutc-s-argument-is-already-the-declaration
+'RFC 0074 §5.2': S-0076/zonein-is-how-a-utc-source-says-so
+'RFC 0074 §5.3': S-0076/r018-and-where-it-fires
+'RFC 0074 §5.4': S-0076/alternatives
+'RFC 0074 §6': S-0076/tests
+'RFC 0074 §7': S-0076/docs
+'RFC 0074 §8': S-0076/out-of-scope
+'RFC 0074 §9': S-0076/risks
+RFC 0075: S-0077
+RFC 0075 D1: S-0077/D-1
+RFC 0075 D10: S-0077/D-10
+RFC 0075 D11: S-0077/D-11
+RFC 0075 D12: S-0077/D-12
+RFC 0075 D13: S-0077/D-13
+RFC 0075 D14: S-0077/D-14
+RFC 0075 D15: S-0077/D-15
+RFC 0075 D16: S-0077/D-16
+RFC 0075 D17: S-0077/D-17
+RFC 0075 D18: S-0077/D-18
+RFC 0075 D2: S-0077/D-2
+RFC 0075 D3: S-0077/D-3
+RFC 0075 D4: S-0077/D-4
+RFC 0075 D5: S-0077/D-5
+RFC 0075 D6: S-0077/D-6
+RFC 0075 D7: S-0077/D-7
+RFC 0075 D8: S-0077/D-8
+RFC 0075 D9: S-0077/D-9
+'RFC 0075 §1': S-0077/summary
+'RFC 0075 §10': S-0077/questions
+'RFC 0075 §11': S-0077/decisions
+'RFC 0075 §12': S-0077/phasing
+'RFC 0075 §2': S-0077/motivation
+'RFC 0075 §3': S-0077/current-state
+'RFC 0075 §4': S-0077/goals
+'RFC 0075 §5': S-0077/design
+'RFC 0075 §5.1': S-0077/the-refusal-is-the-product
+'RFC 0075 §5.2': S-0077/operand-restrictions-must-agree-whether-or-not-zero-is-invol
+'RFC 0075 §5.3': S-0077/what-the-refusal-says
+'RFC 0075 §5.4': S-0077/alternatives
+'RFC 0075 §6': S-0077/tests
+'RFC 0075 §7': S-0077/docs
+'RFC 0075 §8': S-0077/out-of-scope
+'RFC 0075 §9': S-0077/risks
+RFC 0076: S-0007

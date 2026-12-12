@@ -13,8 +13,8 @@ name: Fuzzing
 # working even if every fuzzing job here is later dropped. No phase slip may
 # reorder it behind the fuzzing jobs.
 #
-# The `batch` job below is the fuzzing half: plain Atheris on
-# `actions/setup-python`, never ClusterFuzzLite (S-0009/D-1) — no Dockerfile,
+# The `batch` job below is the fuzzing half: plain Atheris on the Python 3.12
+# `astral-sh/setup-uv` installs, never ClusterFuzzLite (S-0009/D-1) — no Dockerfile,
 # no OSS-Fuzz base image, no hand-built interpreter. The corpus it accumulates
 # lives in `actions/cache`, keyed per target (S-0009/D-3); replay reads
 # `fuzz/corpus/` when it is there and ignores it when it is not, so nothing in
@@ -150,8 +150,8 @@ jobs:
       - name: Assert the replay can fail
         run: uv run pytest tests/unit/test_fuzz_replay.py -q
 
-  # The scheduled batch job. Plain Atheris on `actions/setup-python`
-  # (S-0009/D-1): no Dockerfile, no OSS-Fuzz base image, no hand-built
+  # The scheduled batch job. Plain Atheris on the Python 3.12 `astral-sh/setup-uv`
+  # installs (S-0009/D-1): no Dockerfile, no OSS-Fuzz base image, no hand-built
   # interpreter. It runs after `replay` in the file and needs nothing from it —
   # D-2 is about phase order, and the replay job above is the first phase.
   #

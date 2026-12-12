@@ -180,7 +180,8 @@ Two details it is easy to get wrong, and this does not:
   duplication, which `dedupe:` owns, and this audit stays out of it.
 
 If it fires, the answer is usually not to make it stop. Overlapping keys need a match, not a
-merge — go to [Resolve identities across systems](resolve-identities.md).
+merge — go to [Resolve identities across systems](resolve-identities.md). The audit's own
+file says the same in its header, on both targets, so a failure names its way out.
 
 !!! note "Disjointness is a run-time guarantee, not a compile-time one"
 

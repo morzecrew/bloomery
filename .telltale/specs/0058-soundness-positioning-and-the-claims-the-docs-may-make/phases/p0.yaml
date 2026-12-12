@@ -21,3 +21,13 @@ entries:
 - n: 2
   at: "2026-12-12T22:27:53Z"
   audit: "4 LOCKED rows: 3 hold, 0 not built, 0 superseded, 1 contradict (p0#1)"
+- n: 3
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:07:01Z"
+  attempt: 1
+  claim: |-
+    Answers p0#1 in the README: the sentence under the guardrail example now says what is proven from what (the declared grains), when (compile time, before any SQL runs) and what is outside it (whether a declared grain is right about the data).
+  evidence: README.md:61
+  action: decided
