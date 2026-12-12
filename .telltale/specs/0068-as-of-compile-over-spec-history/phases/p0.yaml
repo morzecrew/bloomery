@@ -8,3 +8,7 @@ entries:
   at: "2026-12-12T22:27:54Z"
   audit: |-
     4 LOCKED rows: 0 hold, 0 not built, 4 superseded (rows 1, 2, 3, 6 by Spec 0073), 0 contradict
+- n: 2
+  at: "2026-12-12T23:28:34Z"
+  note: |-
+    Row 6 is graded superseded because Spec 0073 retired all of Spec 0068, but its requirement did not lapse: Spec 0073 row 1 restates it (bloomery reads no spec history; the caller hands it text), and the code holds it. src/bloomery/cli/__init__.py has no --as-of flag and src/bloomery/resolve/build.py does no I/O. Superseded here means the row's home moved to Spec 0073 row 1, not that the boundary was given up.

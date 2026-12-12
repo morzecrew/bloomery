@@ -7,3 +7,7 @@ entries:
 - n: 1
   at: "2026-12-12T22:27:54Z"
   audit: "1 LOCKED rows: 1 hold, 0 not built, 0 superseded, 0 contradict"
+- n: 2
+  at: "2026-12-12T23:28:34Z"
+  note: |-
+    Row 2 holds in substance, with one loose phrase: tests/execution/test_semantic_corpus.py does not run telltale show. It reads each cited row from the spec's decisions.yaml (SPECS.glob('<number>-*/decisions.yaml')), which is the file telltale show prints, so a citation it accepts is one telltale show resolves. The test cannot call the CLI, because CI no longer installs telltale (this spec dropped the gate). 'Looks them up that way' should read 'resolves each against that spec's decisions.yaml'; the wording is left for the owner, since the row is LOCKED.
