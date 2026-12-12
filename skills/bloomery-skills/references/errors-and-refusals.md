@@ -137,6 +137,12 @@ UnreachableMetric(name='margin_rate', missing=('cogs',), via=('margin',))
 Map `cogs` and both `margin` and `margin_rate` unblock. `evidence.unresolved` names the edit
 that would, and the recipes the catalog offers for it.
 
+A declared consumer that reads a blocked metric is not refused either. `evidence.exposures`
+says which: `state` is `ready` (only at `COMPLETE`), `blocked` or `undetermined`, with
+`unreachable`, `decisions` (keys into `unresolved`), `undecided` and `refused_at` (keys into
+`refusals`). Exit codes do not change; gate with
+`jq -e '[.exposures[] | select(.state != "ready")] == []'`.
+
 ## Other families
 
 - **`PlanError`**: `ContractViolation` (expand/contract) and `RenameTargetMissing`

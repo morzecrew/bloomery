@@ -11,7 +11,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 from sqlglot import exp, parse, parse_one
 
-from bloomery import Target, compile_project, load_project
+from bloomery import Target, compile_project, evaluate, load_project
 from bloomery.emit import ArtifactKind, EmittedArtifact
 from bloomery.errors import UnsupportedByTarget
 from support.compiling import (
@@ -242,3 +242,65 @@ def test_minimal_select_columns_match_declared_fields_both_directions() -> None:
         "_quality_ok",
     }
     assert emitted == declared
+
+
+def _readiness_variant() -> dict[str, str]:
+    """`ecom_basic` with one exposure whose every tuple holds two entries or
+    more, so an order leak has something to reorder: two unreachable metrics,
+    and refusals at a mart's key and a metric's key."""
+    sources = fixture_sources("ecom_basic")
+    sources["metrics"] = sources["metrics"].replace(
+        "    ratio: {numerator: gross_revenue, denominator: order_count}\n",
+        "    ratio: {numerator: gross_revenue, denominator: order_count}\n"
+        '    filter: [{dimension: order_id, op: eq, values: ["o1"]}]\n',
+        1,
+    )
+    sources["metrics"] += (
+        "  margin_rate:\n"
+        "    requires_metrics: [margin, order_count]\n"
+        "    additivity: non_additive\n"
+        "    ratio: {numerator: margin, denominator: order_count}\n"
+    )
+    sources["marts"] = sources["marts"].replace(
+        "measures: [gross_revenue]", "measures: [gross_revenue, margin]", 1
+    )
+    sources["exposures"] += (
+        "  everything:\n    kind: application\n    owner: finance@example.com\n"
+        "    depends_on:\n"
+        "      metrics: [margin_rate, average_order_value, margin, gross_revenue]\n"
+        "      marts: [order_items]\n"
+    )
+    return sources
+
+
+@settings(max_examples=10, deadline=None)
+@given(data=st.data())
+def test_exposure_readiness_is_invariant_under_authored_order(data: st.DataObject) -> None:
+    """S-0099/D-1: sorted by name, and every key inside sorted, whatever order
+    the `exposures:` mapping and each `depends_on` list were written in."""
+    _project, catalog = load_fixture("ecom_basic")
+    sources = _readiness_variant()
+    project = load_project(sources)
+    assert project.exposures is not None
+    baseline = evaluate(project, catalog=catalog).exposures
+    everything = next(exposure for exposure in baseline if exposure.name == "everything")
+    # Not vacuous: each tuple a leak could reorder has two entries or more.
+    assert len(everything.unreachable) >= 2 and len(everything.refused_at) >= 2
+
+    names = data.draw(st.permutations(sorted(project.exposures.exposures)))
+    documents: dict[str, object] = {}
+    for name in names:
+        exposure = project.exposures.exposures[name]
+        depends_on = exposure.depends_on
+        documents[name] = {
+            "kind": str(exposure.kind),
+            "owner": exposure.owner,
+            "depends_on": {
+                "metrics": data.draw(st.permutations(depends_on.metrics)),
+                "marts": data.draw(st.permutations(depends_on.marts)),
+            },
+        }
+    sources["exposures"] = yaml.safe_dump(
+        {"exposures_version": 1, "exposures": documents}, sort_keys=False
+    )
+    assert evaluate(load_project(sources), catalog=catalog).exposures == baseline

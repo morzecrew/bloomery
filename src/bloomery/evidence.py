@@ -66,9 +66,11 @@ __all__ = [
     "Advisory",
     "AdvisoryCode",
     "CheckedSurfaces",
+    "ExposureReadiness",
     "Gap",
     "MartSummary",
     "OpenDecision",
+    "Readiness",
     "RecipeOption",
     "SpecEvidence",
     "evaluate",
@@ -344,6 +346,59 @@ class OpenDecision:
 # ....................... #
 
 
+class Readiness(StrEnum):
+    """Whether the compiler would build everything a consumer reads (S-0099/D-4).
+
+    Three values rather than a boolean because an empty tuple on
+    :class:`SpecEvidence` means opposite things before and after
+    :attr:`~bloomery.Stage.COMPLETE`: a boolean would either call a partial
+    analysis ready or need ``None``. About the spec, never about data.
+    """
+
+    #: Analysis reached ``COMPLETE`` and found no blocker.
+    READY = "ready"
+    #: At least one blocker was found, at any stage.
+    BLOCKED = "blocked"
+    #: Analysis stopped before ``COMPLETE``, and the stages that ran found no
+    #: blocker.
+    UNDETERMINED = "undetermined"
+
+
+# ....................... #
+
+
+@dataclass(frozen=True, slots=True)
+class ExposureReadiness:
+    """One declared exposure, and what keeps it from being built (S-0099).
+
+    Every tuple is a **key into the same** :class:`SpecEvidence`, never a copy:
+    :attr:`decisions` are :attr:`OpenDecision.canonical` values in
+    :attr:`SpecEvidence.unresolved`, :attr:`refused_at` are ``source_path``
+    values in :attr:`SpecEvidence.refusals`, :attr:`unreachable` are names in
+    :attr:`SpecEvidence.unreachable`. Embedding them would copy one decision
+    into every consumer it blocks, and N copies can drift (S-0099/D-6).
+    """
+
+    #: The exposure's key in the ``exposures:`` document.
+    name: str
+    #: Read this rather than testing the tuples for emptiness (S-0099/D-4).
+    state: Readiness
+    #: The metrics it reads, directly or as a named mart's measures, that are
+    #: unreachable. Sorted.
+    unreachable: tuple[str, ...] = ()
+    #: The open decisions whose ``blocks`` meets :attr:`unreachable`. Sorted.
+    decisions: tuple[str, ...] = ()
+    #: Missing leaves of :attr:`unreachable` with no open decision; today, a
+    #: leaf on an entity several mappings build (S-0047/D-9). Sorted.
+    undecided: tuple[str, ...] = ()
+    #: Refusals about the exposure, a mart it names or a metric it reads
+    #: (S-0099/D-7). Sorted, deduplicated.
+    refused_at: tuple[str, ...] = ()
+
+
+# ....................... #
+
+
 @dataclass(frozen=True, slots=True)
 class SpecEvidence:
     """Everything knowable about a spec without touching data (S-0039/D-1).
@@ -370,6 +425,7 @@ class SpecEvidence:
     :attr:`refusals`                        ``(source_path or "", class, str)``
     :attr:`unresolved`                      ``canonical``
     :attr:`provenance`                      ``(entity, field, mapping)``
+    :attr:`exposures`                       ``name``
     ======================================  ==================================
 
     One collection escapes that rule, deliberately and in one place:
@@ -465,6 +521,11 @@ class SpecEvidence:
     #: positional construction — the exact defect that paragraph exists to
     #: prevent (``logs/T-0048.md``).
     advisories: tuple[Advisory, ...] = ()
+    #: Every declared exposure and whether it can be built (S-0099), sorted by
+    #: name. Unlike every tuple above, empty has one meaning at every stage: the
+    #: project declares no ``exposures:`` document. Appended last, for the
+    #: reason the comment above gives.
+    exposures: tuple[ExposureReadiness, ...] = ()
 
 
 # ....................... #
@@ -628,12 +689,13 @@ def _from_ir(
     reached :attr:`~bloomery.Stage.COMPLETE` has one to pass.
     """
     reachable, unreachable = _reachability(resolution)
+    unresolved = _unresolved(project, catalog, resolution)
     return SpecEvidence(
         stage_reached=stage,
         reachable=reachable,
         unreachable=unreachable,
         refusals=refusals,
-        unresolved=_unresolved(project, catalog, resolution),
+        unresolved=unresolved,
         provenance=resolution.provenance,
         marts=tuple(
             sorted(
@@ -655,6 +717,7 @@ def _from_ir(
             ),
         ),
         advisories=_advisories(ir),
+        exposures=_exposures(project, stage, unreachable, unresolved, refusals),
     )
 
 
@@ -750,6 +813,89 @@ def _undeclared_audiences(ir: ProjectIR | None) -> tuple[Advisory, ...]:
             )
 
     return tuple(found)
+
+
+# ....................... #
+
+
+def _exposures(
+    project: Project,
+    stage: Stage,
+    unreachable: tuple[UnreachableMetric, ...],
+    unresolved: tuple[OpenDecision, ...],
+    refusals: tuple[BloomeryError, ...],
+) -> tuple[ExposureReadiness, ...]:
+    """Each declared exposure joined to what was already computed (S-0099).
+
+    Adds no analysis: the join a caller would otherwise write over
+    ``unreachable``, ``unresolved`` and ``refusals``. Reads the **authored**
+    documents, never the draft IR, which does not exist before the guardrail
+    stage and lacks a mart that failed to flatten.
+
+    What an exposure reads is its metrics plus the measures of each local mart
+    it names (S-0099/D-5): a mart is built only if its measures are reachable.
+    ``requires_metrics`` is not walked, because ``UnreachableMetric`` already
+    is transitive; a refusal reached only that way leaves the exposure
+    ``UNDETERMINED``, never ``READY`` (S-0099/D-11).
+    """
+
+    if project.exposures is None:
+        return ()
+
+    marts = project.marts.marts if project.marts is not None else {}
+    declared = project.metric_set.metrics if project.metric_set is not None else {}
+    missing = {metric.name: metric.missing for metric in unreachable}
+    entries: list[ExposureReadiness] = []
+
+    for name, exposure in sorted(project.exposures.exposures.items()):
+        depends_on = exposure.depends_on
+        # Imported and undeclared names add nothing (S-0099/D-5): no guard of
+        # this project writes a path under them.
+        local_marts = [mart for mart in depends_on.marts if mart in marts]
+        reads = {metric for metric in depends_on.metrics if metric in declared}.union(
+            *(marts[mart].measures for mart in local_marts)
+        )
+        blocked = sorted(reads & missing.keys())
+        decisions = sorted(
+            decision.canonical
+            for decision in unresolved
+            if not set(decision.blocks).isdisjoint(blocked)
+        )
+        leaves = {leaf for metric in blocked for leaf in missing[metric]}
+        # S-0099/D-7: the `.` boundary keeps `order_items_v2` off `order_items`.
+        prefixes = (
+            f"exposures: exposures.{name}",
+            *(f"marts: marts.{mart}" for mart in local_marts),
+            *(f"metrics: metrics.{metric}" for metric in reads),
+        )
+        refused_at = sorted(
+            {
+                path
+                for path in (refusal.source_path for refusal in refusals)
+                if path is not None
+                and any(path == prefix or path.startswith(prefix + ".") for prefix in prefixes)
+            }
+        )
+
+        if blocked or refused_at:
+            state = Readiness.BLOCKED
+        elif stage is Stage.COMPLETE:
+            state = Readiness.READY
+        else:
+            state = Readiness.UNDETERMINED
+
+        entries.append(
+            ExposureReadiness(
+                name=name,
+                state=state,
+                unreachable=tuple(blocked),
+                decisions=tuple(decisions),
+                undecided=tuple(sorted(leaves - set(decisions))),
+                refused_at=tuple(refused_at),
+            )
+        )
+
+    return tuple(entries)
 
 
 # ....................... #
@@ -857,20 +1003,23 @@ def _partial(
             stage_reached=stage,
             refusals=refusals,
             advisories=_advisories(),
+            exposures=_exposures(project, stage, (), (), refusals),
         )
 
     if progress.ir is not None:
         return _from_ir(stage, project, catalog, progress.ir, resolution, refusals)
 
     reachable, unreachable = _reachability(resolution)
+    unresolved = _unresolved(project, catalog, resolution)
     return SpecEvidence(
         stage_reached=stage,
         reachable=reachable,
         unreachable=unreachable,
         refusals=refusals,
-        unresolved=_unresolved(project, catalog, resolution),
+        unresolved=unresolved,
         provenance=resolution.provenance,
         advisories=_advisories(),
+        exposures=_exposures(project, stage, unreachable, unresolved, refusals),
     )
 
 

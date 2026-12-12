@@ -15,7 +15,7 @@ its fields, a ``Decimal`` becomes a string (never a float: S-0020/D-5 rules
 those out of the package, and JSON's number type is a float in most readers).
 
 There is deliberately **no enum branch**. Every enum on the public surface is a
-:class:`~enum.StrEnum` — all twenty-five of them, which
+:class:`~enum.StrEnum` — every one of them, which
 ``test_every_public_enum_is_a_strenum`` pins — so :mod:`json` serializes one as
 its own string without ever consulting ``default``, in a value position or as a
 mapping key. A branch for the non-str enum this package does not have would be

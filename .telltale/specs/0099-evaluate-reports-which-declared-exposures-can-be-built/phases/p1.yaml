@@ -1,0 +1,78 @@
+# telltale: the log of phase 1 of spec 0099: each departure, choice and close-out, in order.
+# Written only by the telltale command (telltale log plan|add|note, from the Claude Code plugin
+# github.com/morzecrew/telltale); never edit this file by hand.
+spec: 99
+phase: 1
+entries:
+- n: 1
+  at: "2026-12-12T22:18:56Z"
+  plan: |-
+    Files: src/bloomery/evidence.py (Readiness, ExposureReadiness, SpecEvidence.exposures appended, _exposures called from _from_ir and both _partial branches; rows 1-8, 11); src/bloomery/__init__.py and tests/unit/test_package.py (exports, row 3); src/bloomery/cli/render.py (Exposures section, row 10); src/bloomery/cli/serialize.py (enum count docstring); tests/unit/test_exposure_readiness.py (new; every case in the design's table, prefix boundary, corpus sweep); tests/unit/test_evidence.py (positional-caller test); tests/unit/test_cli.py (section, exit 0 on blocked, check table unchanged); tests/property (permutation invariance); docs: evaluate-a-spec.md, declare-an-exposure.md, use-the-cli.md, reference/api.md, skills/bloomery-skills references, CHANGELOG.md. Unsettled by the spec: (a) row order inside an Exposures row when several keys are set: unreachable, decisions, no single edit, refused at, in the row-10 order; (b) _exposures takes the unreachable tuple and unresolved tuple already built rather than the Resolution, so the narrowest width passes () for both. Neither is load-bearing.
+- n: 2
+  at: "2026-12-12T22:19:45Z"
+  note: |-
+    Deliberately not applied: design 5.3's 'only the enum count in serialize.py's docstring moves'. The count read twenty-five; the package holds 38 enums (19 root-exported) after this change, so it was already stale. The docstring now says 'every one of them', which the guard test pins and no future enum makes wrong.
+- n: 3
+  at: "2026-12-12T22:20:51Z"
+  note: |-
+    Design 5.2 rule 3 says undecided is also every leaf when no catalog was given. That case is vacuous: without a catalog nothing can be missing a leaf (_unresolved, src/bloomery/evidence.py:548 comment), and ecom_basic without its catalog refuses at resolve instead. The ExposureReadiness.undecided docstring names only the merged-entity case.
+- n: 4
+  decision: 7
+  grade: ASSUMED
+  class: discovery
+  kind: departed
+  at: "2026-12-12T23:10:50Z"
+  attempt: 1
+  claim: |-
+    Not every metric-level refusal lands under metrics: metrics.<name>: the reserved quality-mart name clash is refused at the bare document key metrics: metrics, which names no metric. An exposure reading that metric reads undetermined, not blocked. D-4 keeps it from ever reading ready, so the error is in the safe direction.
+  evidence: src/bloomery/guardrails/quality.py:1093
+  action: departed
+  proposal: |-
+    ASSUMED: A refusal at a bare document key (metrics: metrics) names no member and is attributed to no exposure; its readers read undetermined until the refusal is fixed.
+  options:
+  - |-
+    parse the metric name out of the refusal message to attribute it: couples readiness to message wording
+  - |-
+    move the clash refusal to metrics: metrics.<name>: changes a refusal path other tools may key on
+  lean: leave it unattributed and state it in the row
+- n: 5
+  decision: 1
+  grade: ASSUMED
+  class: discovery
+  kind: departed
+  at: "2026-12-12T23:10:50Z"
+  attempt: 1
+  claim: |-
+    An exposures: document may be empty: exposures_version: 1 with exposures: {} loads, and evaluate() then returns exposures == () though the document exists. So () means the project declares no exposure, not that the document is absent. The docs and the test docstring now say that.
+  evidence: |-
+    `uv run python -c "from bloomery import load_project"` ExposureSet has no minimum length (src/bloomery/spec/exposures.py:162)
+  action: departed
+  proposal: |-
+    ASSUMED: SpecEvidence.exposures is () exactly when the project declares no exposure, whether it has no exposures: document or an empty one.
+  options:
+  - |-
+    refuse an empty exposures: mapping, as exports: does: a spec that loads today would be refused
+  lean: "reword the row; refusing empty documents is a separate change"
+- n: 6
+  at: "2026-12-12T23:10:50Z"
+  note: |-
+    Review findings 6-9, deliberately not built as separate tests: the mart-name boundary (order_items/order_items_v2) goes through the same one predicate as the exposure-name boundary that test_a_refusal_is_not_attributed_across_a_shared_prefix pins, and removing the '.' boundary fails that test. The requires_evidence mart family, an imported mart, and a refusal reached only through requires_metrics (D-11) follow from D-4/D-5 without code of their own: an imported mart is filtered out of reads, and D-11 is the absence of a walk.
+- n: 7
+  at: "2026-12-12T23:10:50Z"
+  note: |-
+    Review findings 13-15, settled while building: declare-an-exposure.md renames 'The one refusal' to 'The refusals' and places the dangling-name refusal at the guardrail stage, where it is raised; reference/api.md also gains upstream= on evaluate and the checked/advisories fields it was missing. D-10's rendering: values within a label are joined with ', ', labels by two spaces, all in the third table cell.
+- n: 8
+  at: "2026-12-12T23:10:50Z"
+  review: |-
+    16 findings: 6 fixed (1 metric-family attribution test, 3 docs wording for an empty document, 4 reads limited to declared metrics and local marts, 5 property test over a variant whose tuples hold two entries or more, 11 the docs opener, 12 the example that showed undeclared exposures), 4 logged (p1#4 D-7 bare key, p1#5 D-1 empty document, p1#6 notes on 6-9, p1#7 notes on 13-15), 1 already logged (10, p1#2), 1 outside the phase (16, untracked .torve/ left from #441)
+- n: 9
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:11:26Z"
+  attempt: 1
+  claim: |-
+    The state rule is built as written: _exposures sets BLOCKED when blocked or refused_at is non-empty, else READY only when stage is Stage.COMPLETE, else UNDETERMINED. The phase review found no departure from it.
+  evidence: |-
+    `uv run pytest tests/unit/test_exposure_readiness.py tests/unit/test_evidence.py tests/unit/test_cli.py tests/unit/test_advisories.py tests/unit/test_package.py tests/property/test_compile_properties.py -q` 441 passed, 6 skipped
+  action: decided

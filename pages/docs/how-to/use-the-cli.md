@@ -473,6 +473,20 @@ bloomery check specs/ --format json | jq -e '.stage_reached == "complete"'
 bloomery check specs/ --format json | jq '.checked // "stopped before an IR was built"'
 ```
 
+### Gate on exposure readiness
+
+A declared consumer that cannot be built is not a refusal, so `resolve` and `check` exit `0`
+on a `COMPLETE` project whose exposure is blocked. A pipeline that wants every consumer
+buildable says so in one line, with no flag and no second exit contract:
+
+```bash
+bloomery resolve specs/ --format json | jq -e '[.exposures[] | select(.state != "ready")] == []'
+```
+
+It fails on `undetermined` too, which is the right answer for a gate: an analysis that
+stopped early has not shown the consumer can be built. See
+[Evaluate a spec](evaluate-a-spec.md#which-consumers-can-be-built).
+
 ## What the CLI will never grow
 
 No `run` and no engine connection. No config file, profile, or credentials. No

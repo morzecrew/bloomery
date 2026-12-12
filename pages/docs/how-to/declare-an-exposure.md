@@ -78,6 +78,25 @@ mart directly, and a report built from the metric walk alone would omit exactly 
 Additive changes reach nobody. A mart added, or one whose partitioning moved, tells no
 dashboard anything, and a report that names everyone names no one.
 
+## Ask which consumers are blocked
+
+`evaluate()` and `bloomery resolve` say, per exposure, whether the compiler would build
+everything it reads, and if not, what stands in the way:
+
+```console
+$ bloomery resolve specs/
+…
+Exposures (3)
+  finance_extract        ready
+  margin_app             blocked  unreachable: margin  decisions: cogs
+  weekly_revenue_review  ready
+```
+
+`margin_app` reads `margin`, which waits on `cogs`; the `Open decisions` section above it
+names the edit. A mart counts through its measures: naming a mart whose measures are
+unreachable blocks the exposure too. `ready` is about the spec, never about the data. See
+[Evaluate a spec](evaluate-a-spec.md#which-consumers-can-be-built) for the three states.
+
 ## What gets emitted
 
 dbt gets `models/exposures.yml`, so `dbt ls --select +exposure:*` walks upstream from
@@ -89,10 +108,10 @@ Cube and SQLMesh get nothing, and nothing is refused. Neither framework has the 
 Cube's consumers are its API's callers, and a SQLMesh tag is a label rather than an edge.
 Declaring a dashboard never restricts what you can compile.
 
-## The one refusal
+## The refusals
 
-An exposure naming a metric or a mart the project does not declare is refused as the spec
-is read:
+An exposure naming a metric or a mart the project does not declare is refused at the
+guardrail stage, at `exposures: exposures.<name>`:
 
 ```
 exposure 'weekly_revenue_review' depends on metric 'revenue_gross', which this project
@@ -104,6 +123,11 @@ metric. Declared metrics: 'average_order_value', 'gross_revenue', 'margin', 'ord
 That is the whole point of the check. A dangling dependency does not fail: it matches no
 change, so the impact report comes back naming nobody — which is worse than having no
 exposure at all, because a reader trusts it.
+
+An exposure that sets `requires_evidence: locked` is also refused, at
+`exposures: exposures.<name>.requires_evidence`, when a mart or metric it reads rests on
+weaker evidence (`InsufficientEvidence`). See
+[What `imported_from:` costs you](import-a-semantic-layer.md#what-imported_from-costs-you).
 
 ## What it does not do
 

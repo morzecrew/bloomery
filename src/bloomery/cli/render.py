@@ -27,6 +27,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
     from bloomery import (
+        ExposureReadiness,
         Lineage,
         OpenDecision,
         Plan,
@@ -347,7 +348,33 @@ def render_evidence(evidence: SpecEvidence) -> str:
         for refusal in evidence.refusals:
             lines.extend(_refusal(refusal))
 
+    # Last, as `bloomery plan` prints affected exposures last: the sections
+    # above say what is wrong, this one says who it reaches (S-0099/D-10).
+    if evidence.exposures:
+        lines.extend(("", f"Exposures ({len(evidence.exposures)})"))
+        lines.extend(_table([_exposure_row(exposure) for exposure in evidence.exposures]))
+
     return "\n".join(lines)
+
+
+# ....................... #
+
+
+def _exposure_row(exposure: ExposureReadiness) -> tuple[str, str, str]:
+    """Name, state, then each non-empty key into the rest of the value, as one
+    cell: :func:`_table` pads by column, so every row has the same three."""
+
+    labelled = (
+        ("unreachable", exposure.unreachable),
+        ("decisions", exposure.decisions),
+        ("no single edit", exposure.undecided),
+        ("refused at", exposure.refused_at),
+    )
+    return (
+        exposure.name,
+        exposure.state.value,
+        "  ".join(f"{label}: {', '.join(values)}" for label, values in labelled if values),
+    )
 
 
 # ....................... #

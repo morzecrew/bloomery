@@ -422,6 +422,7 @@ def test_a_field_added_to_the_value_does_not_rebind_a_positional_caller() -> Non
     assert evidence.unresolved == ()
     assert evidence.provenance == ()
     assert evidence.checked is None
+    assert evidence.exposures == ()
 
 
 def test_a_merged_entitys_field_reports_one_entry_per_mapping() -> None:
