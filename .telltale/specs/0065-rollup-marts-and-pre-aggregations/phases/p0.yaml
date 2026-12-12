@@ -59,3 +59,6 @@ entries:
   evidence: |-
     `git diff --name-only origin/main -- 'src/bloomery/emit/cube/__init__.py' 'src/bloomery/marts/**' | grep -vc AGENTS.md` 0
   action: decided
+- n: 6
+  at: "2026-12-12T22:27:54Z"
+  audit: "7 LOCKED rows: 7 hold, 0 not built, 0 superseded, 0 contradict"

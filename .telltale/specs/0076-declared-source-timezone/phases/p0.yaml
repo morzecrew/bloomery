@@ -26,3 +26,6 @@ entries:
   evidence: |-
     `git diff --name-only origin/main -- 'src/bloomery/semantic/denomination.py' 'src/bloomery/spec/mapping.py' 'src/bloomery/transforms/_builtins.py' 'src/bloomery/typing/types.py' 'tests/fixtures/semantic_corpus/011-timezone-boundary/**' | grep -vc AGENTS.md` 0
   action: decided
+- n: 3
+  at: "2026-12-12T22:27:54Z"
+  audit: "3 LOCKED rows: 3 hold, 0 not built, 0 superseded, 0 contradict"

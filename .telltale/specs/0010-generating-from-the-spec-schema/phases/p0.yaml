@@ -15,3 +15,6 @@ entries:
   evidence: |-
     `git diff --name-only origin/main -- 'tests/property/**' | grep -vc AGENTS.md` 0
   action: decided
+- n: 2
+  at: "2026-12-12T22:27:52Z"
+  audit: "2 LOCKED rows: 2 hold, 0 not built, 0 superseded, 0 contradict"

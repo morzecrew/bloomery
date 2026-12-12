@@ -26,3 +26,23 @@ entries:
   evidence: |-
     `git diff --name-only origin/main -- 'src/bloomery/dialects/**' 'tests/unit/test_dialects/**' | grep -vc AGENTS.md` 0
   action: decided
+- n: 3
+  decision: 2
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    The Snowflake port applies the shared T-to-space ISO separator rewrite without a Snowflake measurement; its own docstring calls identity the likely answer and takes the safe spelling until the live corpus settles it.
+  evidence: src/bloomery/dialects/snowflake.py:198-208
+  action: halted
+  proposal: |-
+    LOCKED: Nothing is inherited from the PostgreSQL or the Trino port without being measured on Snowflake, with one stated exception: the ISO-text separator takes the shared space-separated spelling unmeasured until the live execution corpus settles it, because a `T` Snowflake accepts costs a `REPLACE` while a form it rejects would read NULL
+  options:
+  - amend the row to name the exception the port already documents
+  - |-
+    measure on the live Snowflake lane and drop the rewrite if identity holds: needs the credentialed corpus run
+  lean: amend the row
+- n: 4
+  at: "2026-12-12T22:27:52Z"
+  audit: "2 LOCKED rows: 1 hold, 0 not built, 0 superseded, 1 contradict (p0#3)"

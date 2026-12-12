@@ -57,3 +57,22 @@ entries:
   evidence: |-
     `grep -c torve justfile .github/workflows/ci.yml` justfile:0 .github/workflows/ci.yml:0
   action: decided
+- n: 6
+  decision: 5
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    snowflake-compile, bigquery-dry-run and redshift-live each run the execution corpus in the same job as the compile-only lane, gated by a repository variable; only databricks-live keeps two jobs.
+  evidence: ".github/workflows/ci.yml:916-920"
+  action: halted
+  proposal: |-
+    LOCKED: No cloud credential is reachable from an untrusted pull request and `just test` never requires one: live lanes run on `main`, releases, schedules and manual dispatch, behind a GitHub Environment; the execution corpus runs only when a repository variable enables it, in the compile-only lane's job or a job of its own
+  options:
+  - "amend the row: the variable gate keeps the default lane compile-only"
+  - split each lane into two jobs as databricks-live.yaml does
+  lean: amend the row
+- n: 7
+  at: "2026-12-12T22:27:52Z"
+  audit: "5 LOCKED rows: 4 hold, 0 not built, 0 superseded, 1 contradict (p0#6)"

@@ -1,0 +1,42 @@
+# telltale: the audit log of spec 0040: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 40
+phase: 0
+entries:
+- n: 1
+  decision: 4
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    convert lowers to a dated-rate lookup when the catalog declares fx_rates: and raises UnsupportedByTarget only when it does not; its typecheck changed to three arguments.
+  evidence: src/bloomery/emit/lower/silver.py:490-512
+  action: halted
+  proposal: |-
+    LOCKED: Supersedes row 4. `convert` lowers, on every dialect, to a lookup against the catalog's `fx_rates:` relation at the row's own anchor, and raises `UnsupportedByTarget` at emit only when the catalog declares no `fx_rates:`. The transform takes three arguments.
+  options:
+  - |-
+    add a superseding row: the code follows the spec's own section 5.4 (commit c5acc255)
+  - "restore the unconditional refusal: removes shipped currency conversion"
+  lean: add a superseding row
+- n: 2
+  decision: 6
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    Phase 2 shipped: as_of_conditions is the one as-of predicate, built by both the mart as-of join and the FX rate lookup, and FxRates is a catalog type.
+  evidence: src/bloomery/emit/lower/predicates.py:136
+  action: halted
+  proposal: |-
+    LOCKED: Supersedes row 6. Phase 2 (as-of join, FX relation) shipped as one construct: `as_of_conditions` in `src/bloomery/emit/lower/predicates.py` is the predicate the mart as-of join (`emit/lower/marts.py`) and the FX rate lookup (`emit/lower/silver.py`) both build.
+  options:
+  - "add a superseding row; the one-construct half of row 6 held"
+  lean: add a superseding row
+- n: 3
+  at: "2026-12-12T22:27:52Z"
+  audit: |-
+    6 LOCKED rows: 3 hold, 0 not built, 1 superseded (row 2 by Spec 0080 row 1), 2 contradict (p0#1, p0#2)

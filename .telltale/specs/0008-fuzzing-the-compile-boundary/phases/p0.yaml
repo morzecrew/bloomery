@@ -24,3 +24,6 @@ entries:
     Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`fuzz/`, `fuzz/fixtures/`, `fuzz/fuzz_parse_doors_seed_corpus/`; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
   evidence: "`git diff --name-only origin/main -- 'fuzz/**' | grep -vc AGENTS.md` 0"
   action: decided
+- n: 3
+  at: "2026-12-12T22:27:52Z"
+  audit: "4 LOCKED rows: 4 hold, 0 not built, 0 superseded, 0 contradict"

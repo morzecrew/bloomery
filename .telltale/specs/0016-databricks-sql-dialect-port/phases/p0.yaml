@@ -45,3 +45,6 @@ entries:
     The branch's change to the CI workflow removes the torve install step, the `.torve/**` path-filter entry and comments naming torve (Spec 0098 row 6); no fuzz job, live lane, credential, Environment or job split changed, so the row holds. Any other file it governs that the branch touched is a deleted torve-rendered `AGENTS.md` (Spec 0098 row 7).
   evidence: ".github/workflows/ci.yml:109"
   action: decided
+- n: 5
+  at: "2026-12-12T22:27:52Z"
+  audit: "5 LOCKED rows: 5 hold, 0 not built, 0 superseded, 0 contradict"

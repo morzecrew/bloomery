@@ -1,0 +1,25 @@
+# telltale: the audit log of spec 0071: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 71
+phase: 0
+entries:
+- n: 1
+  decision: 2
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    A ratio metric listed in a mart's measures compiles, and a request for it, answered before 38dd7a6a, now raises InvariantViolated from plan(): _measures_are_embedded admits only _STATABLE additivities, build returns None, and guaranteed() raises.
+  evidence: src/bloomery/planner/semantic_plan.py:660-663
+  action: halted
+  options:
+  - |-
+    change the code: build a semantic plan for an embedded ratio or non-additive measure
+  - |-
+    change the code: refuse such a measure in a mart at compile time; a refusal where an answer existed is what this row rules out
+  lean: build the semantic plan
+- n: 2
+  at: "2026-12-12T22:27:54Z"
+  audit: "3 LOCKED rows: 2 hold, 0 not built, 0 superseded, 1 contradict (p0#1)"

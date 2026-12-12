@@ -1,0 +1,46 @@
+# telltale: the audit log of spec 0050: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 50
+phase: 0
+entries:
+- n: 1
+  decision: 3
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    The reference checker walks DerivedSpec.inputs by alias, so a refusal names its input, while the template merge reads DerivedSpec.input_metrics: two readings, not one helper.
+  evidence: src/bloomery/resolve/refs.py:403-416
+  action: halted
+  proposal: |-
+    LOCKED: **Derived inputs are unioned into `requires_metrics` by the template merge, never written twice by the author.** The merge reads `DerivedSpec.input_metrics`; the reference checker, which runs before the merge, walks the same `DerivedSpec.inputs` mapping by alias so a refusal names the input it is about.
+  options:
+  - |-
+    amend the row: both read one mapping on the spec model, and the alias is what the refusal names
+  - |-
+    route the checker through input_metrics: loses the alias from the refusal's source path
+  lean: amend the row
+- n: 2
+  decision: 6
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    A cumulative metric with additivity: distinct_count compiles: the guard refuses only non_additive, ratio and semi_additive.
+  evidence: src/bloomery/guardrails/metrics.py:568-570
+  action: halted
+  proposal: |-
+    LOCKED: A cumulative metric is `additive` and keeps its own measure; `cumulative:` on any other additivity, `distinct_count` included, is refused as `InvalidMetricShape`.
+  options:
+  - |-
+    change the code: refuse distinct_count with cumulative, since a running distinct count is not a sum of per-period distinct counts
+  - |-
+    amend the row to admit distinct_count: needs evidence MetricFlow computes a running distinct count correctly
+  lean: change the code
+- n: 3
+  at: "2026-12-12T22:27:53Z"
+  audit: |-
+    12 LOCKED rows: 10 hold, 0 not built, 0 superseded, 2 contradict (p0#1, p0#2)

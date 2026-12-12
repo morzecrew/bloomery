@@ -14,3 +14,6 @@ entries:
     The branch's only change to `pyproject.toml` drops `.torve` from ruff's `extend_exclude` and the comment explaining it (Spec 0098 row 1); no dependency group, marker or logging configuration changed, so the row holds. Any other file it governs that the branch touched is a deleted torve-rendered `AGENTS.md` (Spec 0098 row 7).
   evidence: pyproject.toml:546
   action: decided
+- n: 2
+  at: "2026-12-12T22:27:52Z"
+  audit: "5 LOCKED rows: 5 hold, 0 not built, 0 superseded, 0 contradict"
