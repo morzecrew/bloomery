@@ -1212,6 +1212,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#which-consumers-can-be-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Which consumers can be built
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-it-does-not-do" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1977,6 +1988,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#which-consumers-can-be-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Which consumers can be built
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-it-does-not-do" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2184,6 +2206,54 @@ path to anything missing.</p>
 <p><code>unreachable</code> says what is blocked; <code>unresolved</code> says what edit would unblock it, and
 which recipes the catalog offers for the job. See
 <a href="../close-an-open-decision/">Close an open decision</a>.</p>
+<h2 id="which-consumers-can-be-built">Which consumers can be built<a class="headerlink" href="#which-consumers-can-be-built" title="Permanent link">&para;</a></h2>
+<p><code>exposures</code> says, for each declared consumer, whether the compiler would build everything
+it reads, and what blocks it if not. <code>ready</code> never means the data has arrived. It answers
+the question an owner asks while a source is onboarded. One entry per exposure in the
+<code>exposures:</code> document, sorted by name:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ExposureReadiness</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s1">'margin_app'</span><span class="p">,</span>
+    <span class="n">state</span><span class="o">=</span><span class="n">Readiness</span><span class="o">.</span><span class="n">BLOCKED</span><span class="p">,</span>
+    <span class="n">unreachable</span><span class="o">=</span><span class="p">(</span><span class="s1">'margin'</span><span class="p">,),</span>
+    <span class="n">decisions</span><span class="o">=</span><span class="p">(</span><span class="s1">'cogs'</span><span class="p">,),</span>
+    <span class="n">undecided</span><span class="o">=</span><span class="p">(),</span>
+    <span class="n">refused_at</span><span class="o">=</span><span class="p">(),</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>What an exposure reads is its metrics plus the measures of every mart it names, because a
+mart is built only if its measures are reachable. Imported metrics and marts add nothing:
+this project neither builds nor refuses them.</p>
+<table>
+<thead>
+<tr>
+<th><code>state</code></th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ready</code></td>
+<td>Analysis reached <code>COMPLETE</code> and nothing it reads is blocked.</td>
+</tr>
+<tr>
+<td><code>blocked</code></td>
+<td>A metric it reads is unreachable, or a refusal is about it, a mart it names, or a metric it reads. Reported at any stage.</td>
+</tr>
+<tr>
+<td><code>undetermined</code></td>
+<td>Analysis stopped before <code>COMPLETE</code> and the stages that ran found nothing against it.</td>
+</tr>
+</tbody>
+</table>
+<p><code>ready</code> needs <code>COMPLETE</code>, so a partial analysis never reads as ready, and you read
+<code>state</code> rather than testing the tuples for emptiness. The tuples are keys into the same
+value, never copies: each <code>decisions</code> entry is an <code>OpenDecision.canonical</code> in <code>unresolved</code>,
+each <code>refused_at</code> entry is a <code>source_path</code> in <code>refusals</code>, and each <code>unreachable</code> entry is a
+name in <code>unreachable</code>. <code>undecided</code> lists missing leaves no single edit closes, today a leaf
+on an entity several mappings build. <code>exposures == ()</code> means the project declares no
+exposure, at every stage.</p>
+<p>A blocked exposure is not a refusal: <code>bloomery resolve</code> and <code>bloomery check</code> still exit <code>0</code>
+on a <code>COMPLETE</code> project. To gate on it, see <a href="../use-the-cli/#gate-on-exposure-readiness">Use the CLI</a>.</p>
 <h2 id="what-it-does-not-do">What it does not do<a class="headerlink" href="#what-it-does-not-do" title="Permanent link">&para;</a></h2>
 <p><strong>No data-dependent evidence, ever.</strong> Coercion failure rates, null deltas, sample rows and
 row counts all require running the emitted SQL. That is outside the library by design: a

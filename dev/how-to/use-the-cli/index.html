@@ -1545,6 +1545,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Scripting with --format json">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gate-on-exposure-readiness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gate on exposure readiness
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2095,6 +2112,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Scripting with --format json">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gate-on-exposure-readiness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gate on exposure readiness
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2564,6 +2598,15 @@ more than a verdict would — <em>where</em> analysis stopped, not just that it 
 <div class="highlight"><pre><span></span><code>bloomery<span class="w"> </span>check<span class="w"> </span>specs/<span class="w"> </span>--format<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.stage_reached == "complete"'</span>
 bloomery<span class="w"> </span>check<span class="w"> </span>specs/<span class="w"> </span>--format<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.checked // "stopped before an IR was built"'</span>
 </code></pre></div>
+<h3 id="gate-on-exposure-readiness">Gate on exposure readiness<a class="headerlink" href="#gate-on-exposure-readiness" title="Permanent link">&para;</a></h3>
+<p>A declared consumer that cannot be built is not a refusal, so <code>resolve</code> and <code>check</code> exit <code>0</code>
+on a <code>COMPLETE</code> project whose exposure is blocked. A pipeline that wants every consumer
+buildable says so in one line, with no flag and no second exit contract:</p>
+<div class="highlight"><pre><span></span><code>bloomery<span class="w"> </span>resolve<span class="w"> </span>specs/<span class="w"> </span>--format<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-e<span class="w"> </span><span class="s1">'[.exposures[] | select(.state != "ready")] == []'</span>
+</code></pre></div>
+<p>It fails on <code>undetermined</code> too, which is the right answer for a gate: an analysis that
+stopped early has not shown the consumer can be built. See
+<a href="../evaluate-a-spec/#which-consumers-can-be-built">Evaluate a spec</a>.</p>
 <h2 id="what-the-cli-will-never-grow">What the CLI will never grow<a class="headerlink" href="#what-the-cli-will-never-grow" title="Permanent link">&para;</a></h2>
 <p>No <code>run</code> and no engine connection. No config file, profile, or credentials. No
 <code>bloomery init</code> or <code>bloomery new entity</code> — templates encode opinions about project layout
