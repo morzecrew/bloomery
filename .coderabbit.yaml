@@ -11,4 +11,4 @@ reviews:
 
   path_filters:
     - "src/**"
-    - ".torve/specs/**"
+    - ".telltale/specs/**"

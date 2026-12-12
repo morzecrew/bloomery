@@ -1,0 +1,114 @@
+# telltale: the graded decision rows of spec 0078. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 78
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    A retired RFC's decision `k` is `D-k` of its document, and every old identifier resolves through `.telltale/archive/identifiers.yaml` (`.torve/archive/identifiers.yaml` until Spec 0098 row 9 moved it)
+
+    Consequence: Old citations in commits, logs and reviews stay followable; the mapping is never edited by hand.
+  paths:
+  - ".telltale/archive/identifiers.yaml"
+  history:
+  - at: "2026-12-12T22:03:03Z"
+    field: text
+    was: |-
+      A retired RFC's decision `k` is `D-k` of its document, and every old identifier resolves through `.torve/archive/identifiers.yaml`
+
+      Consequence: Old citations in commits, logs and reviews stay followable; the mapping is never edited by hand.
+    why: |-
+      Spec 0098 moves the corpus from torve to telltale; the owner chose this on 2026-12-13. The identifier map moved with it (Spec 0098 row 9).
+  - at: "2026-12-12T22:03:03Z"
+    field: paths
+    was:
+    - ".torve/archive/identifiers.yaml"
+    why: |-
+      Spec 0098 moves the corpus from torve to telltale; the owner chose this on 2026-12-13. The identifier map moved with it (Spec 0098 row 9).
+- id: 2
+  grade: ASSUMED
+  text: |-
+    A row the RFC did not grade is `ASSUMED`
+
+    Consequence: Nothing ungraded becomes a lock by conversion.
+  paths:
+  - ".torve/specs/**"
+- id: 3
+  grade: ASSUMED
+  text: |-
+    A `LOCKED` row no file cites keeps its lock, with the directories and files its RFC's header names as its paths, or its siblings' paths where the header names none
+
+    Consequence: The 74 such rows are `LOCKED` with their RFC's scope as of 2026-09-19; each governs that scope until a file cites it and narrows it, and a task under the scope owes a divergence entry for it.
+  paths:
+  - ".torve/specs/**"
+- id: 4
+  grade: ASSUMED
+  text: |-
+    A decision's `paths` are the files that cite it
+
+    Consequence: Governance follows citation; an uncited row governs nothing until someone names a file.
+  paths:
+  - ".torve/specs/**"
+- id: 5
+  grade: LOCKED
+  text: |-
+    A converted document is `accepted` with `implementation: complete`; RFC number 0012 is `superseded` by RFC number 0014's document
+
+    Consequence: The rows stand and project; the corpus test reads completeness where it read retirement.
+  paths:
+  - ".torve/specs/**"
+- id: 6
+  grade: ASSUMED
+  text: |-
+    `logs/` keeps its history with citations rewritten; log entry numbers in prose lose their hyphen
+
+    Consequence: The divergence record is not re-homed into the engine.
+  paths:
+  - "logs/**"
+- id: 7
+  grade: LOCKED
+  text: |-
+    The `rfcs` directory (since retired), its index and register, the checker and the `rfc-corpus` gate are deleted. The corpus gate this row made `spec-valid` is gone as well: Spec 0098 row 6 supersedes it, and no CI job checks the corpus
+
+    Consequence: One corpus, and no checker in CI; the plugin's hooks check it where it is edited.
+  paths:
+  - ".torve/gates.yaml"
+  - justfile
+  - ".github/workflows/ci.yml"
+  history:
+  - at: "2026-12-12T22:03:03Z"
+    field: text
+    was: |-
+      the `rfcs` directory (since retired), its index and register, the checker and the `rfc-corpus` gate are deleted, and `spec-valid` is the corpus gate
+
+      Consequence: One corpus, one checker.
+    why: |-
+      Spec 0098 moves the corpus from torve to telltale; the owner chose this on 2026-12-13. The owner chose to drop the CI corpus gate rather than install telltale in CI (Spec 0098 row 6).
+- id: 8
+  grade: ASSUMED
+  text: |-
+    A live RFC maps to the document the author role wrote for it; only its number and decisions map, not its section numbers
+
+    Consequence: A `§n.m` citation of a live RFC resolves to the document alone.
+  paths:
+  - ".torve/archive/identifiers.yaml"
+- id: 9
+  grade: ASSUMED
+  text: |-
+    The vendored `rfc-writer` skill is removed; the historical `tasks/*.json` are already gone. New design goes through telltale's `spec-writer` skill (`torve spec` until Spec 0098 row 8), and no RFC is written in the retired format.
+
+    Consequence: no agent is taught to write a document in the grammar this corpus retired.
+  paths:
+  - ".agents/skills/**"
+  - skills-lock.json
+  history:
+  - at: "2026-12-12T22:03:04Z"
+    field: text
+    was: |-
+      The vendored `rfc-writer` skill is removed; the historical `tasks/*.json` are already gone. New design goes through `torve spec`, and no RFC is written in the retired format.
+
+      Consequence: no agent is taught to write a document in the grammar this corpus retired.
+    why: |-
+      Spec 0098 moves the corpus from torve to telltale; the owner chose this on 2026-12-13. The torve skill is gone with torve (Spec 0098 row 8).

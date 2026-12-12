@@ -1,0 +1,88 @@
+# telltale: the graded decision rows of spec 0092. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 92
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    `tests/support/reference.py` states each built-in transform's value semantics as a Python function over `None`, `int`, `Decimal`, `str`, `bool`, `date`, zoneless UTC `datetime` and parsed JSON for a variant (`JSON_NULL` for JSON `null`, compared structurally), written from the transform reference page and the decision rows it cites, never from the SQLGlot builders. Decimals are quantized to the declared output type with `ROUND_HALF_UP`; a value beyond the declared precision is `Overflow`, which a plain entity's engine must raise and a quality-ruled entity's must return as NULL. A transform whose input is not text is reached through a typed setup step the reference also applies, and `convert` receives the fixture's `fx_rates` relation and the row's anchor date.
+
+    Consequence: a transform's behaviour is stated twice, independently, and a test can say which statement an engine broke.
+  paths:
+  - tests/support/reference.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    A differential property draws, for each built-in, a declared input type and values of it, NULL and the boundary values included, compiles a one-entity fixture with the transform on one field, runs its silver SQL, and requires every row's value to equal the reference's exactly. The DuckDB half is a `property` test and runs in `just test`; the PostgreSQL 16 half is an `engine("postgres")` test under `tests/engines/` on a session-scoped container from `tests/support/postgres.py`.
+
+    Consequence: both engines are held to one statement on inputs nobody chose, and the DuckDB half guards every pull request.
+
+    Checked by `uv run pytest tests/property/test_reference_transforms.py -q`.
+  paths:
+  - tests/property/test_reference_transforms.py
+  - tests/engines/test_reference_postgres.py
+  - tests/support/postgres.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    `tests/support/engine_differences.py` lists every allowed difference as an engine, a transform, a predicate over the input, what the engine is held to instead (a value, or a bound on its answer against the reference's), and the decision row or `path:line` that makes it legitimate. A disagreement no row names fails, printing the input, each engine's answer and the reference's.
+
+    Consequence: an engine difference is either a written decision or a defect, never a tolerance.
+  paths:
+  - tests/support/engine_differences.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    The comparison is exact except where a row 3 row states a bound. Decimals compare after quantizing to the declared scale, timestamps as zoneless UTC, text byte for byte, variants structurally; no tolerance exists anywhere in the differential tests outside the table.
+
+    Consequence: a rounding or widening slip is a failure, not a pass within 0.01.
+  paths:
+  - tests/property/test_reference_transforms.py
+  - tests/engines/test_reference_postgres.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    `tests/conftest.py` registers Hypothesis profiles: `dev` (the default), `ci` (fewer examples, derandomized, `print_blob` on) and `nightly` (more examples), chosen by `HYPOTHESIS_PROFILE`. Every CI job that runs property or engine tests sets `ci`, except the engine job's nightly schedule, which sets `nightly`; the phases' acceptance commands set `ci` too.
+
+    Consequence: a failure in CI prints the blob that reproduces it locally, and the nightly run searches wider than a pull request can afford.
+  paths:
+  - tests/conftest.py
+  - ".github/workflows/ci.yml"
+- id: 6
+  grade: ASSUMED
+  text: |-
+    Chains of up to three built-ins, catalog recipes and the marts' time buckets join the differential. A chain's reference is the composition of its steps' references. A recipe's `/` divides a dividend cast to `decimal(min(38, digits + scale), scale)`, where `digits` is the larger of 29 and the declared integer digits and `scale` the larger of the declared scale and `min(9, 38 - digits)` (`resolve/build.py`, Spec 0090 row 3), and its result is narrowed to the declared type with `ROUND_HALF_UP`; an engine whose internal division scale rounds twice is a row 3 row, not a tolerance. A bucket is `DATE_TRUNC` to day, week, month, quarter or year of a zoneless UTC timestamp, as a `date`.
+
+    Consequence: the widening and narrowing between steps, and the division a recipe promises, are checked where they compose.
+
+    Checked by `uv run pytest tests/property/test_reference_chains.py -q`.
+  paths:
+  - tests/support/reference.py
+  - tests/property/test_reference_chains.py
+  - tests/engines/test_reference_postgres.py
+- id: 7
+  grade: ASSUMED
+  text: |-
+    The rollup aggregates (`count`, `sum`, `min`, `max`) join the differential over generated groups. The emitter aggregates the metric's expression, so `count` is `COUNT(expr)`: a retained group whose expression is NULL on every row counts 0 and sums, minimises and maximises to NULL. A group the filter removes entirely produces no row, and the reference states its absence rather than a value. The rollup SQL adds no `COALESCE` to change either.
+
+    Consequence: an empty or all-NULL group's value is a stated fact, not an accident of the engine.
+
+    Checked by `uv run pytest tests/property/test_reference_rollups.py -q`.
+  paths:
+  - tests/support/reference.py
+  - tests/property/test_reference_rollups.py
+  - tests/engines/test_reference_postgres.py
+- id: 8
+  grade: ASSUMED
+  text: |-
+    Only the build-time `divide` and a recipe's `/` carry the exact-division marker (Spec 0046 row 3, Spec 0090 row 3), which every port renders as exact division except DuckDB, whose division is knowingly inexact (`dialects/base.py`); every other division, at query time included, is the engine's own `/`. A ratio metric divides its numerator by `NULLIF(denominator, 0)`, in the composed planner and the Cube emitter alike, and MetricFlow's PostgreSQL rendering of a ratio casts the numerator to `DOUBLE PRECISION`. A metric's `expr` and a `derived:` expression keep their authored SQL: their `/` has no automatic zero guard, and its result type is the engine's for the emitted operand types and casts. This is intended: Spec 0020 row 5 bans floats in the IR and in emitted artifacts, not in the arithmetic an engine runs. The later query-time reference models these cases as stated here and cites this row.
+
+    Consequence: a reference for query-time SQL has a stated semantics to hold the planner to, instead of guessing which division is meant.
+  paths:
+  - src/bloomery/transforms/_builtins.py
+  - src/bloomery/planner/compose.py
+  - src/bloomery/emit/metricflow/__init__.py
+  - src/bloomery/emit/cube/__init__.py
+  - src/bloomery/planner/coverage.py

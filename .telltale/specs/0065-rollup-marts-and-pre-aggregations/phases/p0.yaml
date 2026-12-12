@@ -1,0 +1,61 @@
+# telltale: the audit log of spec 0065: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 65
+phase: 0
+entries:
+- n: 1
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:52Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`src/bloomery/marts/`; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'src/bloomery/emit/cube/__init__.py' 'src/bloomery/marts/**' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 2
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:52Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`src/bloomery/marts/`; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'src/bloomery/emit/cube/__init__.py' 'src/bloomery/marts/**' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 3
+  decision: 7
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:53Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`src/bloomery/marts/`; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'src/bloomery/emit/cube/__init__.py' 'src/bloomery/marts/**' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 4
+  decision: 8
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:53Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`src/bloomery/marts/`; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'src/bloomery/emit/cube/__init__.py' 'src/bloomery/marts/**' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 5
+  decision: 14
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:53Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`src/bloomery/marts/`; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'src/bloomery/emit/cube/__init__.py' 'src/bloomery/marts/**' | grep -vc AGENTS.md` 0
+  action: decided

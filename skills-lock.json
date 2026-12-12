@@ -13,12 +13,6 @@
       "skillPath": "skills/distill-the-rule/SKILL.md",
       "computedHash": "9786b0e9a0d95bac7610ada91881258a1d38b4dbc21765c9826196ac38d95e71"
     },
-    "flag-dont-flip": {
-      "source": "morzecrew/agent-skills",
-      "sourceType": "github",
-      "skillPath": "skills/flag-dont-flip/SKILL.md",
-      "computedHash": "f5cc642d27b72eef7a6acd7edd3408c98c90b8665b262741abcad10dd1a236e3"
-    },
     "gitmoji-conventional": {
       "source": "morzecrew/agent-skills",
       "sourceType": "github",

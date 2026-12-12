@@ -1,0 +1,49 @@
+# telltale: the graded decision rows of spec 0073. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 73
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    bloomery does not read spec history. The caller hands it spec text; where that text came from is outside the library and outside the CLI. Reversing this re-opens Spec 0020's boundary, which every document in this corpus is written on top of.
+  paths:
+  - src/bloomery/resolve/timeline.py
+- id: 2
+  grade: LOCKED
+  text: |-
+    No `--as-of` on any command. The flag would oblige bloomery to know what a history is — which store, which instant-to-version mapping, what to do when it is ambiguous — and none of those is a question about compiling. `--steps` is the same question already answered this way (Spec 0034 (purity)-the-registry-is-a-compile-input).
+  paths:
+  - src/bloomery/cli/__init__.py
+  - src/bloomery/cli/io.py
+  - src/bloomery/spec/project.py
+- id: 3
+  grade: LOCKED
+  text: |-
+    Spec 0068 is rejected, not deferred. An unscheduled design still shapes the documents that cite it, and two already cite this one.
+  paths:
+  - src/bloomery/cli/__init__.py
+  - src/bloomery/cli/io.py
+  - src/bloomery/spec/project.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    The strings-in entry point gets a test that would fail if it were narrowed. It is a public signature with no guard today, and the cost of pinning it is one test.
+- id: 5
+  grade: ASSUMED
+  text: |-
+    The how-to shows both a git recipe and a query-shaped one. Showing only git would re-introduce, in prose, the assumption the rejection removes.
+- id: 6
+  grade: ASSUMED
+  text: |-
+    The how-to's recipe does not ship as a separate example; the suite executes its `reproduce.py` block. `test_the_reproduce_recipe_actually_runs` runs the block as printed over `ecom_basic` sources and asserts it compiles artifacts, so the page cannot drift from the API.
+- id: 7
+  grade: ASSUMED
+  text: |-
+    Comparing two instants is the how-to's framing, not `plan()`'s: the Compare section of `reproduce-a-past-artifact-set.md` says `plan()` takes two IRs and does not care where either came from, and `plan()`'s docstring states only the diff contract
+
+    Consequence: A reader of the API reference learns what `plan()` diffs, and a reader arriving with an incident learns from the how-to that two historical compiles need nothing beyond it.
+  paths:
+  - pages/docs/how-to/reproduce-a-past-artifact-set.md
+  - src/bloomery/plan/diff.py

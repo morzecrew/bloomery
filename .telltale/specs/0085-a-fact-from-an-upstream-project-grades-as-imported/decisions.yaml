@@ -1,0 +1,66 @@
+# telltale: the graded decision rows of spec 0085. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 85
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    `check_evidence` reads the composed view, so a strict local mart over an imported base, a strict exposure naming an imported mart, and an imported metric a strict consumer names are all walked
+
+    Consequence: no strict consumer of an imported node passes ungraded.
+  paths:
+  - src/bloomery/guardrails/stage.py
+  - src/bloomery/guardrails/evidence.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    A fact bound from an upstream project grades ASSUMED, however the upstream obtained it; this answers Spec 0070 Q-2 by Spec 0070 row 9's 'here'
+
+    Consequence: an upstream's weak fact cannot become strong by crossing the boundary.
+  paths:
+  - src/bloomery/guardrails/evidence.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    An imported metric a strict local mart lists counts as a fact below LOCKED
+
+    Consequence: the additivity of a metric defined elsewhere is graded like any other imported fact.
+  paths:
+  - src/bloomery/guardrails/evidence.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    A boundary refusal has its own template naming the alias and the upstream fingerprint, with the remedy to set `requires_evidence: assumed` or carry the requirement on the upstream's mart, never to author it here
+
+    Consequence: the author is told the two things they can actually do.
+  paths:
+  - src/bloomery/guardrails/evidence.py
+  - pages/docs/concepts/what-bloomery-proves.md
+- id: 5
+  grade: ASSUMED
+  text: |-
+    The boundary grade is derived from `ProjectIR.upstream` and never stored on an IR node
+
+    Consequence: no IR shape, version or fingerprint moves.
+  paths:
+  - src/bloomery/guardrails/evidence.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    The IR records no naming policy, and Spec 0002 row 7 stays a documented advisory until a surface other than Python can select a policy; then the IR records each export's resolved relation and the emit seam refuses a mismatch; this answers Spec 0002 Q-1
+
+    Consequence: no IR bump for a mismatch only a Python caller can make today.
+  paths:
+  - src/bloomery/compile.py
+  - src/bloomery/naming.py
+- id: 7
+  grade: ASSUMED
+  text: |-
+    This boundary stores no provenance; it grades an upstream fact ASSUMED from `ProjectIR.upstream` (Spec 0085 row 5), the grade Spec 0070 row 9 gives `IMPORTED_VERIFIED`. The evidence guard already grades a hop that Spec 0075's `imported_from` marks with that same grade, though no proof node carries the provenance itself (Spec 0070 row 18). Spec 0070 row 9's answer is therefore what a strict consumer meets on both routes, and the owner locked it on 2026-10-01.
+
+    Consequence: the grade an imported fact gets is settled before the first strict consumer relies on it.
+  paths:
+  - src/bloomery/guardrails/evidence.py
+  - src/bloomery/semantic/proof.py

@@ -539,13 +539,11 @@ ignore_notebooks = true
 # imported by anything under `src/`, and not run by CI — `tools/spikes/README.md`
 # says what one is. The rest of `tools/` stays scanned, so this does not become
 # a hole the next helper falls through.
-# `.torve/sandbox/` is the seat images' toolkit, run inside a sandbox; not a
-# package, never shipped.
 # `fuzz/` is the same exception again: a target imports `atheris` — which is not
 # a declared dependency at all, `just fuzz` layers it with `uv run --with` — and
 # its sibling harness by bare name, because libFuzzer runs the module as a
 # script. Nothing under `src/` imports it and no CI job runs it.
-extend_exclude = ["tools/spikes", ".torve", "fuzz"]
+extend_exclude = ["tools/spikes", "fuzz"]
 
 # `examples/` is documentation that runs. The two container-backed examples
 # drive the warehouse they build — `duckdb` to seed and read it back — and that

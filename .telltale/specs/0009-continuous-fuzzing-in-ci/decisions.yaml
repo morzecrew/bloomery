@@ -1,0 +1,95 @@
+# telltale: the graded decision rows of spec 0009. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 9
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    Continuous fuzzing runs plain Atheris on `actions/setup-python`, not ClusterFuzzLite: no Dockerfile, no OSS-Fuzz base image, no hand-built interpreter
+
+    Consequence: No crash deduplication, no hosted coverage report, no PR-diff targeting, no SARIF, and the OpenSSF Scorecard `Fuzzing` check stays unsatisfied while the project does more fuzzing than before.
+  paths:
+  - ".github/workflows/**"
+- id: 2
+  grade: LOCKED
+  text: |-
+    The replay job lands in the first phase, before or alongside the batch job; no phase slip may reorder it behind the fuzzing jobs
+
+    Consequence: The cross-process determinism claim gets tested at corpus scale first, and the lane has something worth keeping even if every fuzzing job here is later dropped.
+  paths:
+  - ".github/workflows/**"
+- id: 3
+  grade: ASSUMED
+  text: |-
+    The corpus lives in `actions/cache`, keyed per target, not in a storage repository behind a fine-grained token
+
+    Consequence: No second repository, no PAT, and no secret in a workflow that runs deliberately hostile input; the cost is that cache eviction silently resets weeks of exploration.
+  paths:
+  - ".github/workflows/**"
+- id: 4
+  grade: ASSUMED
+  text: |-
+    Coverage over the fuzz corpus is measured by a locally-runnable lane rather than a hosted report
+
+    Consequence: The only signal separating "found nothing because the code is correct" from "found nothing because it never reached the code" runs when someone remembers, not on a schedule.
+  paths:
+  - justfile
+- id: 5
+  grade: ASSUMED
+  text: |-
+    The pull-request fuzz job `pr` is non-blocking: it sets `continue-on-error: true` and is absent from `ci.yml`'s `required-ci`. It is promoted to a required check only by a separate commit, after a month of non-blocking runs and once the harness stops producing findings week on week.
+
+    Consequence: Promotion is a deliberate act with a stated condition rather than a thing someone eventually does, and a red required check during the weeks when the harness is wrong is how fuzzing setups get deleted.
+  paths:
+  - ".github/workflows/**"
+- id: 6
+  grade: OPEN
+  text: |-
+    Nightly duration and matrix width — three hash seeds is the shape row 1's reasoning wants, and the per-entry time budget is set from the first week's execution counts
+
+    Consequence: The budget must stay well clear of the six-hour job cap and inside a public repository's free runner minutes; the execution counts that set it are also how a silently-failing job gets noticed.
+  paths:
+  - ".github/workflows/**"
+- id: 7
+  grade: ASSUMED
+  text: |-
+    Fuzz seeds are generated from `examples/**` and `tests/fixtures/**` — the examples and the spec fixtures behind the golden tier — at build time rather than committed a second time under `fuzz/`
+
+    Consequence: The corpus floor tracks the examples instead of drifting from them, so a new example is a new seed without anyone copying it.
+  paths:
+  - "examples/**"
+  - "tests/fixtures/**"
+- id: 8
+  grade: ASSUMED
+  text: |-
+    The replay job runs on every pull request touching `src/**`, `fuzz/**`, `examples/**`, `tests/fixtures/**` or `.github/workflows/fuzz.yaml`, on the weekly Monday schedule and on dispatch, under a 30-minute ceiling; one run compiles every seed project for three targets and three dialects in each of three processes (hash seed 0, hash seed 1, reversed order), measured at 1m24s on a developer machine when the corpus held 66 projects.
+
+    Consequence: a change to the code or the corpus is replayed before it merges, and the weekly run catches drift between changes.
+  paths:
+  - ".github/workflows/fuzz.yaml"
+- id: 9
+  grade: ASSUMED
+  text: |-
+    Corpus eviction is answered first by cache hygiene: every `setup-uv` step prunes its cache before saving and saves only on `main`. The dedicated corpus repository stays row 3's departure if a scheduled run still restores an empty corpus.
+
+    Consequence: the corpus, a few dozen kilobytes per target, is no longer the least recently used entry behind unpruned uv caches, and the count before fuzzing is the check.
+  paths:
+  - ".github/workflows/**"
+- id: 10
+  grade: ASSUMED
+  text: |-
+    A failed scheduled fuzz run opens one issue per failed target, or comments on the open one, linking the run and its crash artifacts. The filing job runs after the fuzzing, on the schedule only, and is the only job that may write issues.
+
+    Consequence: a finding reaches someone who reads issues, and fuzzed code never shares a job with a token that can write.
+  paths:
+  - ".github/workflows/fuzz.yaml"
+- id: 11
+  grade: ASSUMED
+  text: |-
+    The batch runs weekly, on Mondays at 04:00 UTC and on dispatch, not nightly as the design first wrote.
+
+    Consequence: findings arrive once a week, on the day the lane is read, at a seventh of the nightly runner cost.
+  paths:
+  - ".github/workflows/fuzz.yaml"

@@ -22,26 +22,28 @@ Feature requests can also be submitted using the GitHub issue tracker.
 
 Please describe the use case and why the feature would be useful.
 
-## Before a large change: write a document
+## Before a large change: write a spec
 
-Design decisions in this repository live in `.torve/specs/` — one directory per document,
-`S-NNNN`, holding `document.yaml` (the anatomy: summary, motivation, design, tests, docs,
-risks), `decisions.yaml` (graded rows, each with the paths it governs) and `phasing.yaml`
-(the phases the engine mints tasks from). Before a large change (a new compile stage, a new
-emitter target, a change to the IR or the determinism contract), write a document first: it
-is far cheaper to review a design than to review an implementation of the wrong design.
-Small fixes and additions within an accepted document's scope do not need one.
+Design decisions in this repository live in `.telltale/specs/`, managed by the
+[telltale](https://github.com/morzecrew/telltale) Claude Code plugin — one directory per spec,
+`NNNN-slug/`, holding `design.md` (the prose: summary, motivation, design, tests, risks,
+phasing), `decisions.yaml` (graded `LOCKED`/`ASSUMED`/`OPEN` rows, each with the paths it
+governs) and `phases/pN.yaml` (what each phase's build found). Before a large change (a new
+compile stage, a new emitter target, a change to the IR or the determinism contract), write a
+spec first: it is far cheaper to review a design than to review an implementation of the
+wrong design. Small fixes and additions within an accepted spec's scope do not need one.
 
-The corpus holds every document, landed or not. **When the work a document describes is
-complete, set `implementation: complete`**; the document stays, so every citation in source,
-tests and docs — `S-0033/D-84` — resolves to a row that is still there. `torve spec check`
-validates the corpus and is part of `just quality`; `torve spec show S-0033/D-84` prints a
-row; `torve decisions paths "src/bloomery/emit/**"` says what governs a directory.
+The rows and logs are written only by the `telltale` command (`telltale row`, `telltale log`),
+never by hand; `design.md` is edited by hand. The corpus holds every spec, landed or not, so
+every citation in source, tests and docs — `S-0033/D-84`, spec `0033` row `84` — resolves to
+a row that is still there: rows are never removed or renumbered. `telltale show 33 84` prints
+a row, `telltale rows src/bloomery/emit/` says what governs a path, and `telltale check`
+validates the corpus.
 
-This corpus replaced the RFC corpus on 2026-09-18. Every RFC, decision and section is mapped
-in `.torve/archive/identifiers.yaml`, and `torve spec show` given an old RFC citation answers it; the old
-citation. The execution logs that lived under `logs/` are in history, their citations rewritten
-before they were deleted.
+The specs moved here from torve on 2026-12-13 (spec 0098), keeping every number. Torve's
+corpus had replaced the RFC corpus on 2026-09-18: every RFC, decision and section is mapped in
+`.telltale/archive/identifiers.yaml`. The execution logs that lived under `logs/` are in
+history, their citations rewritten before they were deleted.
 
 ## Development Setup
 

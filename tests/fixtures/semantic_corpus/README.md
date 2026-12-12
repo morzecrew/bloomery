@@ -54,8 +54,8 @@ it, so the loader refuses that too.
 
 Two checks sit beside it, on the citation rather than on the number.
 
-**The rule must name a decision that exists.** `S-NNNN/D-n`, and the row is looked up in
-that document's `decisions.yaml` under `.torve/specs/`, where every document lives whether
+**The rule must name a decision that exists.** `S-NNNN/D-n`, and row `n` is looked up in
+the `decisions.yaml` of spec `NNNN` under `.telltale/specs/`, where every spec lives whether
 its work has landed or not. Sections are refused: a section key moves when a document is
 edited, while a decision row is append-only and its number is never reused. A citation
 nobody can follow is prose wearing an identifier.

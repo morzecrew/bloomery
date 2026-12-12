@@ -24,4 +24,4 @@ uses the index for anything the row left out. The routing table in
 it gains its rows as the references land.
 
 Changing bloomery itself is not covered here: that guidance lives in the
-repository's `AGENTS.md` files and `.agents/skills/`.
+repository's `AGENTS.md` and `.agents/skills/`.

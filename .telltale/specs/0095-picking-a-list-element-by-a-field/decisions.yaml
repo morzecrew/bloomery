@@ -1,0 +1,64 @@
+# telltale: the graded decision rows of spec 0095. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 95
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    `{pick: [<field>, <text>, <take>]}` yields, from a JSON list, the `<take>` of the first element, in list order, that is an object whose `<field>` read as scalar text equals `<text>`. The result is a `string`. It is NULL when the input is not a list, text that is not JSON included, when nothing matches, or when the taken value is NULL or not a scalar. A field that is not a scalar never matches. The transform is declared `nullifies`
+
+    Consequence: One bronze row gives one answer on every port that ships `pick`, the non-scalar case included, and a row with no matching attribute is a NULL, not a coercion failure.
+  paths:
+  - src/bloomery/transforms/_builtins.py
+  - tests/unit/test_transforms/test_builtins.py
+  - tests/execution/test_pick.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    `<field>` is one identifier, `<text>` is any non-empty string, and `<take>` is a path relative to the element: dotted identifiers, each optionally followed by `[n]` subscripts. The grammar is `pick`'s own, and the shared `JsonPath` type is not widened
+
+    Consequence: amoCRM's `values[0].value` is reachable through the take path, while a subscript in `from:`, `unmapped:` or `redact:` is still refused.
+  paths:
+  - src/bloomery/transforms/_builtins.py
+  - src/bloomery/spec/mapping.py
+  - tests/golden/schema/mapping.json
+- id: 3
+  grade: ASSUMED
+  text: |-
+    The JSONPath filter form in `from:`, `[?(@.<field> == '<text>')]`, is declined
+
+    Consequence: A spec written with the filter form keeps being refused at load, by the path pattern it already fails.
+  paths:
+  - src/bloomery/spec/common.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    The builder returns a `BLM_PICK` marker that DuckDB, PostgreSQL and Trino each rewrite in their own render, through `dialects.base.pick_spelled`, into a spelling measured against the same edge cases. The marker carries whether the list arrives as JSON text or a `variant`. PostgreSQL compares the field as text through an ordered `jsonb_array_elements` subquery, not through jsonpath `==`, over an input it has first checked is JSON (`pg_input_is_valid(<x>, 'jsonb')`) and a top-level array (`jsonb_typeof`), because `jsonb_array_elements` raises on an object. Trino parses text with a guarded `json_parse` before casting it to `ARRAY(JSON)`, which takes a JSON value and not its text. Every port reads the field and the take only when they are scalars, because DuckDB's and PostgreSQL's `->>` turn an object or an array into its text
+
+    Consequence: The three engines a contributor can run locally agree byte for byte on `pick`'s answers, and a disagreement is a red engine test rather than a field report.
+  paths:
+  - src/bloomery/dialects/base.py
+  - src/bloomery/dialects/duckdb.py
+  - src/bloomery/dialects/postgres.py
+  - src/bloomery/dialects/trino.py
+  - tests/engines/test_pick_engines.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    A port that does not rewrite the `pick` marker refuses a mapping using `pick` as `UnsupportedByTarget`, naming the transform and the dialect: the base render refuses a surviving marker. Snowflake, BigQuery, Databricks and Redshift refuse until a spelling is measured on each engine
+
+    Consequence: A project that moves to a cloud port learns at compile time that `pick` is not there yet, rather than at run time from its warehouse.
+  paths:
+  - src/bloomery/dialects/base.py
+  - tests/unit/test_dialects/test_base.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    A picked field's source node in lineage is `source.<relation>.<path>[<field>=<text>].<take>`, and its edge stays `direct`
+
+    Consequence: Two attributes read from one list are two lineage nodes, and a reader sees which attribute a field comes from.
+  paths:
+  - src/bloomery/resolve/graph.py
+  - tests/unit/test_resolve/test_graph.py

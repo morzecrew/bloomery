@@ -1,0 +1,39 @@
+# telltale: the audit log of spec 0006: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 6
+phase: 0
+entries:
+- n: 1
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:50Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`comparisons/`, `comparisons/dbt/`, `comparisons/metricflow/` and 1 more; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'comparisons/**' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 2
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:51Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`comparisons/`, `comparisons/dbt/`, `comparisons/metricflow/` and 1 more; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'comparisons/**' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 3
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:51Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`comparisons/`, `comparisons/dbt/`, `comparisons/metricflow/` and 1 more; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'comparisons/**' | grep -vc AGENTS.md` 0
+  action: decided

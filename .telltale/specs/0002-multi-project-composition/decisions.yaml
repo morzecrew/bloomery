@@ -1,0 +1,141 @@
+# telltale: the graded decision rows of spec 0002. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 2
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    The boundary is an explicit export list, never "everything public by default": an entity, a mart or a metric may be named on it, grouped by kind, and a name absent from it is not exported however public it looks from inside the project
+
+    Consequence: A project that exports its whole spec has no boundary, and its first refactor breaks every consumer; an export naming something the project does not declare is refused with `DanglingExport`, so the list is an assertion rather than a claim.
+
+    Checked by `uv run pytest tests/unit/test_spec/test_exports.py tests/unit/test_guardrails/test_exports.py -q`.
+  paths:
+  - src/bloomery/spec/exports.py
+  - src/bloomery/guardrails/exports.py
+  - tests/unit/test_spec/test_exports.py
+  - tests/unit/test_guardrails/test_exports.py
+- id: 2
+  grade: LOCKED
+  text: |-
+    What crosses is the upstream's compiled IR, passed to the compile as an argument — not its spec documents, and not a path bloomery opens; the upstream is keyed by a local alias the downstream chooses, because a project has no identity of its own
+
+    Consequence: Mappings, steps and quality surfaces stay outside the boundary, because re-resolving upstream documents downstream would put all three inside it; and an alias the compile was not given is refused with `UnknownUpstream` rather than resolving to nothing.
+
+    Checked by `uv run pytest tests/unit/test_spec/test_imports.py tests/unit/test_guardrails/test_imports.py -q`.
+  paths:
+  - src/bloomery/compile.py
+  - src/bloomery/resolve/build.py
+  - src/bloomery/spec/imports.py
+  - src/bloomery/guardrails/imports.py
+- id: 3
+  grade: LOCKED
+  text: |-
+    The downstream fingerprint includes the upstream fingerprint whole, never only the exports the downstream touched
+
+    Consequence: An upstream change that touches nothing the downstream reads still moves the downstream fingerprint, and artifact headers change on projects nothing about which changed; the docs have to meet that head on rather than the rule being softened.
+  paths:
+  - src/bloomery/ir/fingerprint.py
+  - tests/unit/test_ir/test_fingerprint.py
+- id: 4
+  grade: LOCKED
+  text: |-
+    Import cycles are refused, not resolved
+
+    Consequence: Two projects importing each other never compile, and no order is invented for them; what a cycle needs is an author's decision about which project owns the shared concept.
+  paths:
+  - src/bloomery/guardrails/imports.py
+- id: 5
+  grade: LOCKED
+  text: |-
+    Quality surfaces do not cross: an upstream entity's reject table, replay and quality mart stay upstream, and the downstream reads the entity
+
+    Consequence: A downstream project cannot depend on how an upstream entity was cleaned, so the upstream is free to change its quality surface without breaking a consumer; the rule is enforced by the documents' shape, which has no key for it.
+  paths:
+  - src/bloomery/spec/exports.py
+  - src/bloomery/spec/imports.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    Lineage node ids gain a project component for imported nodes only; a local node keeps its `<kind>.<name>` spelling
+
+    Consequence: Every existing id and every published citation stays valid — a node name is public surface and `bloomery lineage --node metric.gross_revenue` is a documented invocation — while two projects' graphs can be composed without collision.
+  paths:
+  - src/bloomery/resolve/graph.py
+  - src/bloomery/resolve/lineage.py
+  - src/bloomery/guardrails/lineage.py
+  - tests/unit/test_resolve/test_lineage.py
+  - tests/unit/test_guardrails/test_lineage.py
+- id: 7
+  grade: ASSUMED
+  text: |-
+    Two composing projects must share a naming policy; whether a mismatch is a refusal depends on the upstream IR recording the policy it was compiled under
+
+    Consequence: Without a shared policy the downstream names relations the upstream never created, and the failure surfaces in the warehouse rather than in the compile — which is the worst place for it.
+  paths:
+  - src/bloomery/naming.py
+  - src/bloomery/emit/base.py
+- id: 8
+  grade: LOCKED
+  text: |-
+    No registry, no packaging, no network: how the upstream artifact reaches the compile is the caller's problem — a path, a checkout, a CI artifact — and bloomery reads what it is handed
+
+    Consequence: The upstream is a value the caller assembles, exactly as a step registry is, so composition adds no I/O to a compile that performs none; the cost is that a surface with no value to pass — the CLI today — cannot compile an importing project at all.
+  paths:
+  - src/bloomery/compile.py
+  - src/bloomery/spec/imports.py
+- id: 9
+  grade: LOCKED
+  text: |-
+    A guard that judges a local declaration reads the composed view — this project's nodes plus the ones it imported — whenever that declaration can name an imported node, with local marts and rollups as the only publication targets: `check_metrics` over a local mart listing an imported metric, `check_classification` over a local published mart that flattens an imported entity's columns and grants, and the exposure guard over an exposure naming an imported mart or metric. Reading the draft alone there is not "judged where it was authored" — the mart, the publication and the exposure were authored here, and only their inputs crossed.
+
+    Consequence: A `secret` column an imported entity carries cannot reach a local published mart unrefused, a filter on a missing dimension of an imported metric is refused at the guardrail rather than at `mart_column_type` in both emitters, and an exposure may name what the project imported. Imported nodes are still not re-judged on their own account; what widens is the input the local judgement reads.
+  paths:
+  - src/bloomery/guardrails/stage.py
+  - src/bloomery/guardrails/metrics.py
+  - src/bloomery/guardrails/classification.py
+  - src/bloomery/guardrails/exposures.py
+  - "tests/unit/test_guardrails/**"
+- id: 10
+  grade: LOCKED
+  text: |-
+    An upstream's dbt project name is part of what it exports: `exports.yaml` carries an optional `name`, `ExportsIR` carries it across, and the downstream's dbt target spells the two-argument `ref()` and the `dependencies.yml` entry with that name while the downstream's own `dbt_project.yml` is named after its own export name when it has one. The local alias stays what keys the compile input and the IR resolution (row 2); dbt is the one target whose cross-project reference needs the producer's own name, so the name lives on the producer's side of the boundary and nowhere else.
+
+    Consequence: A downstream compiled against an upstream that exports no name keeps emitting `ref('<alias>', ...)` and a `dependencies.yml` naming the alias — resolvable only when the upstream's dbt project happens to be named so — and the refusal for that case is a documented gap until the row is graded. An exported SCD2 entity is a snapshot on dbt, which no project can reference across the boundary; the export is legal and the dbt target has nothing public to give for it.
+  paths:
+  - src/bloomery/spec/exports.py
+  - src/bloomery/ir/nodes.py
+  - src/bloomery/emit/dbt/__init__.py
+  - tests/unit/test_emit/test_cross_project.py
+- id: 11
+  grade: ASSUMED
+  text: |-
+    A downstream project reads an imported entity and never extends it: an import names nodes with no field list, a mapping targets only an entity the local model declares, and a local entity of the imported name is refused as an `ImportCollision`, so a field is added upstream and exported from there
+
+    Consequence: A downstream that needs another column on an imported entity asks the upstream to add it, or models it on a local entity of a different name.
+  paths:
+  - src/bloomery/spec/imports.py
+  - src/bloomery/guardrails/imports.py
+  - src/bloomery/resolve/refs.py
+  - tests/unit/test_guardrails/test_imports.py
+- id: 12
+  grade: ASSUMED
+  text: |-
+    A name two or more upstreams supply under one kind is an `ImportCollision`, as a local-against-imported name is: `_claimed_twice` refuses it once per name, naming every alias that supplies it, and `_bind_imports` binds it from none of them
+
+    Consequence: A downstream importing one name from two upstreams is refused until it imports that name from one of them, and three suppliers produce one refusal rather than three.
+  paths:
+  - src/bloomery/guardrails/imports.py
+  - src/bloomery/resolve/build.py
+  - tests/unit/test_guardrails/test_imports.py
+- id: 13
+  grade: ASSUMED
+  text: |-
+    The cross-boundary grain refusal belongs to the resolution phase, not the declaration phase: once imported names resolve, `check_grain` reads an imported entity's grain off the upstream's IR and refuses a fan-out across the boundary exactly as within one project, and a grain neither project declares stays unknown
+
+    Consequence: A derivation or metric over a coarser imported entity gets the single-project `GrainMismatch`, and the declaration phase carries no grain refusal of its own.
+  paths:
+  - src/bloomery/guardrails/grain.py
+  - tests/unit/test_guardrails/test_grain.py

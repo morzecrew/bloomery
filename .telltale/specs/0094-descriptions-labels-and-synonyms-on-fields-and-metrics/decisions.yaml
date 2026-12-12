@@ -1,0 +1,149 @@
+# telltale: the graded decision rows of spec 0094. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 94
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    Descriptions, labels and synonyms change no SELECT. They reach metadata slots only, and every existing golden's SQL is byte-identical with them absent, asserted rather than assumed
+
+    Consequence: A project can add or edit any of the three without its models rebuilding or its fingerprinted SQL moving, beyond the one IR version bump of row 4.
+  paths:
+  - src/bloomery/emit/metricflow/__init__.py
+  - src/bloomery/emit/cube/__init__.py
+  - src/bloomery/emit/dbt/__init__.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    `Field` gains optional `description` and `label`. A field's own description wins over its bound canonical field's, and the label comes from the field alone. Each string is refused empty after stripping, and a label is refused if it holds a line break
+
+    Consequence: A column is described without binding a catalog field, and a project that binds one keeps the catalog's text until it writes its own.
+  paths:
+  - src/bloomery/spec/entity.py
+  - src/bloomery/resolve/build.py
+  - tests/golden/schema/entity_model.json
+- id: 3
+  grade: ASSUMED
+  text: |-
+    `Metric` and `MetricTemplate` gain optional `label` and `synonyms`, beside their `description`. Both merge from a template as `description` does, the authored value first. An absent `synonyms` takes the template's, and an authored empty list clears it. `synonyms` is a list of distinct non-empty strings, refused when two are equal, and stored sorted in the IR
+
+    Consequence: A natural-language front end reads a metric's alternative names from one list instead of parsing them out of its description, and two projects listing the same synonyms in different orders compile to the same bytes.
+  paths:
+  - src/bloomery/spec/metrics.py
+  - src/bloomery/spec/catalog.py
+  - src/bloomery/resolve/metrics.py
+  - tests/golden/schema/metrics.json
+  - tests/golden/schema/catalog.json
+- id: 4
+  grade: ASSUMED
+  text: |-
+    `ColumnIR` gains `label` and `synonyms`, and `MetricIR` gains `label` and `synonyms`. `bloomery_ir_version` moves by one with them
+
+    Consequence: Every project's fingerprint moves once, and `plan()` refuses to diff across the versions. A project's first plan after upgrading cannot be shown as metadata-only.
+  paths:
+  - src/bloomery/ir/nodes.py
+  - "tests/unit/test_ir/**"
+- id: 5
+  grade: ASSUMED
+  text: |-
+    Each annotation reaches exactly the slots of the routing table in `where-each-lands` and no other. A field's description and label become a MetricFlow dimension's `description` and `label`, a Cube dimension's `description` and `title`, and a dbt column's `description`. A metric's label becomes MetricFlow's `label` and Cube's `title`, and its synonyms become `config.meta.synonyms` and `meta.synonyms`. Synonyms never go into a label or a description. dbt writes an entity's or a mart's `schema.yml` entry, and lists a column in it, whenever the column carries an annotation, whether or not it also has tests, a classification, an owner or grants
+
+    Consequence: A reader of an artifact finds each annotation in the one place its target defines for it. SQLMesh carries none, until a consumer of its artifacts asks for `column_descriptions`.
+  paths:
+  - src/bloomery/emit/metricflow/__init__.py
+  - src/bloomery/emit/cube/__init__.py
+  - src/bloomery/emit/dbt/__init__.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    Cube emits `description` on its dimensions and measures, so a metric's authored description reaches Cube for the first time
+
+    Consequence: Every Cube golden whose fixture describes a metric gains a `description:` line, and no other line of it moves.
+  paths:
+  - src/bloomery/emit/cube/__init__.py
+  - "tests/golden/**/cube/**"
+- id: 7
+  grade: ASSUMED
+  text: |-
+    A mart column carries the description and label of the entity column it was flattened from, prefixed or not, and a date role's buckets carry their source column's. Every target looks a mart column up by `(source_entity, source_column)`, as MetricFlow already does for descriptions
+
+    Consequence: `product_brand` on a wide mart shows the `brand` field's description, and no mart can describe one column differently from another.
+  paths:
+  - src/bloomery/emit/metricflow/__init__.py
+  - src/bloomery/emit/cube/__init__.py
+  - src/bloomery/emit/dbt/__init__.py
+- id: 8
+  grade: ASSUMED
+  text: |-
+    A change to a column's `description`, `label` or `synonyms`, or to a metric's `description`, `label` or `synonyms`, is ADDITIVE, metadata only, with no backfill
+
+    Consequence: Moving a column's description from a canonical binding to its own key, with the link unchanged, restates nothing. Only the `canonical:` link moving is RESTATING.
+  paths:
+  - src/bloomery/plan/diff.py
+  - "tests/unit/test_plan/**"
+- id: 9
+  grade: ASSUMED
+  text: |-
+    `Field` gains optional `synonyms`, under row 3's rules for a metric's: distinct non-empty strings, refused when two are equal, stored sorted. They route to a MetricFlow dimension's `config.meta.synonyms`, a Cube dimension's `meta.synonyms` and a dbt column's `meta.synonyms`, and a mart column carries its source field's
+
+    Consequence: A natural-language front end matches a user's words to dimensions as it does to metrics, and `product_brand` answers to «бренд» without its description carrying the list as prose.
+  paths:
+  - src/bloomery/spec/entity.py
+  - src/bloomery/resolve/build.py
+  - tests/golden/schema/entity_model.json
+- id: 10
+  grade: ASSUMED
+  text: |-
+    The planner labels a measure column by its metric's `label`, and by its `description` only where no label is authored
+
+    Consequence: A caller rendering `QueryPlan.columns` gets a chart title rather than the explanation sentence, and a project with no labels sees the description exactly as before.
+  paths:
+  - src/bloomery/planner/names.py
+  - tests/unit/test_planner/test_names.py
+- id: 11
+  grade: ASSUMED
+  text: |-
+    `Metric` and `MetricTemplate` gain optional `better`, one of `higher`, `lower` or `neither`: which direction of change in the metric is good news. It merges from a template as `label` does, the authored value first, and `MetricIR` gains it, with `bloomery_ir_version` moving by one. Absent from both, it is undeclared, `None`, and nothing is emitted. A ratio or derived metric never infers it from its parts. It becomes MetricFlow's `config.meta.better` and Cube's `meta.better` on the metric's measure, changes no SELECT, and a change to it is ADDITIVE, metadata only, as row 8 has it for the other annotations
+
+    Consequence: A consumer that colours a delta, reads a target on a cost as a ceiling or alerts on pace takes the direction from the semantic layer's metadata instead of a list of metric names kept beside the display labels, which went stale on a rename. An undeclared metric reads as undeclared, so a consumer still chooses its own default for it. Every fingerprint of a project with a metric moves once.
+  paths:
+  - src/bloomery/spec/common.py
+  - src/bloomery/spec/metrics.py
+  - src/bloomery/spec/catalog.py
+  - src/bloomery/resolve/metrics.py
+  - src/bloomery/ir/nodes.py
+  - src/bloomery/emit/metricflow/__init__.py
+  - src/bloomery/emit/cube/__init__.py
+  - src/bloomery/plan/diff.py
+  - tests/unit/test_spec/test_metric_better.py
+- id: 12
+  grade: ASSUMED
+  text: |-
+    `Entity` and `Mart` gain optional `label`, under row 2's rule: refused empty once stripped, refused with a line break. They reach `EntityIR.label` and `MartIR.label`, and `bloomery_ir_version` moves by one with row 13. A mart's label becomes MetricFlow's semantic model `label` and Cube's cube and view `title`. An entity's label becomes the `label` of the MetricFlow entity element that stands for it in each semantic model, the primary one where the base's key is a single column and a foreign one per join. Nothing else carries them, and a change to either is ADDITIVE, metadata only, as row 8 has it
+
+    Consequence: A catalog page or a semantic layer names an entity and a mart from the spec, so one a tenant adds later shows its label rather than its identifier. dbt, which has no label slot for a model, and SQLMesh carry neither, and no SELECT changes. A composite-key base has no MetricFlow entity element to label, so its label reaches the IR and Cube only. Every fingerprint moves once.
+  paths:
+  - src/bloomery/spec/entity.py
+  - src/bloomery/spec/marts.py
+  - src/bloomery/ir/nodes.py
+  - src/bloomery/marts/flatten.py
+  - src/bloomery/resolve/build.py
+  - src/bloomery/emit/metricflow/__init__.py
+  - src/bloomery/emit/cube/__init__.py
+  - src/bloomery/plan/diff.py
+  - tests/unit/test_spec/test_entity_mart_labels.py
+- id: 13
+  grade: ASSUMED
+  text: |-
+    A step manifest's `produces:` column gains optional `label`, under row 2's rule. It reaches `StepColumnIR.label` and the output entity's `ColumnIR.label`, and from there every slot a mapped field's label reaches under row 5 and row 7. A step's identity in `plan()` leaves the labels out, so a changed label restates no step and is reported on the output entity's column as ADDITIVE, metadata only. A step's facets in `timeline()` compare the labels as `output_labels`, a METADATA facet, apart from the `outputs` they sit in. A wiring cannot override the manifest's label
+
+    Consequence: A column a step computes is named as one a mapping lands is, on the output entity and on every mart over it. Changing the label in a manifest moves the project fingerprint, as any manifest change does under Spec 0034 row 11, and backfills nothing.
+  paths:
+  - src/bloomery/steps/manifest.py
+  - src/bloomery/resolve/steps.py
+  - src/bloomery/ir/nodes.py
+  - src/bloomery/plan/diff.py
+  - src/bloomery/resolve/facets.py
+  - tests/unit/test_spec/test_entity_mart_labels.py

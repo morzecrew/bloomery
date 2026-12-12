@@ -1,0 +1,128 @@
+# telltale: the graded decision rows of spec 0022. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 22
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    Resolution builds a single dependency DAG over source columns (JSONPath refs), mapped entity fields, catalog canonical fields + recipes, and metrics including `requires_metrics` metric-on-metric edges. One graph feeds reachability, cycles, topo order, and the guardrails (Spec 0023) — no parallel structures that can disagree.
+  paths:
+  - src/bloomery/resolve/graph.py
+  - src/bloomery/resolve/reach.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    The compiler never chooses a recipe. The mapping's recorded `recipe:` id is validated — id exists on the catalog field, every `requires` name bound by the mapping's `from` aliases (exactly) — else `ResolutionError`. Choice happens upstream; the compiler reproduces it (determinism + auditability, spec §3.4). Consequence: catalog evolution can invalidate recorded choices, and that is a loud error, not a silent re-choice.
+  paths:
+  - src/bloomery/evidence.py
+  - src/bloomery/guardrails/operands.py
+  - src/bloomery/resolve/recipes.py
+  - src/bloomery/resolve/resolution.py
+  - src/bloomery/spec/catalog.py
+  - src/bloomery/spec/mapping.py
+  - tests/golden/schema/catalog.json
+  - tests/golden/schema/mapping.json
+  - tests/unit/test_resolve/test_edge_shapes_offcorpus.py
+  - tests/unit/test_resolve/test_recipes.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    A canonical field is available iff some mapped field links to it via `canonical:` with a direct mapping or validated recipe. A metric is reachable iff every leaf of its `requires`/`requires_metrics` closure is available; unreachable metrics report the specific missing leaves and are stored in the IR (Spec 0020 row 6) as product-facing output.
+  paths:
+  - src/bloomery/evidence.py
+  - src/bloomery/ir/nodes.py
+  - src/bloomery/resolve/reach.py
+  - tests/unit/test_evidence.py
+  - tests/unit/test_unresolved.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    Any cycle in the DAG raises `CircularDerivation` (a `ResolutionError` subclass) naming the full cycle path, rotated to the lexicographically smallest node for stable messages.
+  paths:
+  - src/bloomery/errors.py
+  - src/bloomery/resolve/order.py
+  - tests/unit/test_resolve/test_order.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    Emission order is a topological sort with ties broken lexicographically by node name — implemented once in resolve; all consumers take the order from `Resolution`. This is the package's main determinism hazard, contained here.
+  paths:
+  - src/bloomery/resolve/order.py
+  - tests/unit/test_resolve/test_resolution.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    `Resolution` = reachable metrics, unreachable metrics + reasons, per-field provenance (`direct` | `recipe:<id>` | `tenant-native`), topo order — all tuples, explicitly sorted. `resolve(project, catalog)` is a pure function, no I/O, and public API.
+  paths:
+  - src/bloomery/resolve/resolution.py
+  - tests/unit/test_resolve/test_resolution.py
+- id: 7
+  grade: ASSUMED
+  text: |-
+    All cross-spec reference validation lives here, not parse (Spec 0019 row 4): mapping targets, `canonical:` links, relationship endpoints, metric template refs. All failures are `ResolutionError`s with source paths, batched per stage; later checks run only on a reference-clean graph.
+  paths:
+  - src/bloomery/errors.py
+  - src/bloomery/resolve/refs.py
+  - tests/unit/test_resolve/test_refs.py
+- id: 8
+  grade: ASSUMED
+  text: |-
+    `Graph` is two sorted tuples — `nodes` by name, `edges` by (src, dst, label) — with no stored adjacency; a consumer such as `order.py` builds its own successor and predecessor maps from `edges`. `validate_references` runs one pass per concern into a shared error list and raises once, as the single failure or a `ResolutionError` aggregate
+
+    Consequence: A new reference check is one more pass appending to the shared list, and a traversal that needs adjacency derives it locally rather than adding an index to `Graph`.
+  paths:
+  - src/bloomery/resolve/graph.py
+  - src/bloomery/resolve/refs.py
+  - tests/unit/test_resolve/test_graph.py
+  - tests/unit/test_resolve/test_refs.py
+- id: 9
+  grade: ASSUMED
+  text: |-
+    A ratio's `numerator` and `denominator` are unioned into `requires_metrics` by the template merge, as derived inputs are under Spec 0050 row 3, and the reference stage checks each operand names a metric (`metrics.<name>.ratio.<operand>`) before the merge reads it
+
+    Consequence: `lineage()` walks from a ratio to its operands, and `depends_on`, reachability and `plan().downstream_impact` follow them, without an author repeating the operands in `requires_metrics`; a ratio whose operand is unreachable is itself unreachable, and a typo'd operand is a `MissingReference` where before it compiled clean.
+  paths:
+  - src/bloomery/resolve/metrics.py
+  - src/bloomery/resolve/refs.py
+  - tests/unit/test_resolve/test_metrics.py
+  - tests/unit/test_resolve/test_refs.py
+- id: 10
+  grade: ASSUMED
+  text: |-
+    A metric's `expr` is written over its `requires:` canonicals, and the IR build binds each to the grain entity's column that links it where the two are spelled differently, so the emitted expression reads the mart's column. A canonical no grain column links, or two do, is left as written. The units guard looks a bound column up as its canonical. `plan()` and `timeline` compare a metric unbound, in the spelling it was authored in
+
+    Consequence: A catalog template works for a project whose field is spelled otherwise, the case `canonical:` links exist for: `unit_price * quantity` over a field `qty` emits `unit_price * qty`, and Spec 0034 row 49's step-output link counts `canonical_id` rather than a `customer_ref` the mart lacks. `MetricIR.expr` moves only where a spelling differs, so those projects re-fingerprint once; a field renamed under a metric respells it and does not restate it, as Spec 0024's v2 to v3 case requires.
+  paths:
+  - src/bloomery/ir/lower.py
+  - src/bloomery/resolve/build.py
+  - src/bloomery/guardrails/arithmetic.py
+  - tests/unit/test_resolve/test_canonical_binding.py
+  - src/bloomery/plan/diff.py
+  - src/bloomery/resolve/timeline.py
+- id: 11
+  grade: ASSUMED
+  text: |-
+    A metric's `filter[].dimension`, its `filter[].column` and its `semi_additive.over` are bound through the grain entity's canonical links, as its `expr` is under row 10. A filter's name that a mart listing the metric carries as written reads that column; it is bound once the marts are lowered, because a joined entity's column reaches a mart flattened under a prefix. An `over` names a column of the metric's own entity, so it is bound at the IR build and a grain column of its name keeps it. Otherwise the one grain column that links the name as its canonical is read, and a name no grain column links, or two do, is kept as written. `unbound` respells each as the canonical of the column it reads, where binding would read that column, so `plan()` and `timeline` compare them in canonical spelling
+
+    Consequence: A catalog template that filters, or reads a snapshot along an axis, in canonical names compiles for every project that links each of those canonicals from exactly one grain column, whatever it calls the column. Every spec that compiled before reads the same columns: its names were each a column of every mart listing the metric, or of the grain for an `over`, and those keep their literal reading. A field renamed under such a metric respells it and does not restate it.
+  paths:
+  - src/bloomery/ir/lower.py
+  - src/bloomery/resolve/build.py
+  - tests/unit/test_resolve/test_canonical_filter_binding.py
+  - pages/docs/reference/spec-schemas.md
+- id: 12
+  grade: ASSUMED
+  text: |-
+    When a metric requires a canonical that a joined entity's column links, rather than a grain column, that canonical is bound per mart and not in the IR. Where a mart flattens that column, the expression the mart's measure, its rollups and the query planner's explanation read names the one mart column flattened from it, under that mart's prefix, and a name the mart already carries is read as written. The IR keeps the canonical. row 10's rules carry over: a date bucket is not such a column, a canonical two columns could stand for is left as written, and so is one whose column is spelled as a name the expression reads. The measure check of Spec 0050 row 16 reads the same bound expression, so a mart that does not flatten the column is refused by name
+
+    Consequence: A template can name a parent's canonical, and two marts that flatten the parent under different prefixes each read their own column from one definition. The IR, every fingerprint and `plan()`'s diff of two IRs are unchanged, because the binding happens after them; a query plan's SQL and explanation read the bound column. The planner's declared type for a bare-column measure still reads the expression as the IR has it, so a bare per-unit canonical gets the wide decimal it gives any expression.
+  paths:
+  - src/bloomery/ir/lower.py
+  - src/bloomery/guardrails/metrics.py
+  - src/bloomery/emit/metricflow/__init__.py
+  - src/bloomery/emit/cube/__init__.py
+  - src/bloomery/emit/lower/rollups.py
+  - src/bloomery/planner/explain.py
+  - tests/unit/test_guardrails/test_per_unit_parent.py

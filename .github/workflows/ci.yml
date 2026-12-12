@@ -100,14 +100,13 @@ jobs:
               # exists and still runs the strict site build; this entry is
               # about the tests, which is a different question.
               - "pages/docs/**"
-            # The design corpus and the gate that checks it. Separate from
-            # `code` on purpose: a document change must run `just quality` —
-            # that is where `torve spec check` lives — without pulling the
-            # whole test matrix for a change that touches no Python the
-            # package ships. All of `.torve/`, because `torve spec check`
-            # also loads `.torve/config.yaml` and its `engine` pin.
+            # The quality gate's own definition. Separate from `code` on
+            # purpose: a change to the gate must run `just quality` without
+            # pulling the whole test matrix for a change that touches no
+            # Python the package ships. The spec corpus under `.telltale/` has
+            # no CI gate (spec 0098): telltale's hooks check it in the session
+            # that edits it.
             corpus:
-              - ".torve/**"
               - "tools/**"
               - "justfile"
               - ".github/workflows/ci.yml"
@@ -209,11 +208,10 @@ jobs:
       - name: Checkout code # zizmor: ignore[artipacked] no workspace/.git is uploaded as an artifact
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # A full history: `torve spec check` reads the working tree alone,
-          # but the corpus test's provenance checks and the docs' `git show`
-          # instructions want the mainline reachable. Depth 0 also
-          # fetches `origin/main`, which the reachability half is measured
-          # against.
+          # A full history: the corpus test's provenance checks and the
+          # docs' `git show` instructions want the mainline reachable. Depth
+          # 0 also fetches `origin/main`, which the reachability half is
+          # measured against.
           fetch-depth: 0
 
       - name: Install uv
@@ -235,11 +233,6 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --all-groups
-
-      # torve is a uv tool, not a dependency: `just quality` runs
-      # `torve spec check` from the release `.torve/config.yaml` names.
-      - name: Install torve
-        run: uv tool install 'torve==0.7.0'
 
       - name: Run quality checks
         run: just quality -s

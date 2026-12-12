@@ -1,0 +1,64 @@
+# telltale: the graded decision rows of spec 0014. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 14
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    The `DATETIME` against `TIMESTAMP` choice is made explicitly by this port and never inherited from a SQLGlot default: bloomery's `timestamp` is UTC and zoneless, BigQuery's `TIMESTAMP` is an instant and its `DATETIME` is a wall clock, and the port states which one a bloomery `timestamp` becomes
+
+    Consequence: The two are not interchangeable under aggregation or comparison, so a default that happens to work on the fixture corpus is indistinguishable from a decision until the day a value crosses a zone — and by then the wrong instant has been computed rather than refused.
+  paths:
+  - src/bloomery/dialects/bigquery.py
+- id: 2
+  grade: LOCKED
+  text: |-
+    `SAFE_CAST` satisfies the NULL-on-failure contract the quality system's coercion lowering depends on, including under the `Cast → TryCast` rewrite the other three ports already survive
+
+    Consequence: A port whose safe cast does not survive that rewrite silently turns a quality-carrying entity back into produce-or-raise on one engine: the bad value aborts the run instead of becoming NULL where `coercible` can see it and the row can be quarantined.
+  paths:
+  - src/bloomery/dialects/bigquery.py
+- id: 3
+  grade: LOCKED
+  text: |-
+    The emulator lane is pinned to an exact image tag and is never the authoritative lane — it is evidence, marked as a surrogate, and the real service's own compiler is the oracle
+
+    Consequence: `latest` is not a lane, because a tier whose engine version can change under it cannot tell a regression from an upgrade; and a green surrogate run may never be quoted as engine conformance, which is why the claim has to be kept out of the test's name rather than only out of its body.
+  paths:
+  - tests/engines/test_bigquery_surrogate.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    CI authenticates to BigQuery by Workload Identity Federation with GitHub OIDC, not by a stored service-account key, and the identity is scoped to issuing query jobs and dry runs, reading the test dataset's metadata, and running the tiny live corpus where it is enabled
+
+    Consequence: A long-lived JSON key in repository secrets is the credential most likely to outlive the maintainer who created it, and nothing in the repository would notice that it had.
+  paths:
+  - ".github/workflows/ci.yml"
+- id: 5
+  grade: ASSUMED
+  text: |-
+    A tiny dedicated BigQuery dataset exists before the dry-run lane does, so that name and type resolution actually run against something
+
+    Consequence: A dry run over a query that references nothing validates syntax and little else, which would make the lane look authoritative in a report while proving roughly what rung 3 already proves for free.
+  paths:
+  - tests/support/bigquery.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    The BigQuery emulator lane runs in `engine-e2e`'s `pytest -m surrogate` step on push, nightly, and on same-repo pull requests whose changes match the `engine` path filter. It is advisory, not part of `required-ci`. The four surrogate lanes together measured 1 min 3 s on 2026-09-28.
+
+    Consequence: It needs no credential, which makes it eligible where the other three ports' live lanes are not — and it is also the rung with the least authority, so a slot on every pull request buys time from every contributor for a signal that may be redundant.
+  paths:
+  - tests/engines/test_bigquery_surrogate.py
+  - ".github/workflows/ci.yml"
+- id: 7
+  grade: ASSUMED
+  text: |-
+    A declared `decimal(p, s)` lowers to `NUMERIC(p, s)` where `s <= 9` and `p - s <= 29`, otherwise to `BIGNUMERIC(p, s)` where `s <= 38` and `p - s <= 38`. Past both bounds it is refused with `UnsupportedByTarget`, never widened.
+
+    Consequence: The two types have different precision and scale bounds and different division behaviour, and bloomery forbids floats in emission paths, so this mapping decides what a declared decimal can express at all on this engine.
+  paths:
+  - src/bloomery/dialects/bigquery.py
+  - tests/unit/test_dialects/test_bigquery.py

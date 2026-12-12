@@ -1,0 +1,50 @@
+# telltale: the audit log of spec 0045: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 45
+phase: 0
+entries:
+- n: 1
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:52Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`examples/lakehouse/`; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'examples/lakehouse/**' 'src/bloomery/dialects/base.py' 'src/bloomery/transforms/_builtins.py' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 2
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:52Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`examples/lakehouse/`; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'examples/lakehouse/**' 'src/bloomery/dialects/base.py' 'src/bloomery/transforms/_builtins.py' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 3
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:52Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`examples/lakehouse/`; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'examples/lakehouse/**' 'src/bloomery/dialects/base.py' 'src/bloomery/transforms/_builtins.py' | grep -vc AGENTS.md` 0
+  action: decided
+- n: 4
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T22:03:52Z"
+  attempt: 1
+  claim: |-
+    Under the files this row governs, the branch only deletes the `AGENTS.md` torve rendered from the corpus (`examples/lakehouse/`; Spec 0098 row 7); no code, test or fixture the row governs changed, so the row holds as before
+  evidence: |-
+    `git diff --name-only origin/main -- 'examples/lakehouse/**' 'src/bloomery/dialects/base.py' 'src/bloomery/transforms/_builtins.py' | grep -vc AGENTS.md` 0
+  action: decided

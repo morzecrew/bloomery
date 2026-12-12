@@ -1,0 +1,24 @@
+# telltale: the graded decision rows of spec 0093. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 93
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    Every handler that turns a SQLGlot parse into a refusal or a pass-on treats a `ValueError` raised by the parse as SQLGlot's own rejection: `_parses_as_sql` and `_within_sql_depth` in `spec/common.py`, `_parse_body` in `resolve/steps.py` and both parses in `_macro_parts` in `resolve/build.py`. The classes are named once, in `spec/common.py`, and each site keeps its `RecursionError` arm as it stands.
+
+    Consequence: a body or expression SQLGlot cannot convert is refused like any other unparseable text, at the step or field that carries it, and the next handler that parses SQL takes the classes from one place.
+  paths:
+  - src/bloomery/spec/common.py
+  - src/bloomery/resolve/steps.py
+  - src/bloomery/resolve/build.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    The #281 crash input joins `fuzz/fuzz_parse_doors_seed_corpus/` as `json-arrow-exponent`, byte for byte the 41 bytes whose base64 is `LS3/rb64ZW5v+//9ZWNvbV9yZXRhaWz/dOl0af////8xAQAAAAAAAP8=`, and the target's docstring names it beside the `band-*` seeds.
+
+    Consequence: every fuzz run replays the finding first, so a narrowed handler or a SQLGlot change that moves the failure is caught at its door.
+  paths:
+  - fuzz/fuzz_parse_doors.py

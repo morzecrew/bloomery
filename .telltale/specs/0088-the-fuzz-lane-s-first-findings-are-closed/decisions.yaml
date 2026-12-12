@@ -1,0 +1,58 @@
+# telltale: the graded decision rows of spec 0088. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 88
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    `validate_document` raises its `SpecParseError` after the `except` block, never inside it, so a refused document leaves nothing alive.
+
+    Consequence: a fuzzer, a service or a test session that refuses specs by the thousand keeps flat memory.
+  paths:
+  - src/bloomery/spec/common.py
+- id: 2
+  grade: ASSUMED
+  text: |-
+    `_parses_as_sql` refuses a text whose expression parse differs from its statement parse, with the existing statement message.
+
+    Consequence: a text the validator admits renders as itself, and `WHILE*2` is refused at load instead of reaching emit as an empty expression.
+  paths:
+  - src/bloomery/spec/common.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    Authored SQL text nests at most 32 levels: `_parses_as_sql`, a quality rule's `expr` (depth only, its other refusals staying the quality guardrail's), `resolve/steps.py::_parse_body`, a registered macro body in `resolve/build.py::_macro_parts` and the expression a chain of macros composes in `resolve/build.py::_lower_chain` measure the parsed tree's depth with an iterative walk and refuse deeper text, as `SpecParseError` and `StepError`. This supersedes Spec 0008 row 10's fix owed at `_parse_sql` and Spec 0008 row 7's "no depth limit"; Spec 0008 row 7's widened catches stay behind the cap.
+
+    Consequence: no admitted text can overflow the stack at any site that parses it again, and a new re-parse site needs no guard of its own.
+  paths:
+  - src/bloomery/resolve/build.py
+  - src/bloomery/resolve/steps.py
+  - src/bloomery/spec/common.py
+  - src/bloomery/spec/quality.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    A `--catalog` path the OS refuses to stat exits 2, as #174 made a specs path do, and a test pins it.
+
+    Consequence: the 2026-09-21 `cli` crash has a regression test, not only a fix.
+  paths:
+  - src/bloomery/cli/io.py
+  - tests/unit/test_cli.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    `parse_doors` rejoins the pull-request fuzz matrix after one weekly batch on this fix runs green, and stays out until then.
+
+    Consequence: the pull-request job never goes red on a known finding, and the target returns on evidence.
+  paths:
+  - ".github/workflows/fuzz.yaml"
+- id: 6
+  grade: ASSUMED
+  text: |-
+    `_parses_as_sql` refuses a text sqlglot can parse only as a `Command`, its fallback for syntax it does not support, with the existing statement message.
+
+    Consequence: `IF a` and its kind are refused at load instead of being spliced into SQL verbatim.
+  paths:
+  - src/bloomery/spec/common.py

@@ -1,0 +1,142 @@
+# telltale: the graded decision rows of spec 0079. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 79
+decisions:
+- id: 1
+  grade: LOCKED
+  text: |-
+    A determination is a **stored** fact. `ColumnIR` gains `determines: tuple[str, ...]`, filled by `_column_ir` from the entity model's `Field.determines` and carried unchanged, the way `classification` is. It is authored, it appears in no other IR field, and no compile can recover it without re-reading the spec
+
+    Consequence: Spec 0017 row 9 keeps the grain model out of the IR because a grain is computed from `EntityIR.key`, which the IR holds; that reasoning does not reach a determination and may not be cited to keep one out. The IR stores what an author wrote and derives what follows from it, which is the line row 4 stands on the other side of.
+
+    Checked by `uv run pytest tests/unit/test_resolve/test_build.py -q`.
+  paths:
+  - src/bloomery/ir/nodes.py
+  - src/bloomery/resolve/build.py
+- id: 2
+  grade: LOCKED
+  text: |-
+    `bloomery_ir_version` moves 19 → 20 with the field, and `ProjectIR`'s docstring gains the sentence saying why. The default of `()` is not a reason to skip it: the canonical encoder writes each dataclass's field count and names per instance, so every project with an entity column re-fingerprints whether or not it declares anything
+
+    Consequence: Every project's fingerprint moves and `plan()` refuses to diff a version 19 IR against a version 20 one, which is the refusal that makes the change loud. The version is declared once, on the dataclass — `test_the_compiler_emits_the_declared_ir_version` is what stops it being bumped in one of two places.
+
+    Checked by `uv run pytest tests/unit/test_ir/test_nodes.py tests/unit/test_determinism_guard.py -q`.
+  paths:
+  - src/bloomery/ir/nodes.py
+  - "tests/unit/test_ir/**"
+- id: 3
+  grade: ASSUMED
+  text: |-
+    The fifteen fingerprint-bearing golden fixture directories are regenerated with `uv run pytest tests/golden --snapshot-update` and reviewed like source. The whole of the expected diff is the `-- fingerprint: blm1:…` header line; a SQL body that moves, or a diff in a directory that carries no fingerprint, is a defect and not a snapshot to accept
+
+    Consequence: `tests/golden/refusals`, `tests/golden/multi_mart_refusal`, `tests/golden/period_over_period` and `tests/golden/schema` carry no fingerprint header and must not move; they are the control that says the bump reached the header and nothing else.
+  paths:
+  - "tests/golden/ecom_basic/**"
+  - "tests/golden/identity_resolution/**"
+  - "tests/golden/minimal/**"
+  - "tests/golden/multi_source/**"
+  - "tests/golden/multi_source_quality/**"
+  - "tests/golden/non_additive_aov/**"
+  - "tests/golden/path_conflict/**"
+  - "tests/golden/path_conflict_merged/**"
+  - "tests/golden/quality_precedence/**"
+  - "tests/golden/role_playing_dates/**"
+  - "tests/golden/roles_of_one_dimension/**"
+  - "tests/golden/rollup_mart/**"
+  - "tests/golden/scd2_customers/**"
+  - "tests/golden/semi_additive_inventory/**"
+  - "tests/golden/step_resolution/**"
+- id: 4
+  grade: ASSUMED
+  text: |-
+    The mart-namespace mapping R020 consumes is **derived at the call and stored nowhere**: `lower_rollups` builds `dict[str, tuple[str, ...]]` keyed by `ref.qualified` and passes it as the fourth argument. No field is added to `MartIR`, `MartDimensionIR` or `MartColumnIR`, and the second phase moves no fingerprint
+
+    Consequence: A `dict` could not reach an IR node in any case — `_canon_bytes` raises on one — so storing it would mean a second IR node for a fact two collections already hold, which is a statement that can disagree with the proof. Departing means a second version bump and a second golden regeneration in the phase that was to move nothing.
+
+    Checked by `uv run pytest tests/unit/test_marts/test_rollup.py -q`.
+  paths:
+  - src/bloomery/marts/rollup.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    The derivation matches a column to its **join family**, never to `source_entity` alone: a column belongs to the family `(prefix, entity)` when `source_entity == entity` and `name == prefix + source_column`, with the base entity taking the empty prefix. A column matching two families contributes no edge
+
+    Consequence: One entity flattened under two prefixes relates `billing_city` to `billing_state` and to nothing of the shipping family; matching on `source_entity` and `source_column` alone would relate them across families and prove a coarsening that does not hold. The ambiguous case fails by proving less, which is the only direction R020 may fail in.
+  paths:
+  - src/bloomery/marts/rollup.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    The derivation translates **only the direct declarations**. The transitive step stays inside R020, where `determination_closure` already runs over whatever mapping it is handed
+
+    Consequence: `_coarsening` grades a witness `DECLARED` when the keeper is in the input mapping and `DERIVED` when the closure supplied it. Closing before the call makes every witness read `DECLARED` and the provenance R020 reports stops meaning anything.
+  paths:
+  - src/bloomery/marts/rollup.py
+- id: 7
+  grade: ASSUMED
+  text: |-
+    R020 stays permissive. A rollup with nothing declared reaching it is answered exactly as it was before R020 existed, so no project that compiles today stops compiling and no existing golden's SQL changes in the second phase
+
+    Consequence: The wiring is unobservable in every existing fixture, which is why the new fixture is the only end-to-end evidence and why it is not optional. Departing — making a determinant of every dropped dimension required — is a new refusal against every project in the corpus, and it is Spec 0007 row 7's to reopen, not this document's.
+  paths:
+  - src/bloomery/marts/rollup.py
+- id: 8
+  grade: ASSUMED
+  text: |-
+    The end-to-end proof is one **new** golden fixture, `coarsening_rollup`, registered in the three golden drivers' `EXPECTED_PATHS` tables — not an extension of `rollup_mart`
+
+    Consequence: `rollup_mart` keeps answering the measure question alone, so a future diff in either fixture says which question moved. It also keeps the two phases' golden directories disjoint — the first phase's regeneration and the second phase's new artifacts are never the same file.
+  paths:
+  - "tests/fixtures/coarsening_rollup/**"
+  - "tests/golden/coarsening_rollup/**"
+  - tests/golden/test_cube.py
+  - tests/golden/test_dbt_postgres.py
+  - tests/golden/test_sqlmesh_duckdb.py
+- id: 9
+  grade: ASSUMED
+  text: |-
+    `determines` is appended to `ColumnIR` with a default of `()`, and the two other construction sites — `_shadow_column` in `src/bloomery/guardrails/conflict.py` and the step-output loop in `src/bloomery/resolve/steps.py` — are left untouched
+
+    Consequence: A merge shadow and a step output carry no determination, and that is the answer rather than an omission: a shadow is a second projection of a column that already carries the declaration, and a step output has no entity-model field to read one from. Neither file is in either phase's scope, and neither needs to be.
+  paths:
+  - src/bloomery/ir/nodes.py
+- id: 10
+  grade: OPEN
+  text: |-
+    Whether the mart-namespace determination is also worth carrying onto `MartColumnIR` for the spec differ's impact report. This document stores it only on `ColumnIR` and derives the rest; the impact report Spec 0007 names has not been designed, and the shape it wants is not knowable yet. The executor adds nothing for it here and logs the decision if building proves otherwise
+
+    Consequence: Answering it later is additive and costs another version bump; answering it now would store a derived fact against row 4 on the strength of a consumer nobody has written.
+
+    Superseded by row 11.
+  paths:
+  - src/bloomery/ir/nodes.py
+- id: 11
+  grade: ASSUMED
+  text: |-
+    `_determinations` is a private helper in `src/bloomery/marts/rollup.py`, beside its only caller `lower_rollups`, deriving the mart-namespace mapping at the call and storing nothing. No second consumer appeared during the build, so it did not move onto the IR.
+
+    Consequence: Either placement satisfies row 4, since neither stores anything. Moving it out of the lowering module is what would make a second caller cheap, and a second caller is what would make the move necessary.
+  paths:
+  - src/bloomery/marts/rollup.py
+- id: 12
+  grade: ASSUMED
+  text: |-
+    `bloomery_ir_version` 20 absorbs both shape changes: Spec 0007 added `role_of` to `MartColumnIR` and `MartJoinIR` while the version stayed 19, and this document's 19 → 20, which `ProjectIR`'s docstring records for `determines`, is the bump that covers it. `role_of` gets no bump of its own
+
+    Consequence: An IR stamped 20 or later carries `role_of`; one stamped 19 may or may not, so an IR serialized between the two landings is the one pair `plan()`'s version check cannot tell apart.
+  paths:
+  - src/bloomery/ir/nodes.py
+  - tests/unit/test_ir/test_nodes.py
+- id: 13
+  grade: ASSUMED
+  text: |-
+    A mart dimension's `ref.qualified` equals its `column` for every column `_mart_ir` builds, plain or date bucket, and `test_every_flattened_column_is_a_requestable_dimension` pins it. `_determinations` does not lean on it: it translates each column to its qualified name through the mart's `dimensions`
+
+    Consequence: A future role that made the two names differ fails the flatten test and the MetricFlow round-trip property rather than silently dropping an R020 proof.
+  paths:
+  - src/bloomery/marts/flatten.py
+  - src/bloomery/marts/rollup.py
+  - tests/unit/test_marts/test_flatten.py
+  - tests/property/test_metricflow_properties.py

@@ -1,0 +1,50 @@
+# telltale: the graded decision rows of spec 0098. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 98
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    The design corpus is `.telltale/specs/`, written by the telltale Claude Code plugin (github.com/morzecrew/telltale, v0.3.0). `.torve/` is deleted whole (configuration, gates, agents, harnesses, providers, sandbox, schemas, sources, specs and archive), and nothing in the repository runs torve
+- id: 2
+  grade: LOCKED
+  text: |-
+    Every torve document keeps its number and every row its number: `S-NNNN` is `.telltale/specs/NNNN-<slug>/` and `D-n` is row `n`. The `S-NNNN/D-n` citations in source, tests and docs (3,577 of them in 742 files on 2026-12-13) are not rewritten; each resolves as `telltale show NNNN n`, and `tests/execution/test_semantic_corpus.py` looks them up that way. Inside the migrated specs the migrator wrote them as `Spec NNNN row n`
+- id: 3
+  grade: ASSUMED
+  text: |-
+    The conversion is `telltale migrate --from torve` (telltale 0.3.0) as it wrote it, unedited: `design.md` from torve's `document.yaml` and `phasing.yaml`, with questions, alternatives and each row's rationale and citations as prose; a row's consequence, check and successor appended to its text; torve's fingerprints dropped. Torve's archived S-0001 is spec 0001, superseded by Spec 0078
+- id: 4
+  grade: ASSUMED
+  text: |-
+    A torve invariant `I-n` is not a row: it is a bullet in its spec's `design.md` `Invariants` section, so `S-0004/I-2` is read there, and the plugin's edit hook does not show it
+- id: 5
+  grade: ASSUMED
+  text: |-
+    Torve's amendments (149) and landing records (143) are not carried into `.telltale/`: each `design.md` names commit `2356858e`, whose `.torve/specs/S-NNNN/` holds them (`git show 2356858e:.torve/specs/S-0033/amendments.yaml`)
+- id: 6
+  grade: ASSUMED
+  text: |-
+    No CI job checks the corpus, and `just quality` has no `Spec corpus` step: telltale is a Claude Code plugin, not a package CI installs. The plugin's hooks check the rules, append-only history and silence in the session that edits the corpus. This supersedes S-0078/D-7 (`spec-valid` as the corpus gate)
+  paths:
+  - justfile
+  - ".github/workflows/ci.yml"
+- id: 7
+  grade: ASSUMED
+  text: |-
+    The per-directory `AGENTS.md` files torve projected (144 on 2026-12-13) and the two managed blocks in the root `AGENTS.md` and `CLAUDE.md` are deleted, not regenerated: the plugin's edit hook shows the governing rows when a file is first edited, and `telltale rows PATH` lists them
+- id: 8
+  grade: ASSUMED
+  text: |-
+    The vendored `torve` and `flag-dont-flip` skills are removed, and `flag-dont-flip` leaves `skills-lock.json`: the plugin's `spec-writer` and `spec-log` skills carry spec work. New design goes through telltale, superseding the `torve spec` half of S-0078/D-9
+  paths:
+  - ".agents/skills/**"
+  - skills-lock.json
+- id: 9
+  grade: ASSUMED
+  text: |-
+    The RFC-era identifier map, which the migrator leaves behind, moves to `.telltale/archive/identifiers.yaml`, its header saying how an old citation reaches a telltale spec
+  paths:
+  - ".telltale/archive/identifiers.yaml"
