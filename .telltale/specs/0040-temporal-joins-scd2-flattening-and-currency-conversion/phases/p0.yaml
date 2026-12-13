@@ -91,3 +91,36 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to flatten.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
+- n: 9
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:08Z"
+  attempt: 1
+  claim: |-
+    A docstring line is the only change to errors.py; the type2 flattening refusal is untouched.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
+  action: decided
+- n: 10
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:08Z"
+  attempt: 1
+  claim: |-
+    A docstring line is the only change to errors.py; the type2 base refusal is untouched.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
+  action: decided
+- n: 11
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:08Z"
+  attempt: 1
+  claim: |-
+    A docstring line is the only change to errors.py; the currency guardrail is untouched.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
+  action: decided

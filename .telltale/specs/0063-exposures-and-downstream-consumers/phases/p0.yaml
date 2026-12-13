@@ -59,3 +59,14 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
   action: decided
+- n: 7
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    A docstring line is the only change to errors.py; the exposure refusal is untouched.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
+  action: decided

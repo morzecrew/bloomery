@@ -104,8 +104,25 @@ decisions:
 - id: 13
   grade: ASSUMED
   text: |-
-    **A metric declaring `ratio:` declares neither `agg:` nor `expr:`.** Either one beside a `ratio:` block is refused as `InvalidMetricShape`, naming each extra key, as Spec 0050 row 1 already refuses them beside `derived:`. A ratio is its operands (row 2); the MetricFlow emitter lowers the block and ignores both keys, so they describe a measure the metric never has, while `MetricIR.agg` still carries them for any reader that skips the shape (#448's planner read `agg: count` on a ratio and zeroed its NULL).
+    **A ratio declares neither `agg:` nor `expr:`.** A metric that is a ratio by either half, a `ratio:` block or `additivity: ratio`, and carries either key is refused as `InvalidMetricShape`, naming each one, as Spec 0050 row 1 already refuses them beside `derived:`. The keys are the merged ones, so a `metric_template` that supplies them is refused too, and the message names that fix. A `derived:` metric is left to the Spec 0050 row 1 refusal, which already names every extra key. A ratio is its operands (row 2); the MetricFlow emitter lowers the block and ignores both keys, so they describe a measure the metric never has, while `MetricIR.agg` still carries them for any reader that skips the shape (#448's planner had to exclude ratios by hand).
 
-    Consequence: a project that wrote `agg:` or `expr:` on a ratio, which compiled before, is refused; the fix is to delete the key, and no artifact changes when it is.
+    Consequence: a project that wrote `agg:` or `expr:` on a ratio, which compiled before, is refused; the fix is to delete the key, or stop using a template that supplies it, and no artifact changes when it is. Keying on either half means a metric missing its `ratio:` block hears both refusals in one run.
   paths:
   - src/bloomery/guardrails/metrics.py
+  history:
+  - at: "2026-12-13T13:26:23Z"
+    field: text
+    was: |-
+      **A metric declaring `ratio:` declares neither `agg:` nor `expr:`.** Either one beside a `ratio:` block is refused as `InvalidMetricShape`, naming each extra key, as Spec 0050 row 1 already refuses them beside `derived:`. A ratio is its operands (row 2); the MetricFlow emitter lowers the block and ignores both keys, so they describe a measure the metric never has, while `MetricIR.agg` still carries them for any reader that skips the shape (#448's planner read `agg: count` on a ratio and zeroed its NULL).
+
+      Consequence: a project that wrote `agg:` or `expr:` on a ratio, which compiled before, is refused; the fix is to delete the key, and no artifact changes when it is.
+    why: |-
+      Logged in p1#3, p1#5 and p1#6: derived metrics are left to Spec 0050 row 1, either half of a ratio triggers the check, and a template's keys are refused; the #448 wording is corrected, since no commit on main zeroed a ratio
+    from: p1#3
+declined:
+- from: p1#5
+  at: "2026-12-13T13:26:28Z"
+  why: "Not declined in substance: applied in row 13's amendment answering p1#3"
+- from: p1#6
+  at: "2026-12-13T13:26:28Z"
+  why: "Not declined in substance: applied in row 13's amendment answering p1#3"

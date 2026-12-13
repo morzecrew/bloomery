@@ -62,3 +62,14 @@ entries:
 - n: 6
   at: "2026-12-12T22:27:52Z"
   audit: "6 LOCKED rows: 6 hold, 0 not built, 0 superseded, 0 contradict"
+- n: 7
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:08Z"
+  attempt: 1
+  claim: |-
+    The change touches metric shape only; nothing reads, computes or validates an embedding value.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
+  action: decided

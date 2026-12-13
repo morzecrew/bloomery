@@ -31,3 +31,47 @@ entries:
     Answers p0#1 in the README: the sentence under the guardrail example now says what is proven from what (the declared grains), when (compile time, before any SQL runs) and what is outside it (whether a declared grain is right about the data).
   evidence: README.md:61
   action: decided
+- n: 4
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    The added sentence states what a spec is refused for, a preservation rule, and claims nothing about truth.
+  evidence: |-
+    `git diff origin/main -- pages/docs/concepts/guardrails.md` -> one sentence naming the new refusal
+  action: decided
+- n: 5
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    The added sentence describes a refusal that ships in this change; it states no planner capability.
+  evidence: |-
+    `git diff origin/main -- pages/docs/concepts/guardrails.md` -> one sentence naming the new refusal
+  action: decided
+- n: 6
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    The added sentence is about representation (what a metric may declare) and makes no answerability claim, so the two guarantees stay distinct.
+  evidence: |-
+    `git diff origin/main -- pages/docs/concepts/guardrails.md` -> one sentence naming the new refusal
+  action: decided
+- n: 7
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    The sentence is in the guardrails concept page, not the README, and says what is refused, from the spec alone, at load, which answers what, from what and when.
+  evidence: |-
+    `git diff origin/main -- pages/docs/concepts/guardrails.md` -> one sentence naming the new refusal
+  action: decided

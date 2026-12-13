@@ -79,3 +79,17 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_guardrails/test_metrics.py -q` -> 68 passed
   action: decided
+- n: 8
+  decision: 13
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-13T13:25:20Z"
+  attempt: 1
+  claim: |-
+    Phase 1 acceptance: the guardrail suite and the full default test tiers pass with the refusal in place, and the quality gate is clean.
+  evidence: "`just test` -> 6974 passed, 22 skipped; `just quality -s` -> exit 0"
+  action: decided
+- n: 9
+  at: "2026-12-13T13:25:20Z"
+  review: |-
+    9 findings: 4 fixed (either half of a ratio triggers the check, the Fix names a template, the agg-alone test pins the list's end, the changelog's #448 claim), 3 logged (p1#5 class or block, p1#6 template keys, p1#7 acceptance), 2 already logged (p1#3 derived exclusion, p1#4 planner test); the three docs outside the phase updated too
