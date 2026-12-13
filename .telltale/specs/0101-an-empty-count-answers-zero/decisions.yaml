@@ -5,7 +5,7 @@
 spec: 101
 decisions:
 - id: 1
-  grade: ASSUMED
+  grade: LOCKED
   text: |-
     A projected `count` or `count_distinct` metric answers 0, not NULL, where it counts no rows, cumulative counts included, on every path that serves it: single-mart, composed, and `valid_at` for a `count` (S-0100/D-6 refuses a `count_distinct` there). `sum`, `min` and `max` keep NULL, as SQL aggregates do over no rows; a ratio or derived metric is not coalesced and answers what its expression gives over its inputs. The owner chose `count_distinct` too, for coherence (#446).
   paths:
@@ -24,6 +24,11 @@ decisions:
       A projected `count` or `count_distinct` metric answers 0, not NULL, where it counts no rows, cumulative counts included, on the single-mart, composed and `valid_at` paths alike; `sum`, `min`, `max`, ratio and derived metrics keep NULL, as SQL aggregates do over no rows. The owner chose `count_distinct` too, for coherence (#446).
     why: |-
       Review on #448: valid_at refuses count_distinct, and a derived metric over a count_distinct input or a constant need not be NULL; the row claimed both
+  - at: "2026-12-13T12:44:45Z"
+    field: grade
+    was: ASSUMED
+    why: |-
+      The owner locked it on 2026-12-13, after #448 merged: an empty count and count_distinct answer 0 on every path that serves them
 - id: 2
   grade: ASSUMED
   text: |-
