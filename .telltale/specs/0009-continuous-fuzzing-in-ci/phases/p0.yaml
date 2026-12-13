@@ -55,3 +55,25 @@ entries:
     The branch changes two comments in .github/workflows/fuzz.yaml so they name astral-sh/setup-uv, the interpreter source Spec 0009 row 1 now states. No step, job, schedule or cache key changed, so the row holds.
   evidence: ".github/workflows/fuzz.yaml:153"
   action: decided
+- n: 6
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:24:58Z"
+  attempt: 1
+  claim: |-
+    codeql.yml changed only which pull requests CodeQL analyses; the fuzzing lane, its interpreter and its tooling are untouched, so row 1 holds.
+  evidence: |-
+    `git diff origin/main -- .github/workflows/codeql.yml` -> only the pull_request path filter removed
+  action: decided
+- n: 7
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:24:58Z"
+  attempt: 1
+  claim: |-
+    codeql.yml changed only which pull requests CodeQL analyses; the replay job and its place in the fuzz lane are untouched, so row 2 holds.
+  evidence: |-
+    `git diff origin/main -- .github/workflows/codeql.yml` -> only the pull_request path filter removed
+  action: decided
