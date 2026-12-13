@@ -775,7 +775,11 @@ def build(
         ),
     )
 
-    shifted = _shifted_reads(request.metrics, metrics)
+    # Every computed level, not only the requested names: an input computed
+    # on the way to the requested metric may read at an offset itself.
+    shifted = _shifted_reads(
+        tuple(dict.fromkeys((*request.metrics, *(name for name, _expr in outputs)))), metrics
+    )
 
     if shifted:
         # Between the aggregate and the compute: the measure is reduced per

@@ -62,3 +62,14 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
   action: decided
+- n: 7
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:06:48Z"
+  attempt: 1
+  claim: |-
+    Holds: the new test plans a nested offset read; the Offset node it asserts carries its proof, and no multiplicity-changing node was added
+  evidence: |-
+    `uv run pytest tests/unit/test_semantic/test_plan.py -q -k beneath_a_computed` 1 passed
+  action: decided

@@ -1733,6 +1733,15 @@ COLLISION_NOTE = (
     '-- (S-0041/D-5; see "Resolve identities across systems").\n'
 )
 
+#: dbt's form of the note: the target refuses the Tier 3 step that would
+#: resolve the identities (S-0034/D-52), so the recovery runs elsewhere.
+DBT_COLLISION_NOTE = (
+    "-- If the sources name one real-world thing under keys of their own, this is not a\n"
+    "-- merge. The dbt target refuses the Tier 3 step that resolves identities: resolve\n"
+    "-- them before the sources land, or compile for SQLMesh and map the step's output\n"
+    '-- (S-0041/D-5; see "Resolve identities across systems").\n'
+)
+
 
 def collision_audit(entity: EntityIR) -> bool:
     """Whether a merged entity's key-collision audit is emitted (S-0041/D-5).

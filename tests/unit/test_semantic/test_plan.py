@@ -55,7 +55,7 @@ from bloomery.planner.semantic_plan import (
     _semi_additive,
     _shifted_reads,
 )
-from support.planning import fixture_ir, make_planner
+from support.planning import fixture_ir, make_planner, variant_ir
 
 pytestmark = pytest.mark.unit
 
@@ -1293,6 +1293,35 @@ def test_an_offset_input_is_read_at_a_shifted_range() -> None:
     # really summed to nothing are different answers.
     assert ("gaps", "absent") in proof.conclusion.operands
 
+
+
+def test_an_offset_read_beneath_a_computed_input_is_still_stated() -> None:
+    """A metric computed from `revenue_yoy` reads `revenue` a year earlier
+    too, one level down. The plan computes `revenue_yoy` as a level of its
+    own, so the shifted read beneath it belongs in the plan as well: the
+    Offset node, its R017 proof and the ordering check all hang off it."""
+
+    ir = variant_ir(
+        "period_over_period",
+        metrics=(
+            "  # The offset's other form",
+            "  yoy_doubled:\n"
+            "    additivity: non_additive\n"
+            "    derived:\n"
+            '      expr: "2 * yoy"\n'
+            "      inputs:\n"
+            "        yoy: {metric: revenue_yoy}\n"
+            "\n"
+            "  # The offset's other form",
+        ),
+    )
+    query = make_planner().plan(
+        ir, MetricRequest(metrics=("yoy_doubled",), dimensions=("day",)), dialect="duckdb"
+    )
+
+    assert query.semantic is not None
+    (offset,) = [node for node in query.semantic.nodes if isinstance(node, Offset)]
+    assert offset.reads == (("revenue_yoy", "prior", "revenue", "1 year earlier"),)
 
 def test_every_metric_of_a_fixture_carries_a_plan() -> None:
     """D1's criterion, asserted rather than typed.

@@ -45,3 +45,14 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_planner/test_metricflow_planner.py -q -k ratio_a_mart_lists` 1 passed (1 failed with the fix reverted)
   action: decided
+- n: 5
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:06:48Z"
+  attempt: 1
+  claim: |-
+    Holds, and more of it: a shifted read beneath a computed input now gets its Offset node with the R017 proof, where before the plan stated no node for it at all
+  evidence: |-
+    `uv run pytest tests/unit/test_semantic/test_plan.py -q -k beneath_a_computed` 1 passed
+  action: decided

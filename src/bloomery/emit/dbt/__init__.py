@@ -163,7 +163,11 @@ from bloomery.emit.lower import (
     rollup_select,
     source_columns,
 )
-from bloomery.emit.lower.silver import COLLISION_NOTE, key_unique_audit, key_unique_audit_select
+from bloomery.emit.lower.silver import (
+    DBT_COLLISION_NOTE,
+    key_unique_audit,
+    key_unique_audit_select,
+)
 from bloomery.emit.steps import (
     consistency_audits,
     quality_audits,
@@ -1035,7 +1039,7 @@ def _entity_test_artifacts(
                 # refusals.
                 blocking=True,
                 ctx=ctx,
-                note=COLLISION_NOTE,
+                note=DBT_COLLISION_NOTE,
             )
         )
 
