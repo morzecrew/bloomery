@@ -34,7 +34,7 @@ Document: <!-- S-NNNN -->
 - [ ] Guardrail violations still fail closed with a named reason — no path
       added where a wrong number can pass silently
 - [ ] Grain, additivity, and contract behaviour unchanged
-- [ ] Changed intentionally — stated here and in the RFC:
+- [ ] Changed intentionally — stated here and in the spec:
 
 ## Targets & dialects
 
@@ -45,11 +45,11 @@ Exercised on: [ ] duckdb  [ ] trino  [ ] postgres
 - [ ] One emitter changed alone, and that asymmetry is intentional
 - [ ] Cross-target equivalence considered
 
-## RFC alignment
+## Spec alignment
 
-- [ ] Consistent with the accepted RFC
-- [ ] The RFC is amended in this PR — code contradicting an accepted RFC is
-      the bug, not the RFC
+- [ ] Consistent with the spec
+- [ ] The spec is amended in this PR — code contradicting an accepted spec is
+      the bug, not the spec
 
 ## Verification
 

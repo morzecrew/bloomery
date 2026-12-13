@@ -159,7 +159,7 @@ BloomeryError
 
 Five data-quality guardrails have named leaves (above). The rest raise a bare
 `GuardrailError` — the design authority names five, and minting further classes would
-put names in `bloomery.errors` no RFC has decided on. Each is still a distinct,
+put names in `bloomery.errors` no spec has decided on. Each is still a distinct,
 addressed message inside the same batched aggregate:
 
 | Refusal | Raised when |

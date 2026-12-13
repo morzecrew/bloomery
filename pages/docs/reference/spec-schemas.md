@@ -461,7 +461,7 @@ The available names are the closed whitelist in the
 
 ### Field quality rules
 
-A closed catalogue, discriminated on `rule`. New rules are RFC amendments, never config.
+A closed catalogue, discriminated on `rule`. New rules are spec amendments, never config.
 Every rule requires `on_fail` ∈ `flag` \| `quarantine` \| `fail` \| `repair` — there is no
 project-wide default, and there is deliberately no `drop`. `repair` names a registered step
 beside it (`repair: {via: <step>@<version>, fallback: …}`), its `fallback` cannot itself be

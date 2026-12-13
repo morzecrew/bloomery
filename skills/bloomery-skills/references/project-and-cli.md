@@ -13,7 +13,7 @@ pip install bloomery
 bloomery --version
 ```
 
-**Pin the minor** (`bloomery>=0.4,<0.5`): below 1.0 a minor release may carry a breaking
+**Pin the minor** (`bloomery~=0.MINOR.0`, with the minor you test against): below 1.0 a minor release may carry a breaking
 change, always with a changelog entry. SQLMesh, dbt and Cube are not dependencies; install
 them wherever the emitted artifacts run.
 
