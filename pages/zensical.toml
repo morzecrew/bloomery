@@ -89,8 +89,8 @@ extra_css = ["assets/palette.css"]
 # Theme
 
 [project.theme]
-# The mark is a bloomery — a shaft furnace on its hearth, with the bloom glowing
-# in the arch. One asset serves the light page and the steel header because the
+# The mark is a lowercase b whose bowl holds the bloom, glowing amber in the
+# hearth. One asset serves the light page and the steel header because the
 # ember clears 3:1 on both; the favicon carries its own steel plate, since a tab
 # strip is a background nobody controls.
 logo = "assets/logo.svg"
