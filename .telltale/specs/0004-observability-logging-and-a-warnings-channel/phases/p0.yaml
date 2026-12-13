@@ -71,3 +71,14 @@ entries:
   evidence: |-
     `uv run pytest tests/unit tests/golden tests/execution tests/property -q -n 4` 6942 passed, 22 skipped (parity_baseline.tsv unchanged); `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 28 passed
   action: decided
+- n: 8
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:52Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal for a registered macro body in _macro_parts (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided

@@ -68,6 +68,7 @@ __all__ = [
     "ZoneName",
     "flatten_collected",
     "load_yaml_mapping",
+    "reads_back",
     "source_path_from_loc",
     "sql_depth",
     "validate_document",
@@ -209,14 +210,45 @@ def _refuse_too_deep(parsed: exp.Expr) -> None:
         raise ValueError(msg)
 
 
+def reads_back(tree: exp.Expr) -> bool:
+    """Whether SQLGlot parses the text it writes for ``tree`` (S-0102/D-1).
+
+    Parsing is not a fixed point. ``SUM(a) OVER (w) OVER (PARTITION BY b)``
+    parses, and is written back as ``... OVER w OVER (...)``, which does not
+    (#438). The IR holds every expression as that written text and parses it
+    again at emit, so a door that checks only the first parse admits text the
+    compile then crashes on. Call it after the depth cap, so the text it parses
+    is never deep enough to recurse.
+    """
+    try:
+        parse_one(tree.sql())
+    except SQLGLOT_PARSE_FAILURES:
+        return False
+    return True
+
+
+def _refuse_unreadable(parsed: exp.Expr) -> None:
+    """Refuse a tree whose written text SQLGlot cannot parse (S-0102/D-1)."""
+    if not reads_back(parsed):
+        msg = (
+            f"SQLGlot parses it but writes it back as {parsed.sql()!s:.120}, which it "
+            "cannot parse, and every later stage parses that text again. Fix: write the "
+            "expression another way; a window over a named window, OVER (w) OVER (...), "
+            "is one shape that does this"
+        )
+        raise ValueError(msg)
+
+
 def _within_sql_depth(expr: str) -> str:
-    """Only the depth half of :func:`_parses_as_sql`, for authored SQL whose
-    other refusals belong to a later stage with its own message, a quality
-    rule's expression among them (S-0088/D-3).
+    """The depth half of :func:`_parses_as_sql`, and the read-back check, for
+    authored SQL whose other refusals belong to a later stage with its own
+    message, a quality rule's expression among them (S-0088/D-3, S-0102/D-1).
 
     A text the parser rejects is passed on for that stage to refuse; one it
     cannot parse for recursion is too deep by definition, so it is refused here
-    rather than left to overflow a later re-parse.
+    rather than left to overflow a later re-parse. One that parses but cannot
+    be read back once written is refused too: no later stage parses the
+    author's text, only the written one.
     """
     try:
         parsed = parse_one(expr)
@@ -230,6 +262,7 @@ def _within_sql_depth(expr: str) -> str:
         return expr
 
     _refuse_too_deep(parsed)
+    _refuse_unreadable(parsed)
     return expr
 
 
@@ -333,6 +366,10 @@ def _parses_as_sql(expr: str) -> str:
         )
         raise ValueError(msg)
 
+    # Last, so a statement is named as one: `WHILE*2` is written back as
+    # nothing, which no parse reads, but the message above says why.
+    _refuse_unreadable(parsed)
+
     return expr
 
 
@@ -425,8 +462,9 @@ SQLGLOT_PARSE_FAILURES: tuple[type[Exception], ...] = (
 #: it *means* is decided downstream.
 SqlText = Annotated[str, AfterValidator(_parses_as_sql)]
 
-#: Authored SQL whose only refusal at load is its depth (S-0088/D-3); every
-#: other judgement is a later stage's, with its own message.
+#: Authored SQL whose only refusals at load are its depth (S-0088/D-3) and
+#: whether its written text parses (S-0102/D-1); every other judgement is a
+#: later stage's, with its own message.
 DepthCappedSql = Annotated[str, AfterValidator(_within_sql_depth)]
 
 #: A bare lower-snake identifier — the shape a name must have to be safe in a

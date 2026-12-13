@@ -71,3 +71,14 @@ entries:
   evidence: |-
     `uv run pytest tests/unit tests/golden tests/execution tests/property -q -n 4` 6942 passed, 22 skipped (parity_baseline.tsv unchanged); `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 28 passed
   action: decided
+- n: 8
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:01:03Z"
+  attempt: 1
+  claim: |-
+    Spec 0001 is superseded by Spec 0078, so this row binds nothing. For the record, the branch keeps compilation pure: reads_back parses a string it is handed and performs no I/O (Spec 0102 row 1).
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided

@@ -196,6 +196,17 @@ entries:
     `uv run pytest tests/unit tests/golden tests/execution tests/property -q -n 4` 6942 passed, 22 skipped (parity_baseline.tsv unchanged); `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 28 passed
   action: decided
 - n: 19
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:01:03Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal in _macro_parts and _parse_body (Spec 0102 row 1) and imports nothing new beyond bloomery.spec.common; no engine driver, cloud SDK or Spark session enters src/bloomery.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided
+- n: 20
   decision: 5
   grade: LOCKED
   kind: resolved

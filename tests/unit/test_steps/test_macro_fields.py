@@ -473,6 +473,24 @@ def test_a_macro_body_sqlglot_cannot_convert_is_a_step_error() -> None:
     assert "extract_domain@1" in str(excinfo.value)
 
 
+def test_a_macro_body_sqlglot_cannot_read_back_is_a_step_error() -> None:
+    """S-0102/D-1: the body parses, but is spliced into the column as the text
+    SQLGlot writes for it, `... OVER w OVER (...)`, which does not parse. That
+    was a raw `ParseError` out of the IR build (#438)."""
+    with pytest.raises(StepError, match="writes back as text it cannot parse") as excinfo:
+        build(CALL, registry(body="SPLIT_PART(:email, '@', 2) OVER (w) OVER (PARTITION BY x)"))
+    assert "extract_domain@1" in str(excinfo.value)
+
+
+def test_a_macro_body_written_back_as_nothing_is_a_step_error() -> None:
+    """`WHILE*2` parses bare as an empty `WhileBlock` and as a `Mul` into a
+    `Condition`, so the statement check here admitted it and it spliced as
+    nothing. Its written text is empty, which read-back refuses (S-0102/D-1)."""
+    with pytest.raises(StepError, match="writes back as text it cannot parse: \\.") as excinfo:
+        build(CALL, registry(body="WHILE*2"))
+    assert "extract_domain@1" in str(excinfo.value)
+
+
 def test_a_multi_statement_macro_body_is_refused() -> None:
     """The body is spliced, not executed, so a trailing statement lands inside
     the cast the column is wrapped in — `CAST(SPLIT_PART(email, '@', 2); DROP

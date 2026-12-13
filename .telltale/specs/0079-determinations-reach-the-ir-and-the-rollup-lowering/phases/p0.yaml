@@ -18,3 +18,14 @@ entries:
 - n: 2
   at: "2026-12-12T22:27:54Z"
   audit: "2 LOCKED rows: 2 hold, 0 not built, 0 superseded, 0 contradict"
+- n: 3
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:53Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal for a registered macro body in _macro_parts (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided
