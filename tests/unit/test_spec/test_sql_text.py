@@ -229,6 +229,7 @@ def test_an_expression_sqlglot_cannot_read_back_is_refused_at_load(
         documents()  # type: ignore[operator]
     assert excinfo.value.source_path == address
     assert "OVER w OVER (PARTITION BY amount)" in str(excinfo.value)
+    assert "Fix: write the expression another way" in str(excinfo.value)
 
 
 def test_a_named_window_alone_reads_back_and_loads() -> None:

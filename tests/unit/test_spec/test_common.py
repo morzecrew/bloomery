@@ -265,20 +265,40 @@ def test_a_quality_expression_past_the_depth_cap_is_refused_at_load() -> None:
         load_project({"entity_model": entity_model(deep)})
 
 
-def test_a_quality_expression_sqlglot_cannot_read_back_is_refused_at_load() -> None:
-    """S-0102/D-1 reaches `DepthCappedSql` too. The quality guardrail reads
-    the written text, not the authored one, so this rule compiled and wrote
-    `SUM(1) OVER w OVER (PARTITION BY 1) > 0` into the reject model (#438)."""
-    from bloomery import load_project  # noqa: PLC0415
-
-    document = (
+def _quality_rule(expr: str) -> str:
+    return (
         "spec_version: 1\nentities:\n  e:\n    grain: one e\n    key: [id]\n"
         "    fields:\n      id: {type: string}\n      amount: {type: int}\n"
         "    quality:\n      - {rule: expression, name: positive,\n"
-        '         expr: "SUM(1) OVER (w) OVER (PARTITION BY 1) > 0", on_fail: flag}\n'
+        f'         expr: "{expr}", on_fail: flag}}\n'
     )
-    with pytest.raises(SpecParseError, match="writes it back as SUM\\(1\\) OVER w OVER"):
-        load_project({"entity_model": document})
+
+
+@pytest.mark.parametrize(
+    ("expr", "written"),
+    [
+        # The #438 shape. The quality guardrail reads the written text, not the
+        # authored one, so this rule compiled and wrote it into the reject model.
+        ("SUM(1) OVER (w) OVER (PARTITION BY 1) > 0", "SUM(1) OVER w OVER (PARTITION BY 1) > 0"),
+        # Parses bare as an empty `WhileBlock`, written back as nothing. Passed
+        # on to the quality guardrail before; refused here now, since no stage
+        # after this one parses the authored text.
+        ("WHILE*2", ""),
+    ],
+    ids=["window-over-a-named-window", "while-block"],
+)
+def test_a_quality_expression_sqlglot_cannot_read_back_is_refused_at_load(
+    expr: str, written: str
+) -> None:
+    """S-0102/D-1 reaches `DepthCappedSql` too, so a quality rule's `expr` is
+    refused for more than its depth (S-0088/D-3), at its authored address."""
+    from bloomery import load_project  # noqa: PLC0415
+
+    with pytest.raises(SpecParseError) as excinfo:
+        load_project({"entity_model": _quality_rule(expr)})
+    assert excinfo.value.source_path == "entity_model: entities.e.quality[0].expression.expr"
+    assert f"writes it back as {written}, which it cannot parse" in str(excinfo.value)
+    assert "Fix: write the expression another way" in str(excinfo.value)
 
 
 def test_a_quality_expression_the_parser_cannot_convert_is_passed_on() -> None:

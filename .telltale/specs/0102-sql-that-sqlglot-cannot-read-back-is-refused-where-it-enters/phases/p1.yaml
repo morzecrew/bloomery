@@ -34,3 +34,52 @@ entries:
   action: departed
   proposal: |-
     Note it in row 1's consequence; the macro door's message for it is the read-back one, not a statement message, which is acceptable since no author writes WHILE*2 on purpose.
+- n: 4
+  decision: 1
+  grade: ASSUMED
+  class: discovery
+  at: "2026-12-13T13:10:18Z"
+  attempt: 1
+  claim: |-
+    Read-back at _within_sql_depth narrows Spec 0088 row 3 for a quality rule's expr: it was judged on depth alone at load and every other text passed on to the quality guardrail, and WHILE*2, which parses and is written back as nothing, is now refused at load instead.
+  evidence: |-
+    `uv run pytest tests/unit/test_spec/test_common.py -q -k while-block` -> 1 passed (SpecParseError at entity_model: entities.e.quality[0].expression.expr); the same document loads on origin/main
+  action: departed
+  proposal: |-
+    Row 1's consequence names the narrowing: a quality expr is refused at load for depth and for read-back, and every other judgement stays the quality guardrail's.
+- n: 5
+  decision: 2
+  grade: ASSUMED
+  class: spec-gap
+  at: "2026-12-13T13:10:18Z"
+  attempt: 1
+  claim: |-
+    The seed is 136 bytes, byte-identical to run 47841510092's parse_doors-crash-fda08268 artifact; row 2 and design sections 2 and 5.2 say 137.
+  evidence: |-
+    `wc -c fuzz/fuzz_parse_doors_seed_corpus/window-over-a-named-window` -> 136
+  action: departed
+  proposal: Amend row 2 and the design to 136 bytes.
+- n: 6
+  decision: 2
+  grade: ASSUMED
+  class: spec-gap
+  at: "2026-12-13T13:10:18Z"
+  attempt: 1
+  claim: |-
+    Design sections 6 and 10 make just fuzz-repro an acceptance command and a test, which Spec 0008 row 9 forbids: acceptance runs the phase's test files, and the replay is a step the executor performs and logs. It was performed: the seed replays to a refusal at _parse_body and exits clean.
+  evidence: |-
+    `just fuzz-repro parse_doors fuzz/fuzz_parse_doors_seed_corpus/window-over-a-named-window` -> exit 0, 'Executed fuzz/fuzz_parse_doors_seed_corpus/window-over-a-named-window in 22 ms'
+  action: departed
+  proposal: |-
+    Drop the replay from sections 6 and 10's acceptance; name it as the logged step Spec 0008 row 9 makes it.
+- n: 7
+  decision: 1
+  grade: ASSUMED
+  class: spec-gap
+  at: "2026-12-13T13:10:18Z"
+  attempt: 1
+  claim: |-
+    Every read-back message cuts the written text at 120 characters, as the other parse messages at these doors cut SQLGlot's text; design section 5.1 shows the text whole.
+  evidence: src/bloomery/spec/common.py:234
+  action: departed
+  proposal: Section 5.1 says the text is cut at 120 characters.
