@@ -1,6 +1,6 @@
 # Spec 0100 — Point-in-time planner requests
 
-- **Status:** 📝 Draft
+- **Status:** 🚧 In progress — phase 1 (planner semantics on DuckDB) built; phase 2 (CLI, engines, docs) next
 - **Scope:** A `MetricRequest` may name one instant, `valid_at`. Every dimension value the
   request reads through an `scd: type2` hop then comes from the version valid at that
   instant, rather than from the version the mart chose at build time. The planner answers

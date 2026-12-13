@@ -41,16 +41,37 @@ decisions:
   text: |-
     A request with `valid_at` is refused, each with a `Fix:` naming the edit, when: a requested metric's own `filter:` or expression reads a column flattened through a type2 hop; a requested date role buckets a column whose `via` is a type2 hop; the serving mart's base is a type2 entity; the request is served by more than one mart; or an `any_of` filter clause mixes a dimension read at the instant with one read from the mart.
 - id: 8
-  grade: OPEN
-  text: "Which error class each `valid_at` refusal in row 7 raises."
-  options:
-  - |-
-    UnreachableAtGrain for all five: one class to catch, as S-0055/D-8's declines are
-  - |-
-    InvalidRequest for the request-shape refusals (date role, several marts, any_of), UnreachableAtGrain for the metric and mart ones
-  - "a new UnreachableAtGrain subclass: a new public name"
-  lean: |-
-    UnreachableAtGrain for all five: one class to catch, as S-0055/D-8's declines are
+  grade: ASSUMED
+  text: |-
+    Every `valid_at` refusal in row 7, and the non-additive metric of row 6, raises `UnreachableAtGrain` with a `Fix:`; a missing `built_by` (row 5) and a `valid_at` that is not a date (row 1) raise `InvalidRequest`.
+  history:
+  - at: "2026-12-13T00:01:51Z"
+    field: text
+    was: "Which error class each `valid_at` refusal in row 7 raises."
+    why: |-
+      Phase 1 built it: each refusal names a grain the instant cannot reach, which is what UnreachableAtGrain means; none is a malformed request
+    from: p1#14
+  - at: "2026-12-13T00:01:58Z"
+    field: grade
+    was: OPEN
+    why: |-
+      Decided in phase 1 (p1#14) with the lean; ASSUMED so the owner can still flip it
+  - at: "2026-12-13T00:01:58Z"
+    field: options
+    was:
+    - |-
+      UnreachableAtGrain for all five: one class to catch, as S-0055/D-8's declines are
+    - |-
+      InvalidRequest for the request-shape refusals (date role, several marts, any_of), UnreachableAtGrain for the metric and mart ones
+    - "a new UnreachableAtGrain subclass: a new public name"
+    why: |-
+      Decided in phase 1 (p1#14) with the lean; ASSUMED so the owner can still flip it
+  - at: "2026-12-13T00:01:58Z"
+    field: lean
+    was: |-
+      UnreachableAtGrain for all five: one class to catch, as S-0055/D-8's declines are
+    why: |-
+      Decided in phase 1 (p1#14) with the lean; ASSUMED so the owner can still flip it
 - id: 9
   grade: ASSUMED
   text: |-

@@ -53,7 +53,7 @@ from typing import TYPE_CHECKING, Final
 from bloomery.errors import PlannerError
 from bloomery.ir import Additivity
 from bloomery.planner import explain
-from bloomery.semantic import Proof, Provenance, SemanticFact, SemanticJudgement
+from bloomery.semantic import BASIS_RULES, Proof, Provenance, SemanticFact, SemanticJudgement
 from bloomery.semantic.plan import (
     Aggregate,
     Compute,
@@ -63,6 +63,7 @@ from bloomery.semantic.plan import (
     Offset,
     PlanNode,
     Project,
+    ReadVersions,
     Reduce,
     Scan,
     SemanticPlan,
@@ -81,6 +82,7 @@ if TYPE_CHECKING:
 __all__ = [
     "build",
     "compose",
+    "instant",
 ]
 
 
@@ -932,5 +934,141 @@ def compose(
             # single-mart plan follows, and the order the composed SELECT
             # projects (S-0055/D-9).
             Project(columns=(*keys, *measures)),
+        )
+    )
+
+
+# ....................... #
+
+
+def _read_at_instant(
+    entity: str, relationship: str, cardinality: str, keys: tuple[str, ...], at: str
+) -> Proof:
+    """R022: the branch keeps its rows when the versions valid at ``at`` are
+    left-joined to it (S-0100/D-9).
+
+    Three things make it true, and the proof names each: the branch is unique
+    at the key because its own aggregate grouped by it (``DERIVED``); the
+    entity holds one version per key at an instant, which is R004 read at
+    ``at`` rather than at a fact's own date (``DECLARED``, like every as-of
+    dependency); and the hop is one the mart could flatten at all, a declared
+    ``many_to_one`` or ``one_to_one``.
+    """
+
+    return Proof(
+        rule="R022",
+        conclusion=SemanticJudgement("ReadAtInstant", (("at", at), ("entity", entity))),
+        premises=(
+            Proof(
+                rule="R004",
+                conclusion=SemanticJudgement("VersionAt", (("at", at), ("entity", entity))),
+                facts=(
+                    SemanticFact(
+                        source=f"entity:{entity}",
+                        provenance=Provenance.DECLARED,
+                        statement=f"{entity} is scd: type2, one version per key valid at {at}",
+                    ),
+                ),
+            ),
+            Proof(
+                rule=BASIS_RULES[cardinality],
+                conclusion=SemanticJudgement("Relationship", (("name", relationship),)),
+                facts=(
+                    SemanticFact(
+                        source=f"relationship:{relationship}",
+                        provenance=Provenance.DECLARED,
+                        statement=f"{relationship} is {cardinality}",
+                    ),
+                ),
+            ),
+        ),
+        facts=(
+            SemanticFact(
+                source="plan:branch",
+                provenance=Provenance.DERIVED,
+                statement=f"the branch aggregate groups by {', '.join(keys)}",
+            ),
+        ),
+    )
+
+
+# ....................... #
+
+
+def _rolled_up_across_keys(mart: MartIR, measures: tuple[str, ...]) -> Proof:
+    """R013: an additive measure aggregated by the key re-aggregates over the
+    attributes read at the instant, which drop the key."""
+
+    return Proof(
+        rule="R013",
+        conclusion=SemanticJudgement("MartRollup", (("mart", mart.name), ("over", "valid_at"))),
+        premises=(_served_at_grain(mart.name, mart.grain, measures),),
+        facts=tuple(
+            SemanticFact(
+                source=f"metric:{measure}",
+                provenance=Provenance.DECLARED,
+                statement=f"{measure} is additive, so it re-aggregates across keys",
+            )
+            for measure in measures
+        ),
+    )
+
+
+# ....................... #
+
+
+def instant(
+    branch: SemanticPlan,
+    *,
+    mart: MartIR,
+    at: str,
+    reads: Sequence[tuple[str, str, str, tuple[str, ...], tuple[str, ...]]],
+    predicates: tuple[str, ...],
+    dimensions: tuple[str, ...],
+    requested: tuple[str, ...],
+    metrics: Mapping[str, MetricIR],
+) -> SemanticPlan:
+    """A point-in-time plan (S-0100/D-9): the branch up to its aggregate, each
+    root's versions read at the instant, the re-read filters, the rollup to
+    the requested dimensions, and the metrics computed above it.
+
+    ``reads`` is one ``(entity, relationship, cardinality, keys, attributes)``
+    per root. ``branch`` ends in its own ``Project``, which this replaces.
+    """
+
+    aggregated = tuple(node.measures for node in branch.nodes if isinstance(node, Aggregate))[-1]
+    _stored, computed = _partition(requested, mart, metrics)
+    outputs = computed[0] if computed is not None else ()
+
+    return SemanticPlan(
+        (
+            *branch.nodes[:-1],
+            *(
+                ReadVersions(
+                    entity=entity,
+                    at=at,
+                    keys=keys,
+                    attributes=attributes,
+                    proof=_read_at_instant(entity, relationship, cardinality, keys, at),
+                )
+                for entity, relationship, cardinality, keys, attributes in reads
+            ),
+            *((Filter(predicates=predicates),) if predicates else ()),
+            Aggregate(
+                input_grain=mart.grain,
+                output_grain=mart.grain,
+                measures=aggregated,
+                dimensions=dimensions,
+                proof=_rolled_up_across_keys(mart, aggregated),
+            ),
+            *(
+                Compute(
+                    outputs=(output,),
+                    inputs=tuple(_inputs_of(metrics[output[0]]) or ()),
+                    proof=_computed_after_aggregate([output[0]], over=f"{mart.name} at {at}"),
+                )
+                for output in outputs
+            ),
+            Project(columns=(*dimensions, *requested)),
         )
     )

@@ -19,6 +19,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   gate is `bloomery resolve specs/ --format json | jq -e '[.exposures[] | select(.state != "ready")] == []'`.
   New public names: `ExposureReadiness`, `Readiness`. (#439)
 
+- **A planner request can read history at one instant.** `MetricRequest(valid_at=...)`
+  groups and filters every `scd: type2` dimension by the version valid at that date or
+  time, instead of the version the mart filed each fact under. Revenue moves between
+  groups and never changes in total: a key with no version yet keeps its rows under a
+  NULL group. The planner must be told which target built the warehouse,
+  `MetricFlowPlanner(..., built_by=Target.SQLMESH)` or `Target.DBT`, because the history
+  lives in a different relation on each. A metric that does not re-sum across keys
+  (a distinct count, a semi-additive or cumulative measure) is refused, and so is a
+  request served by more than one mart. A request that reads no historical dimension is
+  answered as without `valid_at`, with a warning. (S-0100)
+
 ## [0.13.0] - 2026-11-23
 
 ### Added

@@ -1,0 +1,36 @@
+# telltale: the audit log of spec 0075: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 75
+phase: 0
+entries:
+- n: 1
+  decision: 10
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:42Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 2
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:42Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 3
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:42Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided

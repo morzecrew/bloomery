@@ -1,0 +1,56 @@
+# telltale: the audit log of spec 0070: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 70
+phase: 0
+entries:
+- n: 1
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:41Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 2
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:41Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 3
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:41Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 4
+  decision: 7
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:41Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 5
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:41Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided

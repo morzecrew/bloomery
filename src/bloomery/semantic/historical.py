@@ -66,13 +66,23 @@ class AsOfState(StrEnum):
     ANCHOR_UNKNOWN = "anchor_unknown"
     #: The anchor names a column that does not order against an interval.
     ANCHOR_NOT_TEMPORAL = "anchor_not_temporal"
+    #: Target is ``type2`` and the request reads it at one instant it names
+    #: (S-0100/D-9): one version per key, whatever the mart's own anchor.
+    #: Admitted on the ``AS_OF`` basis like :attr:`QUALIFIED`, and produced
+    #: only when the caller passes ``instant=True``.
+    INSTANT = "instant"
 
 
 # ....................... #
 
 
 def qualify_as_of(
-    *, reading: EntityIR, target: EntityIR, as_of: str | None, current: bool = False
+    *,
+    reading: EntityIR,
+    target: EntityIR,
+    as_of: str | None,
+    current: bool = False,
+    instant: bool = False,
 ) -> AsOfState:
     """Classify a join from ``reading`` onto ``target`` under ``as_of``.
 
@@ -86,6 +96,11 @@ def qualify_as_of(
     anchor beside it is a pairing the mart guard refuses before asking here.
     """
     historical = target.scd is SCDKind.TYPE2
+
+    # The request's instant replaces the mart's reading of the hop, so it is
+    # asked first: the anchor and `current` describe a reading it overrides.
+    if instant and historical:
+        return AsOfState.INSTANT
 
     if as_of is None:
         return AsOfState.UNANCHORED if historical and not current else AsOfState.CURRENT

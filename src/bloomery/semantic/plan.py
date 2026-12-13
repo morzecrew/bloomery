@@ -60,6 +60,7 @@ __all__ = [
     "Offset",
     "PlanNode",
     "Project",
+    "ReadVersions",
     "Reduce",
     "Scan",
     "SemanticPlan",
@@ -776,13 +777,90 @@ class JoinAggregates:
 
 # ....................... #
 
+
 #: The node vocabulary, closed. S-0054/semanticplan-ir also lists `PreservingJoin` and
 #: `ConvertUnit`; neither exists yet — the first would join *unaggregated*
 #: rows, which S-0055/D-10 keeps refused, and the second has no owner since
 #: S-0053 retired without it (S-0071/out-of-scope). :class:`Compute` is the sixth
 #: kind, :class:`Reduce` the seventh, :class:`Window` the eighth and
 #: :class:`Offset` the ninth (S-0071/compute-arithmetic-above-an-aggregate S-0071/making-the-field-non-optional).
-PlanNode = Scan | Filter | Aggregate | Project | JoinAggregates | Compute | Reduce | Window | Offset
+@dataclass(frozen=True, slots=True)
+class ReadVersions:
+    """An aggregate left-joined to a historical entity read at one instant
+    (S-0100/D-9).
+
+    ``keys`` are the aggregate's columns the entity is matched on, and
+    ``attributes`` the entity's columns the join adds, both under the names
+    the plan reads them by. ``at`` is the instant, rendered.
+
+    **Never multiplies, and still carries a proof.** The aggregate beneath is
+    unique at ``keys`` and the entity holds one version per key at ``at``, so
+    each row meets at most one version, and a key that meets none keeps its
+    row with NULL attributes. R022 states it. It follows an aggregate or it is
+    invalid: joining unaggregated fact rows is what S-0100/D-4 rules out.
+    """
+
+    entity: str
+    at: str
+    keys: tuple[str, ...]
+    attributes: tuple[str, ...]
+    proof: Proof | None = None
+
+    # ....................... #
+
+    def __post_init__(self) -> None:
+        canonical = tuple(sorted(self.attributes))
+        if canonical != self.attributes:
+            object.__setattr__(self, "attributes", canonical)
+
+    # ....................... #
+
+    @property
+    def multiplies(self) -> bool:
+        return False
+
+    # ....................... #
+
+    @property
+    def claims(self) -> bool:
+        return True
+
+    # ....................... #
+
+    def document(self) -> dict[str, object]:
+        return {
+            "node": "read_versions",
+            "entity": self.entity,
+            "at": self.at,
+            "keys": list(self.keys),
+            "attributes": list(self.attributes),
+            "proof": self.proof.document() if self.proof is not None else None,
+        }
+
+    # ....................... #
+
+    def render(self) -> str:
+        return (
+            f"ReadVersions({self.entity} at {self.at} on {', '.join(self.keys)}: "
+            f"{', '.join(self.attributes)})"
+        )
+
+
+# ....................... #
+
+
+PlanNode = (
+    Scan
+    | Filter
+    | Aggregate
+    | Project
+    | JoinAggregates
+    | Compute
+    | Reduce
+    | Window
+    | Offset
+    | ReadVersions
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -855,12 +933,13 @@ class SemanticPlan:
         for node in self.nodes:
             if isinstance(node, Aggregate | JoinAggregates):
                 reduced = True
-            elif isinstance(node, Compute | Window | Offset) and not reduced:
+            elif isinstance(node, Compute | Window | Offset | ReadVersions) and not reduced:
                 msg = (
                     f"{node.render()} runs before anything is aggregated, so the ordering "
                     "it is authorized for did not happen — a row-level expression or "
-                    "window aggregated afterwards is a different number, and a shifted "
-                    "read of unaggregated rows is not the measure it names "
+                    "window aggregated afterwards is a different number, a shifted "
+                    "read of unaggregated rows is not the measure it names, and versions "
+                    "joined to unaggregated fact rows are the join S-0100/D-4 rules out "
                     "(S-0071/compute-arithmetic-above-an-aggregate, S-0071/window-accumulation-across-rows-at-query-time, S-0071/making-the-field-non-optional)"
                 )
                 raise ValueError(msg)

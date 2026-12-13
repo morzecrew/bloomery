@@ -347,6 +347,36 @@ class OrderSpec:
 # ....................... #
 
 
+def _instant(value: object) -> datetime:
+    """``valid_at`` as a naive UTC wall clock (S-0100/D-1).
+
+    One form, so two spellings of one instant are one request: the SQL, its
+    fingerprint and every comparison see the same value.
+    """
+
+    if isinstance(value, datetime):
+        if value.tzinfo is None:
+            return value
+        offset = value.utcoffset()
+        return (
+            (value - offset).replace(tzinfo=None)
+            if offset is not None
+            else value.replace(tzinfo=None)
+        )
+
+    if isinstance(value, date):
+        return datetime(value.year, value.month, value.day)
+
+    msg = (
+        f"valid_at must be a date or a datetime, got {value!r}: bloomery reads no clock, "
+        "so the instant is part of the request (S-0100/D-1). Fix: pass a date or a datetime"
+    )
+    raise InvalidRequest(msg)
+
+
+# ....................... #
+
+
 @dataclass(frozen=True, slots=True)
 class MetricRequest:
     """A complete metric request (S-0028/D-2): what the Query Agent emits.
@@ -355,6 +385,12 @@ class MetricRequest:
     ``time_grain`` applies to every date-role dimension in the request
     (S-0028/D-6 consumer side): requesting ``ordered_day`` with
     ``time_grain=MONTH`` groups by the ``ordered_month`` bucket.
+
+    ``valid_at`` reads every ``scd: type2`` dimension the request touches as
+    it stood at that instant rather than at each fact's own anchor
+    (S-0100/D-1, D-3). Normalized on construction to a naive UTC wall clock:
+    a zoned ``datetime`` is converted, a naive one is read as UTC, and a
+    ``date`` is midnight UTC that day.
     """
 
     metrics: tuple[str, ...]
@@ -363,6 +399,7 @@ class MetricRequest:
     time_grain: TimeGrain | None = None
     order_by: tuple[OrderSpec, ...] = ()
     limit: int | None = None
+    valid_at: date | datetime | None = None
 
     # ....................... #
 
@@ -380,6 +417,9 @@ class MetricRequest:
 
         if self.limit is not None and self.limit < 1:
             raise InvalidRequest(f"limit must be >= 1, got {self.limit}")
+
+        if self.valid_at is not None:
+            object.__setattr__(self, "valid_at", _instant(self.valid_at))
 
         allowed = set(self.metrics) | set(self.dimensions)
 

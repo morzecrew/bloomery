@@ -34,6 +34,7 @@ from bloomery.semantic import (
     PlanNode,
     Compute,
     Offset,
+    ReadVersions,
     Reduce,
     Window,
     Filter,
@@ -983,6 +984,9 @@ def _bare(kind: str) -> object:
             reads=(("revenue_yoy", "prior", "revenue", "1 year earlier"),), over="sold_day"
         ),
         "Project": Project(columns=()),
+        "ReadVersions": ReadVersions(
+            entity="customer", at="2024-06-01T00:00:00", keys=("customer_id",), attributes=()
+        ),
         "Reduce": Reduce(
             output_grain="order", over="as_of_day", rule="last", measures=("stock",)
         ),
@@ -1032,6 +1036,7 @@ _CLAIMS: Final = {
     "JoinAggregates": True,
     "Offset": True,
     "Project": False,
+    "ReadVersions": True,
     "Reduce": True,
     "Scan": False,
     "Window": True,

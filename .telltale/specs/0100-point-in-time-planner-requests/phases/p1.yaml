@@ -1,0 +1,213 @@
+# telltale: the log of phase 1 of spec 0100: each departure, choice and close-out, in order.
+# Written only by the telltale command (telltale log plan|add|note, from the Claude Code plugin
+# github.com/morzecrew/telltale); never edit this file by hand.
+spec: 100
+phase: 1
+entries:
+- n: 1
+  at: "2026-12-12T23:15:25Z"
+  plan: |-
+    Phase 1 plan (semantics on DuckDB). Files, one line each, with the row that governs:
+    - planner/request.py: MetricRequest.valid_at appended last; __post_init__ refuses a non-date/datetime (bool included) and normalizes to a naive UTC datetime (D-1).
+    - planner/metricflow_planner.py: MetricFlowPlanner(built_by: Target | None = None) (D-5); plan() takes the instant path only when valid_at is set, so valid_at=None runs today's code byte for byte (D-2); a request reading no type2 dimension is answered as without it plus the D-12 warning.
+    - planner/instant.py (new): affected-hop detection over mart.joins (a type2 join, and later joins whose from-side columns it produced); refusals 2-7 in order (D-6, D-7, D-8 lean UnreachableAtGrain); the branch request (unaffected dimensions + from-side keys, unaffected filters, the policy, no order/limit/valid_at); the versions CTE through emit.lower.predicates.as_of_conditions, continuing along the mart's own join chain; LEFT JOIN on the key and re-aggregation (SUM for additive, ratios from summed operands, computed metrics after inputs), order_by and limit last (D-3, D-4).
+    - planner/filters.py: _predicate takes the column reference as a parameter, so an affected filter renders against the version CTE with the same typed literals and binds (D-11).
+    - semantic/historical.py: AsOfState.INSTANT (D-9).
+    - semantic/proof.py: R022 appended to RULES (D-9).
+    - semantic/plan.py: ReadVersions node, claims, checked by SemanticPlan.check (D-9).
+    - planner/semantic_plan.py: the instant plan, branch Aggregate -> ReadVersions -> re-aggregate, R020/R011/R012/R014 (D-9).
+    - planner/explain.py: Explanation.valid_at appended last, one rendered line when set (D-10).
+    - tests: unit (request, warning, binds shape, AsOfState/R022/check), golden refusal messages, execution tests/execution/test_planner_valid_at.py on scd2_as_of with a sabotage case (D-3, D-4).
+    Decisions the spec leaves open: the instant's stored form (naive UTC datetime) and its literal (TIMESTAMP, built as a sqlglot node); a key NULL in the branch matches no version and keeps its rows in the NULL group; with built_by unset, the refusal fires only when the request reads a type2 hop, after the no-type2 check.
+- n: 2
+  decision: 1
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-12T23:41:30Z"
+  attempt: 1
+  claim: |-
+    MetricRequest.valid_at is appended last and normalized to a naive UTC wall clock; anything else is refused with the row's message
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k valid_at_is` 6 passed
+  action: decided
+- n: 3
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:41:30Z"
+  attempt: 1
+  claim: |-
+    plan() routes to _instant only when valid_at is set; the old body is unchanged and the parity baseline is untouched
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k without_valid_at` 1 passed; `git diff --stat origin/main -- tests/unit/test_planner/parity_baseline.tsv` empty
+  action: decided
+- n: 4
+  decision: 3
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-12T23:41:31Z"
+  attempt: 1
+  claim: |-
+    type2 hops and hops reached through them are re-read at the instant with as_of_conditions; the boundary goes to the newer version and a key with no version keeps its rows under NULL
+  evidence: "`uv run pytest tests/execution/test_planner_valid_at.py -q` 10 passed"
+  action: decided
+- n: 5
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:41:31Z"
+  attempt: 1
+  claim: |-
+    The branch is aggregated by MetricFlow to the hop's from-side key before the LEFT JOIN to the versions; ReadVersions is refused by SemanticPlan.check before an aggregate
+  evidence: |-
+    `uv run pytest tests/execution/test_planner_valid_at.py -q -k total_never` 2 passed; `uv run pytest tests/unit/test_semantic/test_plan.py -q -k claim` passed
+  action: decided
+- n: 6
+  decision: 5
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-12T23:41:31Z"
+  attempt: 1
+  claim: |-
+    MetricFlowPlanner(built_by=...) picks silver.<entity> for SQLMesh and <silver_ns>.<entity>_snapshot for dbt; unset with a type2 read raises InvalidRequest naming built_by
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k 'target or built_by'` 3 passed
+  action: decided
+- n: 7
+  decision: 6
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-12T23:41:31Z"
+  attempt: 1
+  claim: |-
+    A metric whose projection is missing or has a non-additive or cumulative component raises UnreachableAtGrain naming its kind
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k distinct-count` 1 passed
+  action: decided
+- n: 8
+  decision: 7
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-12T23:41:31Z"
+  attempt: 1
+  claim: |-
+    All five refusals are built: metric filter or expression, date role on the hop (reachable with a to_utc mapping), historical base, several marts, mixed any_of
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k 'refused'` 7 passed
+  action: decided
+- n: 9
+  decision: 9
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-12T23:41:31Z"
+  attempt: 1
+  claim: |-
+    AsOfState.INSTANT, R022, and ReadVersions with a closed R022 proof resting on R004, R002/R003 and the branch aggregate; flatten raises on INSTANT instead of borrowing a message
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k proof` 1 passed; `uv run pytest tests/unit/test_semantic/test_closure.py -q` 55 passed
+  action: decided
+- n: 10
+  decision: 10
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-12T23:41:31Z"
+  attempt: 1
+  claim: |-
+    Explanation.valid_at is appended last and render() adds one line only when set
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k proof` 1 passed
+  action: decided
+- n: 11
+  decision: 11
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-12T23:41:31Z"
+  attempt: 1
+  claim: |-
+    The instant binds under a paramstyle (shape equal, fingerprint differs) and is a CAST literal built as a sqlglot node inline; re-read filters render through the same _clause with a column reference and no Jinja brace escaping
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k bound` 1 passed; `uv run pytest tests/execution/test_planner_valid_at.py -q -k bound` 1 passed
+  action: decided
+- n: 12
+  decision: 12
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-12T23:41:31Z"
+  attempt: 1
+  claim: |-
+    A request reading no type2 dimension returns the plain plan plus the row's warning
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k ignored` 1 passed
+  action: decided
+- n: 13
+  decision: 13
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-12T23:41:31Z"
+  attempt: 1
+  claim: |-
+    The row policy reaches the branch through _branch, so it restricts at the mart's reading
+  evidence: |-
+    `uv run pytest tests/execution/test_planner_valid_at.py -q -k row_policy` 1 passed
+  action: decided
+- n: 14
+  decision: 8
+  grade: OPEN
+  class: spec-gap
+  at: "2026-12-12T23:41:37Z"
+  attempt: 1
+  claim: |-
+    Every row-7 refusal raises UnreachableAtGrain; a missing built_by raises InvalidRequest
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k refused` 7 passed
+  action: decided
+  proposal: grade row 8 with the lean
+  options:
+  - |-
+    UnreachableAtGrain for all of row 7: the request names a grain the instant cannot reach, which is what the class means
+  - "InvalidRequest: reads as a malformed request, which none of them is"
+  lean: UnreachableAtGrain
+- n: 15
+  at: "2026-12-12T23:41:41Z"
+  note: |-
+    Two things the plan did not say. A component rolls up under its own aggregation, not always SUM: count and sum under SUM, min under MIN, max under MAX, the additivity guardrail's allowlist. And a request over two marts that both flatten one scd: type2 entity fails inside MetricFlow before the instant is considered (an InvalidQueryException that escapes untranslated from _branch on the composed path, with or without valid_at), so the several-marts refusal is tested on instant.admitted directly. That escape is a pre-existing composed-path issue, left for its own fix.
+- n: 16
+  decision: 7
+  grade: ASSUMED
+  class: drift
+  kind: departed
+  at: "2026-12-12T23:56:02Z"
+  attempt: 1
+  claim: |-
+    p1#8 built the refusals in the wrong order (historical base and several marts first) and missed a filter or metric restriction on a date bucketed through a type2 hop, which was answered at the mart's reading, or waved through with the D-12 warning when nothing was grouped. admitted() now treats such a bucket as a read wherever it appears and refuses in S-0100 section 5.4's order
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k 'bucketed or spec_orders'` 4 passed
+  action: departed
+- n: 17
+  decision: 5
+  grade: ASSUMED
+  class: drift
+  kind: departed
+  at: "2026-12-12T23:56:02Z"
+  attempt: 1
+  claim: |-
+    dbt keeps only a type2 entity in a snapshot; p1#6 appended _snapshot to every hop's relation, so a type1 hop chained after a type2 one named silver.region_snapshot, which dbt never builds
+  evidence: |-
+    `uv run pytest tests/execution/test_planner_valid_at_chain.py -q` 5 passed
+  action: departed
+- n: 18
+  decision: 10
+  grade: ASSUMED
+  class: discovery
+  kind: departed
+  at: "2026-12-12T23:56:02Z"
+  attempt: 1
+  claim: |-
+    The statement projected each dimension under its name and kept dimension and metric aliases in one dict, so a metric named like a requested dimension overwrote it and the dimension read the metric. Dimensions now keep the plain plan's entity-qualified sql_alias, so QueryPlan.columns equal the plain plan's exactly
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k sharing` 1 passed
+  action: departed
+- n: 19
+  at: "2026-12-12T23:56:02Z"
+  review: |-
+    Independent review of the phase diff found four defects, all fixed with regression tests: same-name metric and dimension (p1#18), dbt snapshot on a type1 chained hop (p1#17), a date bucket through a type2 hop filtered or restricted without refusal, and the refusal order against section 5.4 (p1#16). Its note that AsOfState.INSTANT was never produced is answered too: instant.reading classifies hops through qualify_as_of(instant=True). Chained type1 and type2 hops, NULL keys, binds under three paramstyles and rollups were checked correct; the chained cases now have execution tests. Trino timestamp precision for the inline instant is phase 2.
