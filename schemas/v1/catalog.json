@@ -624,7 +624,7 @@
     },
     "RatioSpec": {
       "additionalProperties": false,
-      "description": "Additive decomposition of a non-additive metric (S-0019/D-9, S-0028/D-5).",
+      "description": "Additive decomposition of a ratio metric (S-0019/D-9, S-0028/D-5, S-0053/D-2).",
       "properties": {
         "denominator": {
           "title": "Denominator",
