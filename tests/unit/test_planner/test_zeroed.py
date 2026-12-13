@@ -9,6 +9,7 @@ comments, its count lowering — reaches the splice as well.
 
 from __future__ import annotations
 
+import dataclasses
 import datetime
 
 import pytest
@@ -156,10 +157,16 @@ _CUMULATIVE_COUNT = variant_ir(
     marts=("measures: [", "measures: [sale_count_mtd, "),
 )
 
-#: A ratio that also writes `agg: count`, which no admission stage refuses and
-#: the emitter ignores: it emits no measure, so its NULL must stay NULL.
-_RATIO_WITH_AGG = variant_ir(
-    "non_additive_aov", metrics=("    additivity: ratio\n", "    additivity: ratio\n    agg: count\n")
+#: A ratio carrying `agg: count`: it emits no measure, so its NULL must stay
+#: NULL. The shape guardrail refuses this declaration since S-0053/D-13 (#449),
+#: so the IR is edited past it rather than built from a spec; the planner's
+#: exclusion stays as defense for an IR assembled some other way.
+_RATIO_WITH_AGG = dataclasses.replace(
+    _AOV := fixture_ir("non_additive_aov"),
+    metrics=tuple(
+        dataclasses.replace(metric, agg="count") if metric.name == "average_order_value" else metric
+        for metric in _AOV.metrics
+    ),
 )
 
 REAL = {

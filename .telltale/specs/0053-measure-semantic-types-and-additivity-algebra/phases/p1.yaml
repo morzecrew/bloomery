@@ -32,3 +32,14 @@ entries:
   action: departed
   proposal: |-
     Add to row 13: not for a derived: metric, which the derived: refusal covers.
+- n: 4
+  decision: 13
+  grade: ASSUMED
+  class: discovery
+  at: "2026-12-13T13:12:27Z"
+  attempt: 1
+  claim: |-
+    tests/unit/test_planner/test_zeroed.py built a ratio declaring agg: count through variant_ir to pin #448's planner exclusion of COMPUTED metrics; build_project_ir now refuses that spec. The case edits the fixture's IR past the guardrail with dataclasses.replace instead, so the planner's exclusion stays pinned as defense for an IR assembled another way.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_zeroed.py -q -k declaring` -> 3 passed; 3 failed with the COMPUTED clause removed from _counted
+  action: departed
