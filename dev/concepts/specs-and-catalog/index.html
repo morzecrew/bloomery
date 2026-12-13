@@ -2287,7 +2287,7 @@ may ever be aggregated or stored:</p>
 <tr>
 <td><code>non_additive</code></td>
 <td>Never summable, and not a ratio</td>
-<td>a <code>derived:</code> expression, or an <code>expr</code> over additive dependencies</td>
+<td>a <code>derived:</code> expression over other metrics</td>
 </tr>
 <tr>
 <td><code>distinct_count</code></td>
@@ -2304,9 +2304,10 @@ may ever be aggregated or stored:</p>
 </code></pre></div>
 <p>Additivity is not documentation — it is enforced. A <code>ratio</code> or <code>non_additive</code> metric may
 never be materialized as a stored number, only recomputed from its components at query
-time; a <code>non_additive</code> metric declared without a <code>RatioSpec</code> (or equivalent additive
-decomposition) is refused outright, because with nothing to recompute from it could only
-ever be answered by storing it. The two halves of a ratio are one declaration and are
+time; a <code>non_additive</code> metric declared without a <code>derived:</code> block is refused outright,
+because with nothing to recompute from it could only ever be answered by storing it. An
+<code>expr:</code> does not count: it aggregates columns, not the metrics the value is recomputed
+from. The two halves of a ratio are one declaration and are
 checked as one: <code>ratio:</code> under any other additivity, and <code>additivity: ratio</code> with no
 <code>ratio:</code> block, are both refused — a ratio kept as a materialized quotient is what
 <code>SUM(num)/SUM(den)</code> and <code>AVG(ratio)</code> disagreeing about is. The <em>policy</em> — what may be stored, what may be summed —

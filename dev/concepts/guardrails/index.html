@@ -2244,10 +2244,11 @@ error exists.</p>
   either the column or the metric; this metric is recomputed at query time
 </code></pre></div>
 <ul>
-<li>A <code>non_additive</code> metric declared without a <code>RatioSpec</code> (or equivalent additive
-  decomposition) is <code>NonAdditiveWithoutComponents</code>: with nothing additive to recompute
-  from, the metric could only ever be answered by storing it — which the first rule
-  forbids.</li>
+<li>A <code>non_additive</code> metric declared without a <code>derived:</code> block is
+  <code>NonAdditiveWithoutComponents</code>: with nothing additive to recompute from, the metric
+  could only ever be answered by storing it — which the first rule forbids. An <code>expr:</code>
+  does not count, since it aggregates columns rather than the metrics it depends on; a
+  quotient is <code>additivity: ratio</code> instead.</li>
 <li>A ratio's two halves are one declaration. A <code>ratio:</code> block under any additivity but
   <code>ratio</code>, and <code>additivity: ratio</code> with no <code>ratio:</code> block, are both <code>InvalidMetricShape</code>:
   the first stores the quotient the class exists to keep unstored, and the second names
