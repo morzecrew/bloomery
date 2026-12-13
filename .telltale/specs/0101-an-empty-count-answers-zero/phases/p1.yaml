@@ -1,0 +1,48 @@
+# telltale: the log of phase 1 of spec 0101: each departure, choice and close-out, in order.
+# Written only by the telltale command (telltale log plan|add|note, from the Claude Code plugin
+# github.com/morzecrew/telltale); never edit this file by hand.
+spec: 101
+phase: 1
+entries:
+- n: 1
+  at: "2026-12-13T02:52:07Z"
+  plan: |-
+    Files: src/bloomery/planner/metricflow_planner.py gains _zeroed(sql, dialect, aliases) and calls it before _spelled on the plain, composed and instant paths, with the sql_alias of each projected count or count_distinct column (rows 1, 3); nothing in emit/metricflow changes (row 4). Tests: unit tests of _zeroed over MetricFlow text, a CTE-headed statement, a bare column, a quoted alias and a missing alias; execution tests on DuckDB of an empty count, distinct count, sum and max on the plain, valid_at and composed paths; a derived offset over a count keeps NULL for its missing prior period (row 2). Docs: pages/docs/how-to/plan-a-metric-request.md, CHANGELOG.md. Not settled by the spec: none.
+- n: 2
+  decision: 2
+  grade: ASSUMED
+  class: discovery
+  at: "2026-12-13T03:09:47Z"
+  attempt: 1
+  claim: |-
+    The row said a group no row reaches stays absent, but MetricFlow's offset join returns months that only the prior-period input reaches: on period_over_period with sale_count and sale_count_yoy by sold_month, months after the last sale come back, and their sale_count now reads 0 where it read NULL. The planner still adds no group; MetricFlow does, and the projected count there is a count of nothing.
+  evidence: |-
+    `uv run pytest tests/execution/test_planner_empty_count.py -q -k offsets` passed, asserting no NULL count, at least one 0-count month, and a NULL derived value in each
+  action: departed
+  proposal: |-
+    Only the projected metric is coalesced: a count read as the input of a ratio or derived metric is not, so an offset's missing period stays NULL (S-0050). The planner adds no group of its own: a group appears only when a requested metric or an offset input reaches it, and there a projected count with no rows reads 0. Filling every group needs a spine to join against.
+- n: 3
+  decision: 1
+  grade: ASSUMED
+  class: spec-gap
+  at: "2026-12-13T03:09:47Z"
+  attempt: 1
+  claim: |-
+    The row named count and count_distinct and was silent on cumulative metrics; the build decides on agg alone, so a cumulative count is wrapped too, which is a count of nothing answering 0 like any other.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_zeroed.py -q -k cumulative` 3 passed: the cumulative count is the one COALESCE-wrapped projection on duckdb, postgres and trino
+  action: departed
+  proposal: |-
+    A projected `count` or `count_distinct` metric answers 0, not NULL, where it counts no rows, cumulative counts included, on the single-mart, composed and `valid_at` paths alike; `sum`, `min`, `max`, ratio and derived metrics keep NULL, as SQL aggregates do over no rows. The owner chose `count_distinct` too, for coherence (#446).
+- n: 4
+  at: "2026-12-13T03:09:47Z"
+  note: |-
+    Review finding, not a row change: S-0055/D-13 (ASSUMED, superseded by D-18) says groups missing from a branch surface as NULL measures. A count, and a distinct count, now surface as 0 there; the group still surfaces rather than being dropped, and D-18's LOCKED decision, a key domain with left joins on IS NOT DISTINCT FROM, is unchanged. tests/execution/test_planner_empty_count.py::test_a_composed_count_a_branch_has_no_row_for_answers_zero pins it. A note in Spec 0055's p0 log points here.
+- n: 5
+  at: "2026-12-13T03:10:00Z"
+  review: |-
+    8 findings: 6 fixed, 2 logged. Logged: (p1#2) MetricFlow's offset join returns groups only an offset input reaches, so row 2's 'stays absent' was wrong and its count there reads 0; (p1#3) a cumulative count is zeroed, which row 1 did not say; both proposals amend the rows after the phase. Fixed: wide-marts.md said a filtered-out composed count reads NULL; the unit tests used hand-written stand-ins for MetricFlow's text, and now also plan real statements on every path and dialect (15 cases, all failing with _zeroed disabled); the valid_at test now asserts the distinct count's refusal; _counted indexes the metric map rather than skipping a column it cannot find; the CHANGELOG records the composed distinct count's NULL becoming 0; the offset test asserts every row. Cited, not changed: S-0055/D-13's NULL measures become 0 for counts, D-18's LOCKED join shape untouched (p1#4, S-0055 p0#14).
+- n: 6
+  at: "2026-12-13T03:29:06Z"
+  note: |-
+    After review on #448: _counted read agg alone, so a ratio that also writes agg: count (no admission stage refuses it, and the emitter ignores it) had its NULL wrapped to 0. _counted now skips COMPUTED metrics, those that emit no measure, which is the property the emitter and names._measure_type already ask. tests/unit/test_planner/test_zeroed.py's ratio-declaring-a-count-agg case fails on all three dialects with the exclusion removed.

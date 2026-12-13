@@ -111,3 +111,29 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to metricflow_planner.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
+- n: 12
+  decision: 11
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T02:59:29Z"
+  attempt: 1
+  claim: |-
+    Holds: measures still partition by measure_owners; the change reads the plan's columns after partitioning and moves nothing in it
+  evidence: |-
+    `uv run pytest tests/unit tests/golden tests/execution tests/property -q -n 4` 6942 passed, 22 skipped (parity_baseline.tsv unchanged); `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 28 passed
+  action: decided
+- n: 13
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T02:59:29Z"
+  attempt: 1
+  claim: |-
+    Holds: each branch is still MetricFlow's text embedded verbatim as a CTE; only the composed outer SELECT wraps a projected count in COALESCE(..., 0) (S-0101/D-3)
+  evidence: |-
+    `uv run pytest tests/unit tests/golden tests/execution tests/property -q -n 4` 6942 passed, 22 skipped (parity_baseline.tsv unchanged); `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 28 passed
+  action: decided
+- n: 14
+  at: "2026-12-13T03:09:52Z"
+  note: |-
+    Spec 0101 (#446) refines D-13 for counts: a count or distinct count from a branch with no row for a group now surfaces as 0 rather than NULL, through COALESCE(..., 0) on the composed outer SELECT. The group still surfaces, and D-18's key domain and left joins are unchanged (Spec 0101 p1#4).

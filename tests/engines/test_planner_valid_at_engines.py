@@ -10,6 +10,9 @@ sits a microsecond before a version boundary. With a bare `TIMESTAMP` cast,
 Trino rounded it to the millisecond, onto the boundary, and counted `c1` in the
 version that starts there; this case is how that was found.
 
+Two cases count nothing, plain and at an instant: the count is projected as
+`COALESCE(..., 0)` on every path (S-0101), and each engine has to answer 0.
+
 Opt-in (Docker required); excluded from ``just test``.
 """
 
@@ -30,9 +33,27 @@ from bloomery import MetricRequest, Target
 from bloomery.planner.request import Op, Predicate
 from execution.test_as_of_join import FIXTURE, ORDERS, VERSIONS
 from support.compiling import compile_fixture, extract_select
-from support.planning import fixture_ir, make_planner
+from support.planning import make_planner, variant_ir
 
 PLANNER = make_planner(built_by=Target.SQLMESH)
+
+#: The fixture with a count beside its sum, on the same mart columns.
+IR = variant_ir(
+    FIXTURE,
+    metrics=(
+        '    expr: "amount"\n',
+        '    expr: "amount"\n'
+        "  order_count:\n"
+        "    grain: order\n"
+        "    additivity: additive\n"
+        "    agg: count\n"
+        '    expr: "order_id"\n',
+    ),
+    marts=("measures: [revenue]", "measures: [revenue, order_count]"),
+)
+
+#: A segment no customer is in, at any instant.
+NOBODY = (Predicate("customer_segment", Op.EQ, ("nobody",)),)
 
 #: `(sql, params)` to rows; `None` runs the text with no parameters at all.
 Run = Callable[[str, object], list[tuple[object, ...]]]
@@ -57,6 +78,10 @@ CASES: dict[str, MetricRequest] = {
         metrics=("revenue",),
         filters=(Predicate("customer_segment", Op.EQ, ("enterprise",)),),
         valid_at=date(2024, 6, 1),
+    ),
+    "empty-count": MetricRequest(metrics=("order_count",), filters=NOBODY),
+    "empty-count-on-the-boundary": MetricRequest(
+        metrics=("order_count",), filters=NOBODY, valid_at=date(2024, 6, 1)
     ),
 }
 
@@ -94,9 +119,8 @@ def answers() -> dict[str, dict[object, Decimal]]:
     )
     connection.executemany('INSERT INTO silver."order" VALUES (?, ?, ?, ?)', ORDERS)
     connection.execute(f"CREATE TABLE gold.mart_orders AS {_mart('duckdb')}")
-    ir = fixture_ir(FIXTURE)
     found = {
-        case: _answer(connection.execute(PLANNER.plan(ir, request, dialect="duckdb").sql).fetchall())
+        case: _answer(connection.execute(PLANNER.plan(IR, request, dialect="duckdb").sql).fetchall())
         for case, request in CASES.items()
     }
     connection.close()
@@ -107,11 +131,12 @@ def answers() -> dict[str, dict[object, Decimal]]:
     assert found["by-segment-before-any-version"] == {None: Decimal("390")}
     assert found["by-segment-a-microsecond-before"] == {"smb": Decimal("390")}
     assert found["by-segment-on-the-boundary"] == {"enterprise": Decimal("350"), "smb": Decimal("40")}
+    assert found["empty-count"] == found["empty-count-on-the-boundary"] == {None: Decimal(0)}
     return found
 
 
 def _rows(run: Run, dialect: str, case: str, paramstyle: str | None) -> dict[object, Decimal]:
-    plan = PLANNER.plan(fixture_ir(FIXTURE), CASES[case], dialect=dialect, paramstyle=paramstyle)
+    plan = PLANNER.plan(IR, CASES[case], dialect=dialect, paramstyle=paramstyle)
     if paramstyle is None:
         return _answer(run(plan.sql, None))
     assert plan.params

@@ -1,0 +1,52 @@
+# telltale: the graded decision rows of spec 0101. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 101
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    A projected `count` or `count_distinct` metric answers 0, not NULL, where it counts no rows, cumulative counts included, on every path that serves it: single-mart, composed, and `valid_at` for a `count` (S-0100/D-6 refuses a `count_distinct` there). `sum`, `min` and `max` keep NULL, as SQL aggregates do over no rows; a ratio or derived metric is not coalesced and answers what its expression gives over its inputs. The owner chose `count_distinct` too, for coherence (#446).
+  paths:
+  - src/bloomery/planner/metricflow_planner.py
+  history:
+  - at: "2026-12-13T03:10:09Z"
+    field: text
+    was: |-
+      A projected `count` or `count_distinct` metric answers 0, not NULL, where it counts no rows, on the single-mart, composed and `valid_at` paths alike; `sum`, `min`, `max`, ratio and derived metrics keep NULL, as SQL aggregates do over no rows. The owner chose `count_distinct` too, for coherence (#446).
+    why: |-
+      The build decides on agg alone, so a cumulative count is zeroed like any other count
+    from: p1#3
+  - at: "2026-12-13T03:23:18Z"
+    field: text
+    was: |-
+      A projected `count` or `count_distinct` metric answers 0, not NULL, where it counts no rows, cumulative counts included, on the single-mart, composed and `valid_at` paths alike; `sum`, `min`, `max`, ratio and derived metrics keep NULL, as SQL aggregates do over no rows. The owner chose `count_distinct` too, for coherence (#446).
+    why: |-
+      Review on #448: valid_at refuses count_distinct, and a derived metric over a count_distinct input or a constant need not be NULL; the row claimed both
+- id: 2
+  grade: ASSUMED
+  text: |-
+    Only the projected metric is coalesced: a count read as the input of a ratio or derived metric is not, so an offset's missing period stays NULL (S-0050). The planner adds no group of its own: a group appears only when a requested metric or an offset input reaches it, and there a projected count with no rows reads 0. Filling every group needs a spine to join against.
+  paths:
+  - src/bloomery/planner/metricflow_planner.py
+  history:
+  - at: "2026-12-13T03:10:09Z"
+    field: text
+    was: |-
+      Only the projected metric is coalesced: a count read as the input of a ratio or derived metric is not, so an offset's missing period stays NULL (S-0050), and a group no row reaches stays absent rather than becoming a 0 row, which needs a spine to join against.
+    why: |-
+      MetricFlow's offset join returns groups only an offset input reaches; the planner adds none of its own, and a count there is a count of nothing
+    from: p1#2
+- id: 3
+  grade: ASSUMED
+  text: |-
+    The zero is `COALESCE(<expr>, 0)` spliced into the outermost SELECT's projection by one function, `_zeroed`, which all three paths call after rendering and before binds are spelled. MetricFlow's text is not re-rendered (compose and instant embed it verbatim too), a plan projecting no count is unchanged byte for byte, and an alias the outermost SELECT does not project raises `PlannerError`. Rejected: re-rendering the plain path through sqlglot, which moves every count plan's text.
+  paths:
+  - src/bloomery/planner/metricflow_planner.py
+- id: 4
+  grade: ASSUMED
+  text: |-
+    Not MetricFlow's `fill_nulls_with: 0`. Measured: on a derived offset over a count it renders the prior input as `COALESCE(MAX(prior), 0)`, defaulting the offset gap Spec 0050 refused to default, and it cannot reach the `valid_at` rollup, which is bloomery's own SQL. The emitted manifest is unchanged, so a MetricFlow consumer of it still reads NULL for an empty count.
+  paths:
+  - src/bloomery/emit/metricflow/__init__.py

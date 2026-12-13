@@ -60,3 +60,14 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to metricflow_planner.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
+- n: 7
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T02:59:29Z"
+  attempt: 1
+  claim: |-
+    Holds: no log record changes; the planner's one DEBUG record is untouched
+  evidence: |-
+    `uv run pytest tests/unit tests/golden tests/execution tests/property -q -n 4` 6942 passed, 22 skipped (parity_baseline.tsv unchanged); `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 28 passed
+  action: decided

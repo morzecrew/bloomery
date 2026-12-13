@@ -385,7 +385,9 @@ def test_a_metric_sharing_a_dimensions_name_reads_neither_for_the_other() -> Non
     assert plan.columns == plain.columns
     assert len({column.sql_alias for column in plan.columns}) == 3
     assert "branch.order__amount AS order__amount" in plan.sql
-    assert "SUM(branch.amount) AS amount" in plan.sql
+    # The metric is a count, so it answers 0 over no rows (S-0101/D-1); the
+    # dimension of the same name is not one, and stays as it was.
+    assert "COALESCE(SUM(branch.amount), 0) AS amount" in plan.sql
 
 
 @pytest.mark.parametrize(
