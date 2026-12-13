@@ -30,7 +30,7 @@ and repeating it here would multiply executions without adding a door.
 Input layout — five NUL-separated words from the front, six control bytes from
 the back (``ConsumeIntInRange`` reads from the back, so the control bytes are
 consumed first and a seed carries them as its tail: one byte of time grain,
-two of limit, two of name mask, one of row policy)::
+two of limit, two of name mask, one of row policy and instant)::
 
     metrics \0 dimensions \0 filters \0 sort \0 policy-value
 
@@ -68,6 +68,7 @@ finding from a real run becomes a checked-in test under
 from __future__ import annotations
 
 import sys
+from datetime import datetime
 
 import atheris
 
@@ -79,6 +80,7 @@ with atheris.instrument_imports():
         MetricRequest,
         Op,
         RowPolicy,
+        Target,
         TimeGrain,
         build_project_ir,
         load_catalog,
@@ -106,7 +108,7 @@ DIMENSIONS: tuple[str, ...] = tuple(
 #: One planner over one hydrator, shared: `plan` holds no state between calls
 #: (S-0028/D-1), and a fresh hydrator per execution would re-hydrate the
 #: manifest — ~10 ms, against a target that wants thousands of executions.
-PLANNER = MetricFlowPlanner(LruManifestHydrator(DefaultNaming()))
+PLANNER = MetricFlowPlanner(LruManifestHydrator(DefaultNaming()), built_by=Target.SQLMESH)
 
 #: Fixed — see the module docstring.
 DIALECT = "duckdb"
@@ -196,8 +198,16 @@ def _words(fdp: atheris.FuzzedDataProvider) -> list[str]:
     return [*words, *[""] * (WORDS - len(words))]
 
 
+#: The instant a request names when the policy byte's second bit is set
+#: (S-0100). One value is enough here: the values are the property tier's
+#: (`tests/property/test_valid_at_properties.py`), and this fixture has no
+#: `scd: type2` entity, so every such request takes the reads-no-history path
+#: (S-0100/D-12) — a warning and the plain plan, which is the door fuzzed.
+INSTANT = datetime(2024, 6, 1)
+
+
 def build_request(
-    words: list[str], *, grain: TimeGrain | None, limit: int, mask: int
+    words: list[str], *, grain: TimeGrain | None, limit: int, mask: int, instant: bool = False
 ) -> MetricRequest:
     """The fuzzed request. Raises the refusals `MetricRequest` and the parse
     doors raise — every one of them a `BloomeryError`."""
@@ -219,6 +229,7 @@ def build_request(
         time_grain=grain,
         order_by=parse_sort_json(sort) if sort else (),
         limit=None if limit < 0 else limit,
+        valid_at=INSTANT if instant else None,
     )
 
 
@@ -254,11 +265,14 @@ def one_input(data: bytes) -> None:
     grain = GRAINS[fdp.ConsumeIntInRange(0, len(GRAINS) - 1)]
     limit = fdp.ConsumeIntInRange(-1, MAX_LIMIT)
     mask = fdp.ConsumeIntInRange(0, 2**16 - 1)
-    with_policy = fdp.ConsumeIntInRange(0, 1)
+    # One byte, two bits: the policy as before, and the instant. A seed's
+    # existing 0 or 1 keeps its meaning.
+    flags = fdp.ConsumeIntInRange(0, 3)
+    with_policy = flags & 1
     words = _words(fdp)
 
     try:
-        request = build_request(words, grain=grain, limit=limit, mask=mask)
+        request = build_request(words, grain=grain, limit=limit, mask=mask, instant=bool(flags & 2))
         policy = (
             RowPolicy(
                 dimension=request.dimensions[0] if request.dimensions else DIMENSIONS[0],

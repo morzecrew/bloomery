@@ -24,6 +24,7 @@ asserted through a subprocess.
 from __future__ import annotations
 
 import dataclasses
+import datetime
 import json
 import os
 import shutil
@@ -256,6 +257,98 @@ def test_explain_json_matches_the_python_call(capsys: pytest.CaptureFixture[str]
     assert payload == as_explain_json(expected)
 
 
+
+@pytest.mark.parametrize(
+    ("spelling", "built_by"),
+    [("2024-06-01", Target.SQLMESH), ("2024-06-01T02:00:00+02:00", Target.DBT)],
+)
+def test_explain_valid_at_matches_the_python_call(
+    capsys: pytest.CaptureFixture[str], spelling: str, built_by: Target
+) -> None:
+    """``--valid-at`` and ``--built-by`` are the request field and the planner
+    parameter, spelled on the command line (S-0100/D-15): the JSON is the
+    Python call's, the instant normalized to UTC either way."""
+
+    project, catalog = load_fixture("scd2_as_of")
+    naming = DefaultNaming()
+    planner = MetricFlowPlanner(LruManifestHydrator(naming), naming=naming, built_by=built_by)
+    expected = planner.plan(
+        build_project_ir(project, catalog=catalog),
+        MetricRequest(
+            metrics=("revenue",),
+            dimensions=("customer_segment",),
+            valid_at=datetime.date(2024, 6, 1),
+        ),
+        dialect="duckdb",
+    )
+    payload = _json(
+        capsys,
+        "explain",
+        str(FIXTURES / "scd2_as_of"),
+        "--metrics",
+        "revenue",
+        "--by",
+        "customer_segment",
+        "--valid-at",
+        spelling,
+        "--built-by",
+        built_by.value,
+        "--format",
+        "json",
+    )
+    assert payload == as_explain_json(expected)
+
+
+def test_explain_valid_at_without_built_by_is_a_usage_error(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The planner's own refusal names `MetricFlowPlanner(..., built_by=...)`,
+    which a command-line reader cannot act on; the flag pairing is checked
+    with the other flags, before the spec is loaded."""
+    code, _out, err = run(
+        capsys,
+        "explain",
+        str(FIXTURES / "scd2_as_of"),
+        "--metrics",
+        "revenue",
+        "--by",
+        "customer_segment",
+        "--valid-at",
+        "2024-06-01",
+    )
+    assert code == EXIT_USAGE
+    assert "--valid-at needs --built-by" in err
+
+
+def test_an_ignored_valid_at_is_warned_on_stderr_in_text_output(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    code, out, err = run(
+        capsys,
+        "explain",
+        str(FIXTURES / "scd2_as_of"),
+        "--metrics",
+        "revenue",
+        "--valid-at",
+        "2024-06-01",
+        "--built-by",
+        "sqlmesh",
+    )
+    assert code == EXIT_OK
+    assert "warning:" not in out
+    assert "bloomery: warning: valid_at 2024-06-01T00:00:00 reads no scd: type2" in err
+
+
+def test_a_bad_built_by_is_reported_before_a_bad_request(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    code, _out, err = run(
+        capsys, "explain", ECOM, "--metrics", "gross_revenue", "--limit", "0", "--built-by", "cube"
+    )
+    assert code == EXIT_USAGE
+    assert "--built-by 'cube'" in err
+
+
 FANOUT = str(FIXTURES / "fanout_trap")
 
 
@@ -459,6 +552,8 @@ def test_a_directory_with_no_specs_exits_two(
         ("--where", "{not json", "not valid JSON"),
         ("--where", "[1, 2]", "takes a JSON object"),
         ("--grain", "fortnight", "--grain 'fortnight' is not one of"),
+        ("--valid-at", "June 2024", "--valid-at 'June 2024' is not an ISO 8601"),
+        ("--built-by", "cube", "--built-by 'cube' is not one of: sqlmesh, dbt"),
     ],
 )
 def test_a_malformed_flag_value_is_a_usage_error_not_a_traceback(

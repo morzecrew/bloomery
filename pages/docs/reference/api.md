@@ -305,10 +305,13 @@ rules](../how-to/add-quality-rules.md).
 
 ## Request-time planning
 
-### `MetricFlowPlanner(hydrator, max_limit=50_000, default_limit=None, *, naming=None)`
+### `MetricFlowPlanner(hydrator, max_limit=50_000, default_limit=None, *, naming=None, built_by=None)`
 
 The planner port backed by an embedded, render-only MetricFlow. `naming` must match
-the policy the artifacts were emitted with.
+the policy the artifacts were emitted with. `built_by` is the `Target` that built the
+warehouse, `Target.SQLMESH` or `Target.DBT`; a `valid_at` request reads type2 history from
+the relation that target keeps it in, and is refused with `InvalidRequest` without one.
+Any other target is `InvalidRequest`.
 
 **`.plan(ir, request, *, dialect, policy=None, paramstyle=None) -> QueryPlan`** — validate
 the request, check mart coverage, and render SQL; nothing is executed. `paramstyle`, one
@@ -318,11 +321,15 @@ error taxonomy (`UnknownMember`, `UnreachableAtGrain`, `AmbiguousDimension`,
 `InvalidRequest`, `FilterTypeMismatch`, and the `UnsupportedFilter` family). See
 [Plan a metric request](../how-to/plan-a-metric-request.md).
 
-### `MetricRequest(metrics, dimensions=(), filters=(), time_grain=None, order_by=(), limit=None)`
+### `MetricRequest(metrics, dimensions=(), filters=(), time_grain=None, order_by=(), limit=None, valid_at=None)`
 
 A structured metric request. Construction enforces the structural rules (at least one
 metric, no duplicates, order over requested members only, `limit >= 1`). `filters` is
 CNF: a tuple of clauses (implicit AND), each a `Predicate` or one `AnyOf` group.
+`valid_at`, a `date` or `datetime`, reads every `scd: type2` dimension and filter at that
+instant; it is normalized to a naive UTC `datetime`, and anything else is
+`InvalidRequest`. See
+[Read history at one instant](../how-to/plan-a-metric-request.md#read-history-at-one-instant).
 
 ### `Predicate(dimension, op, values=())`
 

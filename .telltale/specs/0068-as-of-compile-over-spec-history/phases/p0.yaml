@@ -12,3 +12,51 @@ entries:
   at: "2026-12-12T23:28:34Z"
   note: |-
     Row 6 is graded superseded because Spec 0073 retired all of Spec 0068, but its requirement did not lapse: Spec 0073 row 1 restates it (bloomery reads no spec history; the caller hands it text), and the code holds it. src/bloomery/cli/__init__.py has no --as-of flag and src/bloomery/resolve/build.py does no I/O. Superseded here means the row's home moved to Spec 0073 row 1, not that the boundary was given up.
+- n: 3
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T01:21:55Z"
+  attempt: 1
+  claim: |-
+    Holds: the new flag is --valid-at, data time on one request; no command gains --as-of and nothing resolves specs at an instant
+  evidence: |-
+    `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
+  action: decided
+- n: 4
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T01:21:55Z"
+  attempt: 1
+  claim: |-
+    Holds: the new flag is --valid-at, data time on one request; no command gains --as-of and nothing resolves specs at an instant
+  evidence: |-
+    `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
+  action: decided
+- n: 5
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T01:21:55Z"
+  attempt: 1
+  claim: |-
+    Holds: the new flag is --valid-at, data time on one request; no command gains --as-of and nothing resolves specs at an instant
+  evidence: |-
+    `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
+  action: decided
+- n: 6
+  decision: 6
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T01:21:55Z"
+  attempt: 1
+  claim: |-
+    Holds: the new flag is --valid-at, data time on one request; no command gains --as-of and nothing resolves specs at an instant
+  evidence: |-
+    `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
+  action: decided
+- n: 7
+  at: "2026-12-13T01:52:17Z"
+  note: |-
+    Correction to p0#3-#6: rows 1, 2, 3 and 6 are superseded by Spec 0073 row 1 (p0#1), not holding; those entries should have said so. What they checked stands: the branch adds --valid-at, which is data time on one request, and no command gains --as-of or reads spec history, so the boundary Spec 0073 row 1 restates (p0#2) holds.

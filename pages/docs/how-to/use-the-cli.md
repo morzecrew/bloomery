@@ -71,7 +71,7 @@ bloomery lineage     <dir> --node ID [--direction upstream|downstream|both] [--m
 bloomery timeline    <dir>... --node ID [--catalog F] [--format table|json]
 bloomery explain     <dir> --metrics a,b [--by x,y] [--where JSON] [--grain month]
                            [--limit N] [--policy 'dim op value'] [--dialect duckdb]
-                           [--format table|json]
+                           [--valid-at DATE --built-by sqlmesh|dbt] [--format table|json]
 bloomery schema      [--kind entity_model] [--out DIR]
 bloomery fingerprint <dir> [--catalog F]
 bloomery import      metricflow <manifest> <dir> [--entity MODEL=ENTITY]
@@ -261,6 +261,18 @@ bloomery explain specs/ --metrics gross_revenue \
 operator, and a value, comma-separated for `in` / `not_in`. It is a filter, not an
 identity: deciding whose policy applies is your side of the boundary.
 
+`--valid-at 2024-06-01` reads every `scd: type2` dimension the request names as it stood
+at that instant, rather than as each fact was filed. It takes an ISO date or datetime, and
+a datetime with an offset is read in UTC. `--built-by` names the target that built the
+warehouse, `sqlmesh` or `dbt`, because the two keep the history in different relations;
+`--valid-at` without it is a usage error. See
+[Read history at one instant](plan-a-metric-request.md#read-history-at-one-instant).
+
+```bash
+bloomery explain specs/ --metrics revenue --by customer_segment \
+  --valid-at 2024-06-01 --built-by sqlmesh
+```
+
 After the provenance record comes the **evidence**: every fact the plan rests on, and
 where each one came from.
 
@@ -402,8 +414,8 @@ wrote it.
 
 The line between them is *whose mistake it was*. `1` means bloomery read your spec and
 said no. `2` means the invocation was wrong before any spec was opened — a path, a flag,
-a `--where` document that is not JSON, a mistyped `--target`, `--dialect`, `--grain` or
-`--policy`, a file that is not UTF-8 or cannot be read. `3` means the mistake was
+a `--where` document that is not JSON, a mistyped `--target`, `--dialect`, `--grain`,
+`--policy`, `--valid-at` or `--built-by`, a file that is not UTF-8 or cannot be read. `3` means the mistake was
 bloomery's: an exception no handler claimed. It still prints the traceback to stderr —
 a bug report needs it — under a line asking you to report it, and never as the interface.
 `InvariantViolated` is this case even though it subclasses `BloomeryError`: it means a

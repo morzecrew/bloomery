@@ -23,6 +23,9 @@ NNN-short-name/
   data/           INSERT — 3 to 20 rows, hand-checkable by design
   naive.sql       the tempting query. It runs, and it is wrong
   correct.sql     the same question, answered
+  request.json    optional: what the question asks beyond its metrics — `filters` (a
+                  filter document) and `valid_at` (an ISO date or datetime, S-0100).
+                  Most cases ask the bare metric and have none
   expected/
     result.json           both numbers, as strings — never floats
     semantic_outcome.json one entry per expectation

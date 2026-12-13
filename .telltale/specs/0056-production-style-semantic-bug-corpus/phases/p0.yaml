@@ -67,3 +67,47 @@ entries:
 - n: 6
   at: "2026-12-12T22:27:53Z"
   audit: "5 LOCKED rows: 4 hold, 0 not built, 0 superseded, 1 contradict (p0#5)"
+- n: 7
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T01:21:54Z"
+  attempt: 1
+  claim: |-
+    Holds: case 013 is valid SQL with a wrong answer (the mart's as-of-order tier for an at-instant question), pins accepted under R022, and is asserted by planning and running its request; without valid_at it plans to the naive 200
+  evidence: |-
+    `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
+  action: decided
+- n: 8
+  decision: 12
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T01:21:54Z"
+  attempt: 1
+  claim: |-
+    Holds: case 013 is valid SQL with a wrong answer (the mart's as-of-order tier for an at-instant question), pins accepted under R022, and is asserted by planning and running its request; without valid_at it plans to the naive 200
+  evidence: |-
+    `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
+  action: decided
+- n: 9
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T01:21:55Z"
+  attempt: 1
+  claim: |-
+    Holds: case 013 is valid SQL with a wrong answer (the mart's as-of-order tier for an at-instant question), pins accepted under R022, and is asserted by planning and running its request; without valid_at it plans to the naive 200
+  evidence: |-
+    `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
+  action: decided
+- n: 10
+  decision: 8
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T01:21:55Z"
+  attempt: 1
+  claim: |-
+    Holds: case 013 is valid SQL with a wrong answer (the mart's as-of-order tier for an at-instant question), pins accepted under R022, and is asserted by planning and running its request; without valid_at it plans to the naive 200
+  evidence: |-
+    `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
+  action: decided

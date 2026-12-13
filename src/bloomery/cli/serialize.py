@@ -46,6 +46,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+from datetime import date
 from decimal import Decimal
 from typing import Any
 
@@ -102,6 +103,11 @@ class SpecEncoder(json.JSONEncoder):
 
         if isinstance(o, Decimal):
             return str(o)
+
+        # A request's instant (S-0100/D-10) and a date filter's value: ISO
+        # 8601, the spelling `--valid-at` and a filter document take back.
+        if isinstance(o, date):
+            return o.isoformat()
 
         if dataclasses.is_dataclass(o) and not isinstance(o, type):
             return {field.name: getattr(o, field.name) for field in dataclasses.fields(o)}

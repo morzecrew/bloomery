@@ -102,4 +102,12 @@ decisions:
 - id: 15
   grade: ASSUMED
   text: |-
-    The request field is `valid_at` and the phase-2 CLI flag is `--valid-at`; no command gains `--as-of` (S-0073/D-2).
+    The request field is `valid_at`, and `bloomery explain` spells it `--valid-at` (an ISO date or datetime) beside `--built-by sqlmesh|dbt`, the planner parameter of row 5. A malformed value of either, or `--valid-at` without `--built-by`, is a usage error (exit 2). No command gains `--as-of` (S-0073/D-2).
+  history:
+  - at: "2026-12-13T01:31:24Z"
+    field: text
+    was: |-
+      The request field is `valid_at` and the phase-2 CLI flag is `--valid-at`; no command gains `--as-of` (S-0073/D-2).
+    why: |-
+      Phase 2 built it, and the review moved the missing-flag case from the planner's refusal to a usage error the reader can act on
+    from: p2#1

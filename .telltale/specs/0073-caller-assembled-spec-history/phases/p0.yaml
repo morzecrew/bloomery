@@ -7,3 +7,25 @@ entries:
 - n: 1
   at: "2026-12-12T22:27:54Z"
   audit: "3 LOCKED rows: 3 hold, 0 not built, 0 superseded, 0 contradict"
+- n: 2
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T01:21:55Z"
+  attempt: 1
+  claim: |-
+    Holds: the new flag is --valid-at, data time on one request; no command gains --as-of and nothing resolves specs at an instant
+  evidence: |-
+    `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
+  action: decided
+- n: 3
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T01:21:55Z"
+  attempt: 1
+  claim: |-
+    Holds: the new flag is --valid-at, data time on one request; no command gains --as-of and nothing resolves specs at an instant
+  evidence: |-
+    `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
+  action: decided

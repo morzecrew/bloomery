@@ -28,7 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   lives in a different relation on each. A metric that does not re-sum across keys
   (a distinct count, a semi-additive or cumulative measure) is refused, and so is a
   request served by more than one mart. A request that reads no historical dimension is
-  answered as without `valid_at`, with a warning. (S-0100)
+  answered as without `valid_at`, with a warning. On the command line it is
+  `bloomery explain specs/ --metrics revenue --by customer_segment --valid-at 2024-06-01
+  --built-by sqlmesh`. Checked on DuckDB,
+  PostgreSQL and Trino, with the instant inline and bound. (S-0100, #440)
 
 ## [0.13.0] - 2026-11-23
 

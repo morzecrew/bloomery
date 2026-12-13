@@ -422,7 +422,11 @@ def at_expression(at: datetime, marker: Callable[[datetime], str] | None) -> Exp
     if marker is not None:
         return exp.var(marker(at))
 
-    return exp.cast(exp.Literal.string(at.isoformat(sep=" ")), exp.DataType.build("timestamp"))
+    # `timestamp(6)`, not `timestamp`: Trino's bare `timestamp` is
+    # millisecond precision, so a cast to it rounds 23:59:59.999999 up to the
+    # next day and reads the version that starts there. Six digits is what a
+    # Python datetime carries, and all three planner dialects accept it.
+    return exp.cast(exp.Literal.string(at.isoformat(sep=" ")), exp.DataType.build("timestamp(6)"))
 
 
 # ....................... #

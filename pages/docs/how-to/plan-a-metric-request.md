@@ -322,6 +322,50 @@ The rendered predicate reaches every scan of the mart relation, and
 `explanation.render()` reports `policy:   applied` — the plan itself records that
 scoping happened.
 
+## Read history at one instant
+
+A mart reads an `scd: type2` dimension as each fact was filed: an order carries the
+segment its customer had on the order's date. To ask "revenue by the segment each
+customer had on 2024-06-01" instead, name the instant. Tell the planner which target built
+the warehouse, because SQLMesh keeps the history at the silver name and dbt in its
+`_snapshot`:
+
+```python
+from datetime import date
+
+from bloomery import Target
+
+planner = MetricFlowPlanner(LruManifestHydrator(naming), naming=naming, built_by=Target.SQLMESH)
+plan = planner.plan(
+    ir,
+    MetricRequest(
+        metrics=("revenue",),
+        dimensions=("customer_segment",),
+        valid_at=date(2024, 6, 1),
+    ),
+    dialect="duckdb",
+)
+```
+
+Every dimension and filter that reads through a type2 hop is read at the instant. The
+planner aggregates the facts to the hop's key first, reads the versions valid at the
+instant, joins the two, and sums again, so no fact row is joined. Revenue moves between
+groups and the total never changes. A key with no version yet keeps its rows under a NULL
+group. `explanation.render()` adds a `valid at:` line, and the plan's evidence carries the
+lookup as rule `R022`.
+
+- **A date is midnight; a datetime with an offset is read in UTC.** Two spellings of one
+  instant plan identically. Under a `paramstyle` the instant is bound, so `shape` is the
+  same across instants.
+- **A request that reads nothing through a type2 hop ignores the instant**, with a
+  warning, and plans exactly as without it: no dimension, filter or metric restriction
+  reaches a type2 column, and the mart's base is not type2.
+- **Refused, with `UnreachableAtGrain`:** a metric that does not re-sum across keys
+  (distinct count, semi-additive, cumulative); a metric whose own `filter:` or expression
+  reads the hop; a date bucketed through the hop; a mart whose base entity is type2; a
+  request served by more than one mart; and an `any_of` that mixes the two readings.
+- **The row policy applies at the mart's own reading**, never at the instant.
+
 ## Execute the SQL yourself
 
 The planner never sees a connection — execution is your side of the line. `plan.sql`
