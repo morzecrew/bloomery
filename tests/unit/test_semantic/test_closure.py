@@ -599,9 +599,10 @@ def test_every_pairing_of_historical_ness_and_anchor_lands_somewhere() -> None:
     plain = entity("plain", ("id",), ("id", "ordered_at"))
     versioned = entity("versioned", ("id",), ("id",), scd=SCDKind.TYPE2)
     states = {
-        qualify_as_of(reading=plain, target=target, as_of=anchor)
+        qualify_as_of(reading=plain, target=target, as_of=anchor, instant=instant)
         for target in (plain, versioned)
         for anchor in (None, "ordered_at", "id", "absent")
+        for instant in (False, True)
     }
 
     assert states == set(AsOfState)
@@ -635,7 +636,10 @@ def test_the_mart_guard_words_every_state_of_the_shared_fact_separately() -> Non
         AsOfState.ANCHOR_UNKNOWN: (versioned, "absent"),
         AsOfState.ANCHOR_NOT_TEMPORAL: (versioned, "shipping"),
     }
-    assert set(anchors) == set(AsOfState)
+    # INSTANT is a request's reading (S-0100/D-9): the mart guard never asks
+    # for it, and the test below pins that it raises rather than borrowing a
+    # neighbour's message if it ever arrives.
+    assert set(anchors) == set(AsOfState) - {AsOfState.INSTANT}
 
     messages: dict[AsOfState, str] = {}
     for state, (target, anchor) in anchors.items():
@@ -852,3 +856,29 @@ def test_an_entity_read_current_and_as_of_in_one_context_is_refused() -> None:
 
 def test_a_current_context_is_canonical() -> None:
     assert RollupContext(current=("b", "a", "b")).current == ("a", "b")
+
+
+def test_the_mart_guard_refuses_an_instant_it_never_asked_for(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A mart is built with no instant, so the guard's ``INSTANT`` case is an
+    invariant, not a message: forced to see one, it raises instead of falling
+    through to a refusal written for another state."""
+    from bloomery.errors import InvariantViolated
+    from bloomery.marts import flatten
+    from bloomery.spec.marts import ViaStep
+
+    versioned = entity("versioned", ("customer_id",), ("customer_id", "tier"), scd=SCDKind.TYPE2)
+    rel = relationship(
+        "rel", "order", "versioned", Cardinality.MANY_TO_ONE, (("customer_id", "customer_id"),)
+    )
+    monkeypatch.setattr(flatten, "qualify_as_of", lambda **_kwargs: AsOfState.INSTANT)
+
+    with pytest.raises(InvariantViolated, match="instant"):
+        flatten._historical_leaf(
+            ViaStep(via="rel", prefix="p_", as_of="ordered_at"),
+            rel,
+            {"versioned": versioned},
+            ORDER,
+            "marts: m.flatten[0].via",
+        )

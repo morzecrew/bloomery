@@ -38,6 +38,7 @@ from bloomery.errors import (
     GrainViolation,
     GuardrailError,
     HistoricalFanout,
+    InvariantViolated,
     MartMissingTimeDimension,
     MeasureRef,
     guaranteed,
@@ -266,6 +267,12 @@ def _historical_leaf(
                 "join as of, and the validity columns the anchor joins against do not exist "
                 "on it (S-0040/phase-2-the-as-of-join). Fix: drop the as_of, or declare the entity scd: type2"
             )
+
+        case AsOfState.INSTANT:
+            # The instant is a request's (S-0100/D-9). A mart is built with
+            # none, so reaching here means a caller asked for one it has not.
+            msg = "a mart's flatten step was qualified at a request's instant"
+            raise InvariantViolated(msg)
 
         case AsOfState.ANCHOR_UNKNOWN:
             # The anchor is read from the base row rather than from anywhere in

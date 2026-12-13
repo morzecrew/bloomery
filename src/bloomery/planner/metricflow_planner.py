@@ -24,6 +24,7 @@ import dataclasses
 import hashlib
 import json
 import logging
+from datetime import datetime
 from typing import TYPE_CHECKING
 
 from metricflow.engine.metricflow_engine import (
@@ -43,7 +44,9 @@ import bloomery.planner.compose as compose
 import bloomery.planner.coverage as coverage
 import bloomery.planner.explain as explain
 import bloomery.planner.filters as filters
+import bloomery.planner.instant as instant
 import bloomery.planner.names as names
+from bloomery.compile import Target
 from bloomery.dialects import get_dialect
 from bloomery.errors import (
     AmbiguousDimension,
@@ -63,6 +66,7 @@ if TYPE_CHECKING:
 
     from bloomery.ir import MetricIR, ProjectIR
     from bloomery.naming import NamingPolicy
+    from bloomery.planner.names import ResolvedDimension
     from bloomery.planner.policy import RowPolicy
     from bloomery.planner.request import MetricRequest, Scalar
     from bloomery.runtime import LruManifestHydrator
@@ -134,11 +138,23 @@ class MetricFlowPlanner:
         default_limit: int | None = None,
         *,
         naming: NamingPolicy | None = None,
+        built_by: Target | None = None,
     ) -> None:
+        # The target that built the warehouse's silver layer, which is where a
+        # point-in-time request reads versions from (S-0100/D-5). Only the two
+        # that build one can be named.
+        if built_by is not None and built_by not in (Target.SQLMESH, Target.DBT):
+            msg = (
+                f"built_by {built_by!r} builds no silver layer to read versions from "
+                "(S-0100/D-5). Fix: pass Target.SQLMESH or Target.DBT, whichever built "
+                "the warehouse"
+            )
+            raise InvalidRequest(msg)
         self._hydrator = hydrator
         self._max_limit = max_limit
         self._default_limit = default_limit
         self._naming = naming if naming is not None else DefaultNaming()
+        self._built_by = built_by
 
     # ....................... #
 
@@ -496,6 +512,222 @@ class MetricFlowPlanner:
 
     # ....................... #
 
+    def _instant(
+        self,
+        ir: ProjectIR,
+        request: MetricRequest,
+        *,
+        dialect: str,
+        policy: RowPolicy | None,
+        paramstyle: str | None,
+    ) -> QueryPlan:
+        """A point-in-time request (S-0100): the plan without ``valid_at``,
+        with its statement replaced by one that reads every ``type2``
+        dimension at the instant.
+
+        The plain plan is planned first, so a request is refused for what it
+        asks before it is refused for when, and its columns, warnings and
+        explanation are the ones the same request gets without an instant
+        (S-0100/D-10). Only the statement around the branch is new.
+        """
+
+        at = guaranteed(
+            (value for value in (request.valid_at,) if isinstance(value, datetime)),
+            expected="valid_at, as a datetime, on a request routed to the instant path",
+            by="plan, which routes here only when it is set, and MetricRequest, which normalizes it",
+        )
+        rendered_at = at.isoformat()
+        plain_request = dataclasses.replace(request, valid_at=None)
+        plain = self.plan(ir, plain_request, dialect=dialect, policy=policy, paramstyle=paramstyle)
+        branches = coverage.resolve_branches(ir, plain_request, naming=self._naming, policy=policy)
+        read = instant.admitted(ir, plain_request, branches, at=rendered_at)
+
+        if read is None:
+            warning = (
+                f"valid_at {rendered_at} reads no scd: type2 dimension in this request; ignored"
+            )
+            return dataclasses.replace(plain, warnings=(*plain.warnings, warning))
+
+        if self._built_by is None:
+            msg = (
+                f"valid_at {rendered_at} reads an scd: type2 dimension from its history "
+                "relation, whose name depends on the target that built the warehouse, and "
+                "this planner was not told which (S-0100/D-5). Fix: construct "
+                "MetricFlowPlanner(..., built_by=Target.SQLMESH) or built_by=Target.DBT"
+            )
+            raise InvalidRequest(msg)
+
+        resolved = branches[0]  # `admitted` refused a request served by several
+        port = get_dialect(dialect)
+        metrics_by_name = {metric.name: metric for metric in ir.metrics}
+        under = instant.branch_request(ir, plain_request, resolved, read)
+        beneath = dataclasses.replace(
+            coverage.resolve_branches(ir, under, naming=self._naming, policy=policy)[0],
+            metrics=under.metrics,
+        )
+        binds = filters.Binds(dialect) if paramstyle is not None else None
+        engine = MetricFlowEngine(
+            semantic_manifest_lookup=self._hydrator.get(ir),
+            sql_client=sql_client_for_dialect(dialect),
+        )
+        branch_sql, branch_columns, branch_result = self._branch(
+            engine, beneath, metrics_by_name, request=under, policy=policy, binds=binds
+        )
+        width = len(under.dimensions)
+        branch_dimensions = {
+            spelling: column.sql_alias
+            for spelling, column in zip(under.dimensions, branch_columns[:width], strict=True)
+        }
+        branch_measures = {column.name: column.sql_alias for column in branch_columns[width:]}
+
+        def reference(dimension: ResolvedDimension) -> str:
+            return port.render(read.column(dimension.name))
+
+        re_read = [
+            (clause, resolutions)
+            for clause, resolutions in zip(
+                plain_request.filters, resolved.filter_dimensions, strict=True
+            )
+            if any(read.reads(dimension) for dimension in resolutions)
+        ]
+        at_sql = instant.at_expression(at, binds.marker if binds is not None else None)
+        where = tuple(
+            filters._clause(
+                clause,
+                resolutions,
+                mart=resolved.mart,
+                entity=names.entity_key(resolved.mart),
+                binds=binds,
+                reference_of=reference,
+            )
+            for clause, resolutions in re_read
+        )
+        # Each dimension keeps the plain plan's own alias, entity-qualified, so
+        # the columns are the plain plan's unchanged and a metric sharing a
+        # dimension's name cannot collide with it (S-0100/D-10).
+        dimension_columns = plain.columns[: len(request.dimensions)]
+        outputs = {
+            spelling: column.sql_alias
+            for spelling, column in zip(request.dimensions, dimension_columns, strict=True)
+        }
+        sql = instant.statement(
+            instant.Statement(
+                branch_sql=branch_sql,
+                branch_dimensions=branch_dimensions,
+                branch_measures=branch_measures,
+                dimensions=tuple(
+                    (outputs[spelling], spelling, dimension.name if read.reads(dimension) else None)
+                    for spelling, dimension in zip(
+                        request.dimensions, resolved.dimensions, strict=True
+                    )
+                ),
+                measures=tuple(
+                    (projection.name, projection)
+                    for projection in coverage.composed_projection(ir, plain_request)
+                ),
+                where=where,
+                filtered=tuple(
+                    dict.fromkeys(
+                        dimension.name
+                        for _clause, resolutions in re_read
+                        for dimension in resolutions
+                    )
+                ),
+                order_by=tuple(
+                    (outputs.get(spec.field, spec.field), spec.direction)
+                    for spec in request.order_by
+                ),
+                limit=self._effective_limit(request)[0],
+            ),
+            read,
+            ir,
+            at=at_sql,
+            naming=self._naming,
+            built_by=self._built_by,
+            dialect=port,
+        )
+        sql, params = _spelled(sql, binds, paramstyle)
+
+        branch_explanation = explain.build(
+            branch_result,
+            beneath,
+            ir,
+            under,
+            naming=self._naming,
+            policy_applied=policy is not None,
+        )
+        branch_plan = guaranteed(
+            (
+                plan
+                for plan in (
+                    semantic_plan.build(
+                        beneath,
+                        under,
+                        metrics_by_name,
+                        filters=explain.shared_predicates(
+                            branch_explanation, beneath, policy=policy
+                        ),
+                    ),
+                )
+                if plan is not None
+            ),
+            expected="a semantic plan for the branch beneath an instant",
+            by="admitted, which admits only additive components a mart stores",
+        )
+        relationships = {relationship.name: relationship for relationship in ir.relationships}
+        named = (
+            *(dimension.name for dimension in resolved.dimensions if read.reads(dimension)),
+            *(dimension.name for _clause, resolutions in re_read for dimension in resolutions),
+        )
+        semantic = semantic_plan.instant(
+            branch_plan,
+            mart=resolved.mart,
+            at=rendered_at,
+            reads=tuple(
+                (
+                    root.joins[0].entity,
+                    tuple(
+                        (
+                            join.entity,
+                            join.relationship,
+                            guaranteed(
+                                (
+                                    relationships[name].cardinality.value
+                                    for name in (join.relationship,)
+                                    if name in relationships
+                                ),
+                                expected=f"relationship {join.relationship!r} of the mart's join",
+                                by="the mart flattener, which resolved the join through it",
+                            ),
+                            historical,
+                        )
+                        for join, historical in zip(root.joins, root.historical, strict=True)
+                    ),
+                    tuple(column for column, _entity_column in root.keys),
+                    tuple(name for name in dict.fromkeys(named) if read.columns[name][0] == index),
+                )
+                for index, root in enumerate(read.roots)
+            ),
+            predicates=tuple(
+                explain._human_clause(clause, resolutions) for clause, resolutions in re_read
+            ),
+            dimensions=tuple(column.name for column in dimension_columns),
+            requested=request.metrics,
+            metrics=metrics_by_name,
+        )
+
+        return dataclasses.replace(
+            plain,
+            sql=sql,
+            explanation=dataclasses.replace(plain.explanation, valid_at=at),
+            fingerprint=_fingerprint(sql, params),
+            params=params,
+            shape=_shape(sql),
+            semantic=semantic,
+        )
+
+    # ....................... #
+
     def plan(
         self,
         ir: ProjectIR,
@@ -515,7 +747,13 @@ class MetricFlowPlanner:
         :meth:`_composed` when S-0055/phasing (P-1)'s conditions hold, and refused by
         the precheck exactly as before when they do not — the branch is taken
         on the precheck's answer rather than on a second reading of the
-        request here."""
+        request here.
+
+        A request with ``valid_at`` is answered by :meth:`_instant`, and one
+        without it by exactly the code below (S-0100/D-2)."""
+        if request.valid_at is not None:
+            return self._instant(ir, request, dialect=dialect, policy=policy, paramstyle=paramstyle)
+
         branches = coverage.resolve_branches(ir, request, naming=self._naming, policy=policy)
         # The delegation boundary (S-0004 (§4)): one record per request, naming
         # what was asked and how many marts it takes to answer. DEBUG for the

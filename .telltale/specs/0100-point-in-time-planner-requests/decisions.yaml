@@ -1,0 +1,105 @@
+# telltale: the graded decision rows of spec 0100. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 100
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    `MetricRequest` gains `valid_at: date | datetime | None = None`, appended after every existing field so positional construction does not change. `__post_init__` normalizes it: a zoned `datetime` becomes its UTC wall clock (naive), a naive `datetime` is read as UTC wall clock, a `date` becomes 00:00 on that day. Any other value raises `InvalidRequest`: "valid_at must be a date or a datetime, got {value!r}: bloomery reads no clock, so the instant is part of the request. Fix: pass a date or a datetime".
+  paths:
+  - src/bloomery/planner/request.py
+- id: 2
+  grade: LOCKED
+  text: |-
+    A request with `valid_at=None` is answered byte-identically to a request built before this spec: the same SQL, params, fingerprint, shape, warnings, explanation and semantic plan; `tests/unit/test_planner/parity_baseline.tsv` does not change.
+  paths:
+  - src/bloomery/planner/metricflow_planner.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    With `valid_at = T`, every requested dimension and request filter reading a mart column flattened through a `via:` hop onto an `scd: type2` entity, or through hops reached after it, reads the version with `valid_from <= T AND (valid_to IS NULL OR T < valid_to)`, built by `as_of_conditions` in `src/bloomery/emit/lower/predicates.py`. At a boundary the newer version wins. A key with no version at `T` keeps its fact rows and reads NULL for every attribute of that hop, so the total across groups never depends on `T`.
+- id: 4
+  grade: LOCKED
+  text: |-
+    The planner joins no unaggregated fact row: each branch is aggregated by MetricFlow to the affected hop's from-side key before it is LEFT joined to the versions valid at the instant, so S-0028/D-4 and S-0055/D-10 hold as written and `PreservingJoin` stays out of `PlanNode`.
+  paths:
+  - src/bloomery/planner/compose.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    `MetricFlowPlanner` takes `built_by: Target | None = None`, keyword-only, naming the target that built the warehouse. The versions are read from the naming policy's silver relation for `Target.SQLMESH` and from `<silver_ns>.<entity>_snapshot` for `Target.DBT`. A request with `valid_at` that reads a type2 hop on a planner whose `built_by` is `None` raises `InvalidRequest` naming `built_by`.
+  paths:
+  - src/bloomery/planner/metricflow_planner.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    A request with `valid_at` whose metrics include a `distinct_count`, `semi_additive` or `cumulative` measure, directly or beneath a computed metric, raises `UnreachableAtGrain` naming the metric and the reason it is not re-summed across keys, with `Fix: request it without valid_at, or group it only by dimensions that cross no scd: type2 entity`. The admitted set is the one `_composable` admits for branches (S-0055/D-8).
+- id: 7
+  grade: ASSUMED
+  text: |-
+    A request with `valid_at` is refused, each with a `Fix:` naming the edit, when: a requested metric's own `filter:` or expression reads a column flattened through a type2 hop; a requested date role buckets a column whose `via` is a type2 hop; the serving mart's base is a type2 entity; the request is served by more than one mart; or an `any_of` filter clause mixes a dimension read at the instant with one read from the mart.
+- id: 8
+  grade: ASSUMED
+  text: |-
+    Every `valid_at` refusal in row 7, and the non-additive metric of row 6, raises `UnreachableAtGrain` with a `Fix:`; a missing `built_by` (row 5) and a `valid_at` that is not a date (row 1) raise `InvalidRequest`.
+  history:
+  - at: "2026-12-13T00:01:51Z"
+    field: text
+    was: "Which error class each `valid_at` refusal in row 7 raises."
+    why: |-
+      Phase 1 built it: each refusal names a grain the instant cannot reach, which is what UnreachableAtGrain means; none is a malformed request
+    from: p1#14
+  - at: "2026-12-13T00:01:58Z"
+    field: grade
+    was: OPEN
+    why: |-
+      Decided in phase 1 (p1#14) with the lean; ASSUMED so the owner can still flip it
+  - at: "2026-12-13T00:01:58Z"
+    field: options
+    was:
+    - |-
+      UnreachableAtGrain for all five: one class to catch, as S-0055/D-8's declines are
+    - |-
+      InvalidRequest for the request-shape refusals (date role, several marts, any_of), UnreachableAtGrain for the metric and mart ones
+    - "a new UnreachableAtGrain subclass: a new public name"
+    why: |-
+      Decided in phase 1 (p1#14) with the lean; ASSUMED so the owner can still flip it
+  - at: "2026-12-13T00:01:58Z"
+    field: lean
+    was: |-
+      UnreachableAtGrain for all five: one class to catch, as S-0055/D-8's declines are
+    why: |-
+      Decided in phase 1 (p1#14) with the lean; ASSUMED so the owner can still flip it
+- id: 9
+  grade: ASSUMED
+  text: |-
+    `qualify_as_of` gains `AsOfState.INSTANT`, admitted on the `AS_OF` basis and cited as R004 with `DECLARED` provenance. R022 is registered with the statement "a relation unique at a historical entity's key keeps its rows when it is left-joined to that entity read at one instant", resting on the branch aggregate grouping by the key (`DERIVED`), the R004 dependency at the instant, and a `many_to_one` or `one_to_one` relationship. `PlanNode` gains `ReadVersions(entity, at, keys, attributes, proof)`, and `SemanticPlan.check` rejects one whose proof is missing or not closed.
+  paths:
+  - src/bloomery/semantic/proof.py
+  - src/bloomery/semantic/plan.py
+- id: 10
+  grade: ASSUMED
+  text: |-
+    `Explanation` gains `valid_at: datetime | None = None`, appended last; `render()` adds one line, `  valid at: <instant>`, only when it is set, so every existing exact-string pin holds.
+- id: 11
+  grade: ASSUMED
+  text: |-
+    Under a `paramstyle` the instant is a bound parameter, so `shape` is equal across instants and `fingerprint` differs; inline, it is a timestamp literal built as a sqlglot node and rendered through the dialect port, never spliced as text.
+- id: 12
+  grade: ASSUMED
+  text: |-
+    A request with `valid_at` that reads no type2 dimension produces the same SQL, params and fingerprint as the request without it, plus the warning "valid_at <instant> reads no scd: type2 dimension in this request; ignored".
+- id: 13
+  grade: ASSUMED
+  text: |-
+    The row policy is applied on the mart's rows inside the branch, at the mart's own reading, never at the instant.
+- id: 14
+  grade: ASSUMED
+  text: |-
+    No overlap audit ships with this spec: the version lookup rests on non-overlapping intervals per key, the premise R004 already rests on for the mart as-of join. An overlap audit is a follow-up.
+- id: 15
+  grade: ASSUMED
+  text: |-
+    The request field is `valid_at` and the phase-2 CLI flag is `--valid-at`; no command gains `--as-of` (S-0073/D-2).

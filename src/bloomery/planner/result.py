@@ -15,6 +15,7 @@ output is locked by tests — change it deliberately.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Literal
 
 from bloomery.planner.request import Scalar
@@ -112,6 +113,9 @@ class Explanation:
     #: of the old two fields is told about one of several rather than
     #: something that is not true of any.
     branches: tuple[BranchSource, ...] = ()
+    #: The instant every ``scd: type2`` dimension was read at, as the request
+    #: normalized it, or ``None`` where each fact read its own (S-0100/D-10).
+    valid_at: datetime | None = None
 
     # ....................... #
 
@@ -132,6 +136,9 @@ class Explanation:
         rendered_filters = "; ".join(self.filters) if self.filters else "(none)"
         lines.append(f"  filters:  {rendered_filters}")
         lines.append(f"  policy:   {'applied' if self.policy_applied else 'not applied'}")
+
+        if self.valid_at is not None:
+            lines.append(f"  valid at: {self.valid_at.isoformat()}")
 
         return "\n".join(lines)
 

@@ -7,3 +7,13 @@ entries:
 - n: 1
   at: "2026-12-12T22:27:52Z"
   audit: "3 LOCKED rows: 3 hold, 0 not built, 0 superseded, 0 contradict"
+- n: 2
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:40Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided

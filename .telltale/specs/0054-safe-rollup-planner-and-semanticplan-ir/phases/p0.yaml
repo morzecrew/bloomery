@@ -73,3 +73,43 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_semantic/test_plan.py -q -k beneath_a_computed` 1 passed
   action: decided
+- n: 8
+  decision: 11
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:41Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to filters.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 9
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:41Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to filters.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 10
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:41Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to plan.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 11
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:41Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to semantic_plan.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided

@@ -439,6 +439,11 @@ RULES: Final[dict[str, Rule]] = {
             "R021",
             "two columns declared roles of one dimension draw from one value set and compare",
         ),
+        Rule(
+            "R022",
+            "a relation unique at a historical entity's key keeps its rows when it is "
+            "left-joined to that entity read at one instant",
+        ),
     )
 }
 

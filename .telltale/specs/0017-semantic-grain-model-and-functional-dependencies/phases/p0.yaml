@@ -19,3 +19,33 @@ entries:
   at: "2026-12-12T22:27:52Z"
   audit: |-
     9 LOCKED rows: 8 hold, 0 not built, 1 superseded (row 11 by row 19), 0 contradict
+- n: 3
+  decision: 20
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:40Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 4
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:40Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 5
+  decision: 7
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:40Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to __init__.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided

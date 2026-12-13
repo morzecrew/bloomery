@@ -86,3 +86,33 @@ entries:
     The branch adds one execution test to tests/execution/test_period_over_period.py, pinning that a cumulative distinct_count counts each window's distinct values (S-0050 row 6 as amended). The existing cases and the seed are unchanged, so the row holds.
   evidence: "`uv run pytest tests/execution/test_period_over_period.py -q` 15 passed"
   action: decided
+- n: 8
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:40Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to semantic_plan.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 9
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:40Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to test_plan.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided
+- n: 10
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:01:41Z"
+  attempt: 1
+  claim: |-
+    Holds under S-0100 phase 1 (valid_at): the change to semantic_plan.py adds the instant path beside the existing one and changes nothing this row governs
+  evidence: "`just test` 6849 passed, 22 skipped"
+  action: decided

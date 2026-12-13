@@ -74,6 +74,8 @@ from bloomery.typing import (
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from bloomery.ir import MartIR
     from bloomery.planner.names import ResolvedDimension
     from bloomery.planner.policy import RowPolicy
@@ -181,12 +183,18 @@ def _mismatch(
 # ....................... #
 
 
-def _quoted(text: str, *, dimension: str) -> str:
+def _quoted(text: str, *, dimension: str, template: bool = True) -> str:
+    """``text`` as a quoted literal. ``template`` neutralizes Jinja braces,
+    which only MetricFlow's where-filter template reads: SQL the planner writes
+    itself is never rendered as one, so there a brace is a brace (S-0100/D-11)."""
+
     if "\x00" in text:
         msg = f"filter value for {dimension!r} contains a NUL byte — refused"
         raise InvalidRequest(msg)
 
     escaped = text.replace("'", "''")
+    if not template:
+        return f"'{escaped}'"
     neutral = "".join(_BRACES.get(char, char) for char in escaped)
     return f"'{neutral}'"
 
@@ -297,7 +305,7 @@ def _typed(value: Scalar, declared: LogicalType, *, dimension: str) -> Scalar:
 # ....................... #
 
 
-def _literal(value: Scalar, declared: LogicalType, *, dimension: str) -> str:
+def _literal(value: Scalar, declared: LogicalType, *, dimension: str, template: bool = True) -> str:
     """One typed SQL literal, from :func:`_typed`'s value."""
 
     typed = _typed(value, declared, dimension=dimension)
@@ -306,7 +314,7 @@ def _literal(value: Scalar, declared: LogicalType, *, dimension: str) -> str:
         case bool():
             return "TRUE" if typed else "FALSE"
         case str():
-            return _quoted(typed, dimension=dimension)
+            return _quoted(typed, dimension=dimension, template=template)
         case datetime():
             return f"TIMESTAMP '{typed.isoformat(sep=' ')}'"
         case date():
@@ -318,7 +326,9 @@ def _literal(value: Scalar, declared: LogicalType, *, dimension: str) -> str:
 # ....................... #
 
 
-def _pattern_literal(value: Scalar, declared: LogicalType, *, dimension: str) -> str:
+def _pattern_literal(
+    value: Scalar, declared: LogicalType, *, dimension: str, template: bool = True
+) -> str:
     """One ``like``/``ilike`` pattern (rule 4): the caller-owned pattern as a
     quoted literal with the fixed ``ESCAPE`` clause appended by the caller —
     nothing escaped here beyond injection safety (quote doubling, NUL,
@@ -327,7 +337,7 @@ def _pattern_literal(value: Scalar, declared: LogicalType, *, dimension: str) ->
     if not isinstance(declared, StringType) or not isinstance(value, str):
         raise _mismatch(dimension, declared, value, "a string dimension and pattern")
 
-    return _quoted(value, dimension=dimension)
+    return _quoted(value, dimension=dimension, template=template)
 
 
 # ....................... #
@@ -353,11 +363,21 @@ def _predicate(
     mart: MartIR,
     entity: str,
     binds: Binds | None = None,
+    reference_of: Callable[[ResolvedDimension], str] | None = None,
 ) -> str:
     """One rendered predicate: a ``{{ Dimension('<validated dunder>') }}``
     reference plus typed literals — nothing else ever enters the template
-    (rule 2)."""
-    reference = f"{{{{ Dimension('{group_by_name(resolved, entity=entity)}') }}}}"
+    (rule 2).
+
+    ``reference_of`` renders the column reference instead, for a predicate
+    the planner applies in SQL of its own rather than in MetricFlow's
+    template; the literals and binds are the same (S-0100/D-11)."""
+    template = reference_of is None
+    reference = (
+        f"{{{{ Dimension('{group_by_name(resolved, entity=entity)}') }}}}"
+        if reference_of is None
+        else reference_of(resolved)
+    )
     declared = _column_type(mart, resolved.name)
     dimension = resolved.name
     op = predicate.op
@@ -367,7 +387,7 @@ def _predicate(
         # Bound, the value is the typed one the literal would have spelled,
         # checked by the same rules (S-0097/D-4).
         if binds is None:
-            return _literal(value, declared, dimension=dimension)
+            return _literal(value, declared, dimension=dimension, template=template)
         return binds.marker(_typed(value, declared, dimension=dimension))
 
     if op in COMPARISON_OPS:
@@ -382,7 +402,7 @@ def _predicate(
         subject = reference if op is Op.LIKE else f"LOWER({reference})"
         matches: list[str] = []
         for value in values:
-            pattern = _pattern_literal(value, declared, dimension=dimension)
+            pattern = _pattern_literal(value, declared, dimension=dimension, template=template)
             if binds is not None:
                 # The whole pattern binds; `ESCAPE '\\'` stays text (S-0097/D-3).
                 pattern = binds.marker(_typed(value, declared, dimension=dimension))
@@ -410,6 +430,7 @@ def _clause(
     mart: MartIR,
     entity: str,
     binds: Binds | None = None,
+    reference_of: Callable[[ResolvedDimension], str] | None = None,
 ) -> str:
     """One rendered where-constraint per clause (S-0032/D-11): an ``AnyOf``
     group is a parenthesized ``OR``-join — **always** parenthesized, since
@@ -417,7 +438,9 @@ def _clause(
     matching ``b``."""
     predicates = clause_predicates(clause)
     rendered = tuple(
-        _predicate(predicate, resolved, mart=mart, entity=entity, binds=binds)
+        _predicate(
+            predicate, resolved, mart=mart, entity=entity, binds=binds, reference_of=reference_of
+        )
         for predicate, resolved in zip(predicates, resolutions, strict=True)
     )
 
