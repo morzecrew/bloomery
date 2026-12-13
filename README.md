@@ -17,10 +17,11 @@
 **bloomery** compiles declarative data specs into SQLMesh, dbt and Cube artifacts, a
 MetricFlow manifest, and SQL for metric requests. It is a pure function: it runs nothing,
 orchestrates nothing, reads no warehouse and calls no LLM — SQLMesh, dbt and Cube run what
-it emits — and it returns byte-identical output for the same specs.
+it emits — and the same specs compiled by the same release give byte-identical output.
 
-Your specs declare what SQL cannot: **grains, units, tax bases and additivity**. So
-bloomery refuses the model that runs fine and returns the wrong number:
+Your specs declare what SQL cannot: **grains, units, tax bases and additivity**. bloomery
+refuses to compile a model that does not preserve them, and to plan a query it cannot
+derive from them. This model would run fine and return the wrong number:
 
 ```text
 GuardrailError:
@@ -32,6 +33,10 @@ GuardrailError:
     it overstates. Fix: remove it from this mart's measures, or serve it from a mart at
     grain 'order'
 ```
+
+It checks what you declared, not whether your declarations are true of your data:
+[what bloomery proves](https://morzecrew.github.io/bloomery/latest/concepts/what-bloomery-proves/)
+draws that line.
 
 ## Install
 
@@ -70,7 +75,6 @@ through both, and [`examples/quickstart/`](examples/quickstart/) runs them.
 ## Learn more
 
 - [Documentation](https://morzecrew.github.io/bloomery/latest/)
-- [What bloomery proves](https://morzecrew.github.io/bloomery/latest/concepts/what-bloomery-proves/), and what it cannot
 - [Examples](examples/): the quickstart, specs it refuses, SQLMesh, dbt and Cube running,
   a lakehouse, a retrieval manifest
 - [Stability](https://morzecrew.github.io/bloomery/latest/reference/stability/) and the [changelog](CHANGELOG.md)
