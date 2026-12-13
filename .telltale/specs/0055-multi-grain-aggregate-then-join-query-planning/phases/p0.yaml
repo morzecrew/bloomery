@@ -5,6 +5,53 @@ spec: 55
 phase: 0
 entries:
 - n: 1
+  at: "2026-12-12T22:27:53Z"
+  audit: "8 LOCKED rows: 8 hold, 0 not built, 0 superseded, 0 contradict"
+- n: 2
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided
+- n: 3
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided
+- n: 4
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided
+- n: 5
+  decision: 12
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch adds one test to tests/unit/test_planner/test_metricflow_planner.py, a ratio a mart lists among its measures (S-0071 row 2); it fails with the fix reverted. No existing case changed, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_metricflow_planner.py -q -k ratio_a_mart_lists` 1 passed
+  action: decided
+- n: 6
   decision: 10
   grade: LOCKED
   kind: resolved
@@ -14,7 +61,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to plan.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 2
+- n: 7
   decision: 11
   grade: LOCKED
   kind: resolved
@@ -24,7 +71,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to metricflow_planner.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 3
+- n: 8
   decision: 1
   grade: LOCKED
   kind: resolved
@@ -34,7 +81,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to plan.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 4
+- n: 9
   decision: 2
   grade: LOCKED
   kind: resolved
@@ -44,7 +91,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to semantic_plan.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 5
+- n: 10
   decision: 3
   grade: LOCKED
   kind: resolved
@@ -54,7 +101,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to semantic_plan.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 6
+- n: 11
   decision: 9
   grade: LOCKED
   kind: resolved

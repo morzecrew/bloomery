@@ -954,3 +954,22 @@ def test_a_join_key_is_a_group_by_the_mart_answers(fixture: str, metric: str, di
     )
 
     assert dimension in {column.name for column in plan.columns}
+
+
+def test_a_ratio_a_mart_lists_among_its_measures_is_computed_not_stored() -> None:
+    """S-0071/D-2: a mart may list a ratio as a measure, and MetricFlow still
+    computes it from its components. Treated as stored, the plan's R008 fact
+    was false, `build` withheld it, and the request raised `InvariantViolated`
+    where it had been answered (found by the 2026-12 spec audit)."""
+    listed = variant_ir(
+        "non_additive_aov",
+        metrics=("    additivity: ratio\n", "    additivity: ratio\n    grain: order\n"),
+        marts=("measures: [order_count, revenue]", "measures: [order_count, revenue, average_order_value]"),
+    )
+    request = MetricRequest(metrics=("average_order_value",))
+    plan = make_planner().plan(listed, request, dialect="duckdb")
+
+    assert plan.semantic is not None
+    assert "compute" in plan.semantic.shape
+    # The same SQL as the mart that does not list it: listing changes no answer.
+    assert plan.sql == make_planner().plan(fixture_ir("non_additive_aov"), request, dialect="duckdb").sql

@@ -16,6 +16,10 @@ entries:
     `git diff --name-only origin/main -- 'src/bloomery/semantic/**' | grep -vc AGENTS.md` 0
   action: decided
 - n: 2
+  at: "2026-12-12T22:27:52Z"
+  audit: |-
+    9 LOCKED rows: 8 hold, 0 not built, 1 superseded (row 11 by row 19), 0 contradict
+- n: 3
   decision: 20
   grade: LOCKED
   kind: resolved
@@ -25,7 +29,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 3
+- n: 4
   decision: 3
   grade: LOCKED
   kind: resolved
@@ -35,7 +39,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to proof.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 4
+- n: 5
   decision: 7
   grade: LOCKED
   kind: resolved

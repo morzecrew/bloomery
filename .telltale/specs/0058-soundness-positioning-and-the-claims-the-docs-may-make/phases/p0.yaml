@@ -1,0 +1,33 @@
+# telltale: the audit log of spec 0058: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 58
+phase: 0
+entries:
+- n: 1
+  decision: 4
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    README.md:61 says the system may not answer wrongly without saying so, which names no declared facts, time or exclusion, and a wrong declaration makes it false.
+  evidence: README.md:61
+  action: halted
+  options:
+  - |-
+    change the README: rewrite the sentence to answer the four questions, or delete it
+  lean: change the README
+- n: 2
+  at: "2026-12-12T22:27:53Z"
+  audit: "4 LOCKED rows: 3 hold, 0 not built, 0 superseded, 1 contradict (p0#1)"
+- n: 3
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:07:01Z"
+  attempt: 1
+  claim: |-
+    Answers p0#1 in the README: the sentence under the guardrail example now says what is proven from what (the declared grains), when (compile time, before any SQL runs) and what is outside it (whether a declared grain is right about the data).
+  evidence: README.md:61
+  action: decided

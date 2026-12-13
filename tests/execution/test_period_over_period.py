@@ -433,3 +433,45 @@ def test_the_filter_is_reported_in_the_explanation(
     (measure,) = plan.explanation.measures
 
     assert "restricted to status eq ['paid']" in measure.note
+
+
+def test_a_cumulative_distinct_count_counts_the_window_not_its_days(
+    conn: duckdb.DuckDBPyConnection,
+) -> None:
+    """S-0050/D-6 admits `distinct_count`: MetricFlow lowers the window as a join
+    of each spine day to the rows inside it and counts distinct values over
+    that join, so the answer is the window's distinct count — never the sum of
+    the days' counts, which is what would make it wrong.
+
+    The seed tells the two apart: 03-01 web, 03-04 store, 03-05 web. On 03-05
+    the trailing week holds two channels, where the days' counts sum to three;
+    by 03-11 the month holds two, where they sum to four.
+    """
+    ir = variant_ir(
+        "  channels_7d:\n"
+        "    grain: sale\n"
+        "    additivity: distinct_count\n"
+        "    agg: count_distinct\n"
+        '    expr: "channel"\n'
+        '    cumulative: {window: "7 days"}\n'
+        "  channels_mtd:\n"
+        "    grain: sale\n"
+        "    additivity: distinct_count\n"
+        "    agg: count_distinct\n"
+        '    expr: "channel"\n'
+        "    cumulative: {grain_to_date: month}\n",
+        served="channels_7d, channels_mtd",
+    )
+    plan = PLANNER.plan(
+        ir,
+        MetricRequest(
+            metrics=("channels_7d", "channels_mtd"),
+            dimensions=("sold_day",),
+            time_grain=TimeGrain.DAY,
+        ),
+        dialect="duckdb",
+    )
+    rows = {normalize_month(row[0]): tuple(row[1:]) for row in conn.execute(plan.sql).fetchall()}
+
+    assert rows[date(2024, 3, 5)] == (2, 2)
+    assert rows[date(2024, 3, 11)] == (2, 2)

@@ -44,12 +44,22 @@ decisions:
 - id: 5
   grade: LOCKED
   text: |-
-    No cloud credential is reachable from an untrusted pull request and `just test` never requires one: live lanes run on `main`, releases, schedules and manual dispatch, behind a GitHub Environment, with compile-only and execution lanes as separate jobs
+    No cloud credential is reachable from an untrusted pull request and `just test` never requires one: live lanes run on `main`, releases, schedules and manual dispatch, behind a GitHub Environment, and the execution corpus runs only when a repository variable enables it, in the compile-only lane's job or a job of its own
 
-    Consequence: A fork's pull request runs the offline tiers and skips the live ones with a stated reason, and the default cloud lane cannot accidentally scan or bill; the credential is isolated from unrelated jobs by the Environment's protection rules.
+    Consequence: A fork's pull request runs the offline tiers and skips the live ones with a stated reason, and the default cloud lane cannot accidentally scan or bill. The credential is isolated from unrelated jobs by the Environment's protection rules.
   paths:
   - ".github/workflows/**"
   - justfile
+  history:
+  - at: "2026-12-12T23:05:14Z"
+    field: text
+    was: |-
+      No cloud credential is reachable from an untrusted pull request and `just test` never requires one: live lanes run on `main`, releases, schedules and manual dispatch, behind a GitHub Environment, with compile-only and execution lanes as separate jobs
+
+      Consequence: A fork's pull request runs the offline tiers and skips the live ones with a stated reason, and the default cloud lane cannot accidentally scan or bill; the credential is isolated from unrelated jobs by the Environment's protection rules.
+    why: |-
+      The execution corpus runs in the compile-only lane's job when its repository variable is set (ci.yml), so the two lanes are not always separate jobs
+    from: p0#7
 - id: 6
   grade: ASSUMED
   text: |-

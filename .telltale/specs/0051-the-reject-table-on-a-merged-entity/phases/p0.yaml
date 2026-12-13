@@ -1,0 +1,44 @@
+# telltale: the audit log of spec 0051: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 51
+phase: 0
+entries:
+- n: 1
+  decision: 6
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    _sole_source was removed in 816b48dc, and the quality mart has a merged form whose source label joins every source relation.
+  evidence: src/bloomery/emit/lower/quality_mart.py:88-91
+  action: halted
+  proposal: |-
+    LOCKED: Supersedes row 6. The quality mart has a merged form: a merged entity's source label joins every source relation with `+` (`src/bloomery/emit/lower/quality_mart.py`), and `_sole_source` is removed.
+  options:
+  - "add a superseding row: the code moved in 816b48dc"
+  lean: add a superseding row
+- n: 2
+  at: "2026-12-12T22:27:53Z"
+  audit: "4 LOCKED rows: 3 hold, 0 not built, 0 superseded, 1 contradict (p0#1)"
+- n: 3
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided
+- n: 4
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided

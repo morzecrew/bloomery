@@ -27,6 +27,53 @@ entries:
     `git diff --name-only origin/main -- 'src/bloomery/planner/**' | grep -vc AGENTS.md` 0
   action: decided
 - n: 3
+  at: "2026-12-12T22:27:53Z"
+  audit: "6 LOCKED rows: 6 hold, 0 not built, 0 superseded, 0 contradict"
+- n: 4
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided
+- n: 5
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided
+- n: 6
+  decision: 11
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided
+- n: 7
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:06:48Z"
+  attempt: 1
+  claim: |-
+    Holds: the new test plans a nested offset read; the Offset node it asserts carries its proof, and no multiplicity-changing node was added
+  evidence: |-
+    `uv run pytest tests/unit/test_semantic/test_plan.py -q -k beneath_a_computed` 1 passed
+  action: decided
+- n: 8
   decision: 11
   grade: LOCKED
   kind: resolved
@@ -36,7 +83,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to filters.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 4
+- n: 9
   decision: 1
   grade: LOCKED
   kind: resolved
@@ -46,7 +93,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to filters.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 5
+- n: 10
   decision: 2
   grade: LOCKED
   kind: resolved
@@ -56,7 +103,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to plan.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 6
+- n: 11
   decision: 4
   grade: LOCKED
   kind: resolved

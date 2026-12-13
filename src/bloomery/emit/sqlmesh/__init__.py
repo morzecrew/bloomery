@@ -91,7 +91,12 @@ from bloomery.emit.lower import (
     rollup_select,
     text_literal,
 )
-from bloomery.emit.lower.silver import THIS_MODEL, key_unique_audit, key_unique_audit_select
+from bloomery.emit.lower.silver import (
+    COLLISION_NOTE,
+    THIS_MODEL,
+    key_unique_audit,
+    key_unique_audit_select,
+)
 from bloomery.emit.steps import step_artifacts
 from bloomery.errors import UnsupportedByTarget, guaranteed
 from bloomery.ir import (
@@ -286,7 +291,7 @@ _COLLISION_AUDIT_ENVELOPE = jinja2.Template(
 -- disposition (D5) — a key in two sources is either genuine duplication or a
 -- shared key space by accident, and both are refusals. Flagging it would let a
 -- double-counted entity into the warehouse marked merely suspect.
-AUDIT (
+{{ note }}AUDIT (
   name {{ name }}
 );
 
@@ -936,6 +941,7 @@ def _quality_audits(entity: EntityIR, ctx: EmitContext) -> tuple[list[str], list
         content = _COLLISION_AUDIT_ENVELOPE.render(
             fingerprint=ctx.fingerprint,
             name=name,
+            note=COLLISION_NOTE,
             select=ctx.dialect.render(collision_audit_select(entity, ctx)),
         )
         artifacts.append(

@@ -13,12 +13,20 @@ decisions:
 - id: 2
   grade: LOCKED
   text: |-
-    **Every case is hand-checkable — 3–20 rows, deterministic, order-independent.** A corpus case a reviewer cannot verify by eye is a test asserting whatever the implementation did on the day it was written, which is the failure mode this corpus is meant to catch in *other* people's pipelines.
+    **Every case is hand-checkable: 2–20 rows, deterministic, order-independent.** A corpus case a reviewer cannot verify by eye is a test asserting whatever the implementation did on the day it was written, which is the failure mode this corpus is meant to catch in *other* people's pipelines.
   paths:
   - tests/fixtures/semantic_corpus/001-order-shipping-fanout/data/rows.sql
   - tests/fixtures/semantic_corpus/003-scd2-unqualified-join/problem.md
   - tests/fixtures/semantic_corpus/006-two-grains-one-request/data/rows.sql
   - tests/unit/test_semantic_corpus_guard.py
+  history:
+  - at: "2026-12-12T23:05:14Z"
+    field: text
+    was: |-
+      **Every case is hand-checkable — 3–20 rows, deterministic, order-independent.** A corpus case a reviewer cannot verify by eye is a test asserting whatever the implementation did on the day it was written, which is the failure mode this corpus is meant to catch in *other* people's pipelines.
+    why: |-
+      The corpus holds two-row cases, and a two-row case is as hand-checkable as a three-row one
+    from: p0#5
 - id: 3
   grade: LOCKED
   text: |-

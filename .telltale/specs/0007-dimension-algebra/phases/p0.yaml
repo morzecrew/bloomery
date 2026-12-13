@@ -5,6 +5,9 @@ spec: 7
 phase: 0
 entries:
 - n: 1
+  at: "2026-12-12T22:27:52Z"
+  audit: "3 LOCKED rows: 3 hold, 0 not built, 0 superseded, 0 contradict"
+- n: 2
   decision: 2
   grade: LOCKED
   kind: resolved

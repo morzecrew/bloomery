@@ -5,6 +5,88 @@ spec: 50
 phase: 0
 entries:
 - n: 1
+  decision: 3
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    The reference checker walks DerivedSpec.inputs by alias, so a refusal names its input, while the template merge reads DerivedSpec.input_metrics: two readings, not one helper.
+  evidence: src/bloomery/resolve/refs.py:403-416
+  action: halted
+  proposal: |-
+    LOCKED: **Derived inputs are unioned into `requires_metrics` by the template merge, never written twice by the author.** The merge reads `DerivedSpec.input_metrics`; the reference checker, which runs before the merge, walks the same `DerivedSpec.inputs` mapping by alias so a refusal names the input it is about.
+  options:
+  - |-
+    amend the row: both read one mapping on the spec model, and the alias is what the refusal names
+  - |-
+    route the checker through input_metrics: loses the alias from the refusal's source path
+  lean: amend the row
+- n: 2
+  decision: 6
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    A cumulative metric with additivity: distinct_count compiles: the guard refuses only non_additive, ratio and semi_additive.
+  evidence: src/bloomery/guardrails/metrics.py:568-570
+  action: halted
+  proposal: |-
+    LOCKED: A cumulative metric is `additive` and keeps its own measure; `cumulative:` on any other additivity, `distinct_count` included, is refused as `InvalidMetricShape`.
+  options:
+  - |-
+    change the code: refuse distinct_count with cumulative, since a running distinct count is not a sum of per-period distinct counts
+  - |-
+    amend the row to admit distinct_count: needs evidence MetricFlow computes a running distinct count correctly
+  lean: change the code
+- n: 3
+  at: "2026-12-12T22:27:53Z"
+  audit: |-
+    12 LOCKED rows: 10 hold, 0 not built, 0 superseded, 2 contradict (p0#1, p0#2)
+- n: 4
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:47Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided
+- n: 5
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:47Z"
+  attempt: 1
+  claim: |-
+    The branch adds one execution test to tests/execution/test_period_over_period.py, pinning that a cumulative distinct_count counts each window's distinct values (S-0050 row 6 as amended). The existing cases and the seed are unchanged, so the row holds.
+  evidence: "`uv run pytest tests/execution/test_period_over_period.py -q` 15 passed"
+  action: decided
+- n: 6
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided
+- n: 7
+  decision: 8
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch adds one execution test to tests/execution/test_period_over_period.py, pinning that a cumulative distinct_count counts each window's distinct values (S-0050 row 6 as amended). The existing cases and the seed are unchanged, so the row holds.
+  evidence: "`uv run pytest tests/execution/test_period_over_period.py -q` 15 passed"
+  action: decided
+- n: 8
   decision: 1
   grade: LOCKED
   kind: resolved
@@ -14,7 +96,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to semantic_plan.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 2
+- n: 9
   decision: 2
   grade: LOCKED
   kind: resolved
@@ -24,7 +106,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to test_plan.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 3
+- n: 10
   decision: 5
   grade: LOCKED
   kind: resolved

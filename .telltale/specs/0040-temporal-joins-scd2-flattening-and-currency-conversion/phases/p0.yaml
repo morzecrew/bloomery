@@ -16,6 +16,62 @@ entries:
     `uv run pytest tests/unit/test_exposure_readiness.py tests/unit/test_evidence.py tests/unit/test_cli.py tests/unit/test_advisories.py tests/unit/test_package.py tests/property/test_compile_properties.py -q` 441 passed, 6 skipped
   action: decided
 - n: 2
+  decision: 4
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    convert lowers to a dated-rate lookup when the catalog declares fx_rates: and raises UnsupportedByTarget only when it does not; its typecheck changed to three arguments.
+  evidence: src/bloomery/emit/lower/silver.py:490-512
+  action: halted
+  proposal: |-
+    LOCKED: Supersedes row 4. `convert` lowers, on every dialect, to a lookup against the catalog's `fx_rates:` relation at the row's own anchor, and raises `UnsupportedByTarget` at emit only when the catalog declares no `fx_rates:`. The transform takes three arguments.
+  options:
+  - |-
+    add a superseding row: the code follows the spec's own section 5.4 (commit c5acc255)
+  - "restore the unconditional refusal: removes shipped currency conversion"
+  lean: add a superseding row
+- n: 3
+  decision: 6
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    Phase 2 shipped: as_of_conditions is the one as-of predicate, built by both the mart as-of join and the FX rate lookup, and FxRates is a catalog type.
+  evidence: src/bloomery/emit/lower/predicates.py:136
+  action: halted
+  proposal: |-
+    LOCKED: Supersedes row 6. Phase 2 (as-of join, FX relation) shipped as one construct: `as_of_conditions` in `src/bloomery/emit/lower/predicates.py` is the predicate the mart as-of join (`emit/lower/marts.py`) and the FX rate lookup (`emit/lower/silver.py`) both build.
+  options:
+  - "add a superseding row; the one-construct half of row 6 held"
+  lean: add a superseding row
+- n: 4
+  at: "2026-12-12T22:27:52Z"
+  audit: |-
+    6 LOCKED rows: 3 hold, 0 not built, 1 superseded (row 2 by Spec 0080 row 1), 2 contradict (p0#2, p0#3)
+- n: 5
+  decision: 18
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:47Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided
+- n: 6
+  decision: 19
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:47Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided
+- n: 7
   decision: 1
   grade: LOCKED
   kind: resolved
@@ -25,7 +81,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to flatten.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 3
+- n: 8
   decision: 2
   grade: LOCKED
   kind: resolved

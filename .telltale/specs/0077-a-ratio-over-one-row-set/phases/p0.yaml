@@ -48,3 +48,7 @@ entries:
   evidence: |-
     `git diff --name-only origin/main -- 'src/bloomery/emit/cube/__init__.py' 'src/bloomery/ir/nodes.py' 'src/bloomery/semantic/additivity.py' 'src/bloomery/spec/quality.py' 'tests/fixtures/semantic_corpus/008-ratio-rollup/**' 'tests/fixtures/semantic_corpus/009-null-denominator/**' | grep -vc AGENTS.md` 0
   action: decided
+- n: 5
+  at: "2026-12-12T22:27:54Z"
+  audit: |-
+    6 LOCKED rows: 5 hold, 0 not built, 1 superseded (row 14 by row 16), 0 contradict

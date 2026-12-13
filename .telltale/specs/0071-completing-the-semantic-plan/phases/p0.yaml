@@ -5,6 +5,58 @@ spec: 71
 phase: 0
 entries:
 - n: 1
+  decision: 2
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    A ratio metric listed in a mart's measures compiles, and a request for it, answered before 38dd7a6a, now raises InvariantViolated from plan(): _measures_are_embedded admits only _STATABLE additivities, build returns None, and guaranteed() raises.
+  evidence: src/bloomery/planner/semantic_plan.py:660-663
+  action: halted
+  options:
+  - |-
+    change the code: build a semantic plan for an embedded ratio or non-additive measure
+  - |-
+    change the code: refuse such a measure in a mart at compile time; a refusal where an answer existed is what this row rules out
+  lean: build the semantic plan
+- n: 2
+  at: "2026-12-12T22:27:54Z"
+  audit: "3 LOCKED rows: 2 hold, 0 not built, 0 superseded, 1 contradict (p0#1)"
+- n: 3
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:49Z"
+  attempt: 1
+  claim: |-
+    The branch changes only _partition in planner/semantic_plan.py: a metric a mart lists among its measures counts as stored only when one aggregate states it (additive, distinct_count, semi_additive), and is otherwise computed from its components (S-0071 row 2). A request that planned before plans the same, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
+  action: decided
+- n: 4
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:07:01Z"
+  attempt: 1
+  claim: |-
+    Answers p0#1 in code: _partition counted a computed metric a mart lists among its measures as stored, so build() withheld the plan and plan() raised InvariantViolated. It now counts as stored only a metric one aggregate states, and a listed ratio gets a semantic plan with the same SQL as when it is not listed.
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_metricflow_planner.py -q -k ratio_a_mart_lists` 1 passed (1 failed with the fix reverted)
+  action: decided
+- n: 5
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T00:06:48Z"
+  attempt: 1
+  claim: |-
+    Holds, and more of it: a shifted read beneath a computed input now gets its Offset node with the R017 proof, where before the plan stated no node for it at all
+  evidence: |-
+    `uv run pytest tests/unit/test_semantic/test_plan.py -q -k beneath_a_computed` 1 passed
+  action: decided
+- n: 6
   decision: 1
   grade: LOCKED
   kind: resolved
@@ -14,7 +66,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to result.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 2
+- n: 7
   decision: 2
   grade: LOCKED
   kind: resolved
@@ -24,7 +76,7 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to semantic_plan.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
-- n: 3
+- n: 8
   decision: 3
   grade: LOCKED
   kind: resolved

@@ -6,6 +6,9 @@
 -- disposition (D5) — a key in two sources is either genuine duplication or a
 -- shared key space by accident, and both are refusals. Flagging it would let a
 -- double-counted entity into the warehouse marked merely suspect.
+-- If the sources name one real-world thing under keys of their own, this is not a
+-- merge: resolve the identities in a Tier 3 step first, and map the step's output
+-- (S-0041/D-5; see "Resolve identities across systems").
 AUDIT (
   name order_line_source_collision
 );
