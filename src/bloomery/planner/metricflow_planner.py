@@ -58,6 +58,7 @@ from bloomery.errors import (
     UnreachableAtGrain,
     guaranteed,
 )
+from bloomery.ir import COMPUTED
 from bloomery.naming import DefaultNaming
 from bloomery.planner import semantic_plan
 from bloomery.planner.result import ColumnDescriptor, QueryPlan
@@ -913,12 +914,18 @@ def _counted(
     """The output aliases of the projected ``count`` and ``count_distinct``
     metrics, cumulative ones included: the columns :func:`_zeroed` answers 0
     for (S-0101/D-1). A measure column always names a metric of the IR, so a
-    missing one is a planner bug and raises rather than going unzeroed."""
+    missing one is a planner bug and raises rather than going unzeroed.
+
+    A metric computed over others (``COMPUTED``: a ratio, a non-additive
+    expression) emits no measure, so its ``agg:`` aggregates nothing, and an
+    ``agg: count`` written on one anyway must not turn its NULL into 0."""
 
     return tuple(
         column.sql_alias
         for column in columns
-        if column.role == "measure" and metrics_by_name[column.name].agg in _COUNTED
+        if column.role == "measure"
+        and metrics_by_name[column.name].additivity not in COMPUTED
+        and metrics_by_name[column.name].agg in _COUNTED
     )
 
 

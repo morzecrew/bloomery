@@ -42,3 +42,7 @@ entries:
   at: "2026-12-13T03:10:00Z"
   review: |-
     8 findings: 6 fixed, 2 logged. Logged: (p1#2) MetricFlow's offset join returns groups only an offset input reaches, so row 2's 'stays absent' was wrong and its count there reads 0; (p1#3) a cumulative count is zeroed, which row 1 did not say; both proposals amend the rows after the phase. Fixed: wide-marts.md said a filtered-out composed count reads NULL; the unit tests used hand-written stand-ins for MetricFlow's text, and now also plan real statements on every path and dialect (15 cases, all failing with _zeroed disabled); the valid_at test now asserts the distinct count's refusal; _counted indexes the metric map rather than skipping a column it cannot find; the CHANGELOG records the composed distinct count's NULL becoming 0; the offset test asserts every row. Cited, not changed: S-0055/D-13's NULL measures become 0 for counts, D-18's LOCKED join shape untouched (p1#4, S-0055 p0#14).
+- n: 6
+  at: "2026-12-13T03:29:06Z"
+  note: |-
+    After review on #448: _counted read agg alone, so a ratio that also writes agg: count (no admission stage refuses it, and the emitter ignores it) had its NULL wrapped to 0. _counted now skips COMPUTED metrics, those that emit no measure, which is the property the emitter and names._measure_type already ask. tests/unit/test_planner/test_zeroed.py's ratio-declaring-a-count-agg case fails on all three dialects with the exclusion removed.

@@ -149,6 +149,12 @@ _CUMULATIVE_COUNT = variant_ir(
     marts=("measures: [", "measures: [sale_count_mtd, "),
 )
 
+#: A ratio that also writes `agg: count`, which no admission stage refuses and
+#: the emitter ignores: it emits no measure, so its NULL must stay NULL.
+_RATIO_WITH_AGG = variant_ir(
+    "non_additive_aov", metrics=("    additivity: ratio\n", "    additivity: ratio\n    agg: count\n")
+)
+
 REAL = {
     "grouped-ordered-limited": (
         fixture_ir("non_additive_aov"),
@@ -163,6 +169,11 @@ REAL = {
     "beside-a-ratio": (
         fixture_ir("non_additive_aov"),
         MetricRequest(metrics=("average_order_value", "order_count"), dimensions=("store",)),
+        {"order_count"},
+    ),
+    "ratio-declaring-a-count-agg": (
+        _RATIO_WITH_AGG,
+        MetricRequest(metrics=("average_order_value", "order_count")),
         {"order_count"},
     ),
     "composed": (
