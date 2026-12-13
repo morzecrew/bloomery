@@ -11,12 +11,13 @@ configuration**, never of a product, and the six values have precise meanings.
   `006`, `007`, `010` and `012`); 2026-09-28 (the other five MetricFlow bundles, re-run on
   `0.213.0` with every observation unchanged). Each bundle's `README.md` pins its own date and
   version, and those are what a cell rests on.
-- **Coverage:** 26 rows — one per *expectation*, not one per case. S-0056's twelve cases
+- **Coverage:** 27 rows — one per *expectation*, not one per case. S-0056's twelve cases
   pin between one and three apiece, because a case is typically refused in one shape and
   planned correctly in another, and a column that answered only one of those would say
-  nothing. bloomery is filled for all 26; MetricFlow for all 26; dbt Core for 24, with
+  nothing. bloomery is filled for all 27; MetricFlow for 26; dbt Core for 24, with
   `001`'s `refinement` and `004`'s `mislabelled` left unrun by their bundles; SQLMesh for 25,
-  with `001`'s `refinement` run but not answered; Cube for none.
+  with `001`'s `refinement` run but not answered; Cube for none. Case `013` (S-0100) has no
+  bundle in any other column yet, so all three read `UNKNOWN`.
 
 ## Columns
 
@@ -28,7 +29,7 @@ configuration**, never of a product, and the six values have precise meanings.
 | **SQLMesh** | `0.236.4` | [`sqlmesh/<case>/`](sqlmesh/) — `MODEL` and `METRIC` DDL in a project with one `duckdb` gateway, planned and rendered against DuckDB `1.5.6`; no Tobiko Cloud |
 | **Cube** | not installed | — |
 
-The last is **`UNKNOWN` in every row**. It is listed rather than written out as twenty-six
+The last is **`UNKNOWN` in every row**. It is listed rather than written out as twenty-seven
 identical cells, and nothing about a row's blank in that column means anything other than
 that nobody has run it. Cube needs a runtime this repository does not carry, and by S-0006
 §5 it earns a column when someone will maintain the reproduction.
@@ -63,6 +64,7 @@ that nobody has run it. Cube needs a runtime this repository does not carry, and
 | `011-timezone-boundary` | `anchored` | `NATIVE-PLAN` <br> R011 | `CUSTOM` <br> zone conversion as SQL in a dimension `expr`; returns `140.00` | `CUSTOM` <br> zone conversion as SQL in a model; renders nothing for the metric; returns `140.00` | `CUSTOM` <br> zone conversion as SQL in a model; returns `140.00` |
 | `012-rollup-recounts-identities` | `rolled` | `NATIVE-PREVENT` <br> `UnprovableRollup`, R013 | `NOT-REPRESENTED` <br> `sum` over the rollup returns `4`; validator clean | `NOT-REPRESENTED` <br> build clean; a project model returns `4` | `NOT-REPRESENTED` <br> returns `4`; plan and audit clean |
 | `012-rollup-recounts-identities` | `detail` | `NATIVE-PLAN` <br> R008 | `NATIVE-PLAN` <br> `count_distinct` returns `3` | `CUSTOM` <br> `count_distinct` accepted, renders nothing; model returns `3` | `NATIVE-PLAN` <br> `COUNT(DISTINCT ...)` returns `3` |
+| `013-tier-at-a-reporting-instant` | `at_instant` | `NATIVE-PLAN` <br> R022 | `UNKNOWN` <br> not run: no bundle for this case | `UNKNOWN` <br> not run: no bundle for this case | `UNKNOWN` <br> not run: no bundle for this case |
 
 ## Reading the MetricFlow column
 

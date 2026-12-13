@@ -18,11 +18,13 @@ import json
 import pathlib
 import re
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
 from bloomery import load_catalog, load_project
+from bloomery.planner import parse_filter_json
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -206,6 +208,31 @@ class Case:
             )
 
         return tuple(sorted(columns))
+
+    # ....................... #
+
+    def request(self) -> dict[str, object]:
+        """What the case asks beyond its metrics, as ``MetricRequest`` keyword
+        arguments: ``request.json``'s ``filters`` (a filter document) and
+        ``valid_at`` (an ISO date or datetime), or nothing.
+
+        Optional, because most cases ask the bare metric. A question asked at
+        one instant is the one that needs it (S-0100): with no filter or
+        dimension reading the history, an instant has nothing to read.
+        """
+        path = self.directory / "request.json"
+        if not path.exists():
+            return {}
+
+        raw = json.loads(path.read_text("utf-8"))
+        unknown = set(raw) - {"filters", "valid_at"}
+        if unknown:
+            raise AssertionError(f"{self.name}: request.json names {sorted(unknown)}")
+
+        return {
+            **({"filters": parse_filter_json(raw["filters"])} if "filters" in raw else {}),
+            **({"valid_at": datetime.fromisoformat(raw["valid_at"])} if "valid_at" in raw else {}),
+        }
 
     # ....................... #
 

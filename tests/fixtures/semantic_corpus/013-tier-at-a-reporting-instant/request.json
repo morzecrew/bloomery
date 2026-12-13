@@ -1,0 +1,4 @@
+{
+  "filters": {"tier_tier": {"$eq": "gold"}},
+  "valid_at": "2025-07-01"
+}

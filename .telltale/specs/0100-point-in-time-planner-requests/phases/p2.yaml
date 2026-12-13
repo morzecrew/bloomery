@@ -1,0 +1,62 @@
+# telltale: the log of phase 2 of spec 0100: each departure, choice and close-out, in order.
+# Written only by the telltale command (telltale log plan|add|note, from the Claude Code plugin
+# github.com/morzecrew/telltale); never edit this file by hand.
+spec: 100
+phase: 2
+entries:
+- n: 1
+  decision: 15
+  grade: ASSUMED
+  class: spec-gap
+  at: "2026-12-13T01:10:09Z"
+  attempt: 1
+  claim: |-
+    Row 15 names --valid-at but not how the CLI states built_by, without which row 5 refuses every type2 request. explain gains --built-by sqlmesh|dbt beside --valid-at; a value outside the two is a usage error, and --valid-at without it is the planner's InvalidRequest (exit 1)
+  evidence: |-
+    `uv run pytest tests/unit/test_cli.py -q -k "valid_at or malformed_flag"` 8 passed
+  action: departed
+  proposal: |-
+    Amend row 15: explain gains --valid-at and --built-by {sqlmesh,dbt}, the request field and the planner parameter on the command line
+  options:
+  - |-
+    --built-by sqlmesh|dbt: mirrors the API parameter's name; one more flag to learn
+  - |-
+    reuse --target: compile's flag, but explain compiles nothing, and --target cube or metricflow would have to be refused here
+  - |-
+    infer from the spec directory: the CLI reads no warehouse, so it cannot know which target built it
+  lean: "--built-by sqlmesh|dbt"
+- n: 2
+  decision: 10
+  grade: ASSUMED
+  class: discovery
+  kind: departed
+  at: "2026-12-13T01:10:13Z"
+  attempt: 1
+  claim: |-
+    Explanation.valid_at is a datetime, and the CLI's JSON encoder had no case for a date, so explain --format json on a --valid-at request crashed as an internal error. The encoder now writes any date or datetime as ISO 8601, the spelling --valid-at reads back
+  evidence: "`uv run pytest tests/unit/test_cli.py -q -k valid_at_matches` 2 passed"
+  action: departed
+- n: 3
+  decision: 11
+  grade: ASSUMED
+  class: discovery
+  kind: departed
+  at: "2026-12-13T01:14:07Z"
+  attempt: 1
+  claim: |-
+    Inline, the instant was CAST(... AS TIMESTAMP). Trino's bare timestamp is millisecond precision, so 2024-05-31 23:59:59.999999 rounded to 2024-06-01 and read the version starting there: c1 counted as enterprise a microsecond early. PostgreSQL, DuckDB and Trino bound were right. The literal is now cast to timestamp(6), which all three accept
+  evidence: |-
+    `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed; with the bare timestamp cast, the Trino inline a-microsecond-before case failed (enterprise 350 / smb 40 against smb 390)
+  action: departed
+- n: 4
+  at: "2026-12-13T01:17:37Z"
+  note: |-
+    Fuzz draws an instant through the policy byte's second bit, so existing seeds keep their meaning. fuzz/fixtures has no scd: type2 entity, so every fuzzed valid_at takes the reads-no-history path (D-12): request validation, the warning and the plain plan are fuzzed, the version lookup is not. The lookup's input space is covered by tests/property/test_valid_at_properties.py (Hypothesis instants with zone offsets on scd2_as_of). A type2 entity in the fuzz fixture shifts the seeds of fuzz_load_project and fuzz_parse_doors, so it is left for its own change. just fuzz metric_request 60: 43838 runs, no crash.
+- n: 5
+  at: "2026-12-13T01:31:41Z"
+  plan: |-
+    Logged after the build: phase 2 was worked without telltale start, and its entries p2#1-4 predate this plan. Files: src/bloomery/cli/__init__.py and serialize.py (--valid-at, --built-by, ISO dates in JSON; row 15, row 10); src/bloomery/planner/instant.py (the inline instant cast to timestamp(6); row 11); tests/engines/test_planner_valid_at_engines.py (PostgreSQL and Trino, inline and bound); tests/property/test_valid_at_properties.py; fuzz/fuzz_metric_request.py (an instant bit; the fixture has no type2 entity, p2#4); tests/fixtures/semantic_corpus/013 with request.json read by tests/support/semantic_corpus.py, and comparisons/MATRIX.md; pages/docs how-to, CLI and API pages; CHANGELOG.md. Not settled by the spec: how the CLI states built_by (p2#1, row 15).
+- n: 6
+  at: "2026-12-13T01:31:41Z"
+  review: |-
+    Independent review of the phase diff found no wrong answer and no traceback; four findings fixed: (1) the property strategy's claim to land at version boundaries was false (1 draw in 3000 within a day): half the draws are now a boundary or a microsecond either side; (2) --built-by was parsed after the request was built, so a request refusal hid its usage error: it is parsed with the other flags; (3) --valid-at without --built-by surfaced the planner's Python-only Fix: it is now a usage error naming the flag, checked after --valid-at's own parse; (4) the how-to said a request reading no type2 dimension ignores the instant, while a type2 base or a metric restriction is refused: reworded to 'reads nothing through a type2 hop'. Informational, not fixed: explain's text output prints no planner warnings (the D-12 'ignored' warning, like time_grain's, shows only under --format json), which predates this phase.

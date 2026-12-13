@@ -50,6 +50,7 @@ import difflib
 import json
 import sys
 import traceback
+from datetime import datetime
 from typing import TYPE_CHECKING, cast
 
 from bloomery import (
@@ -657,6 +658,35 @@ def _parse_grain(spelling: str | None) -> TimeGrain | None:
         raise _Usage(msg) from exc
 
 
+def _parse_valid_at(spelling: str | None) -> datetime | None:
+    """``--valid-at`` as a datetime, or a usage error (S-0100/D-15). A bare
+    ISO date reads as the start of that day, as ``valid_at=date(...)`` does;
+    an offset is kept for the request to normalize to UTC."""
+
+    if spelling is None:
+        return None
+
+    try:
+        return datetime.fromisoformat(spelling)
+    except ValueError as exc:
+        msg = f"--valid-at {spelling!r} is not an ISO 8601 date or datetime, e.g. 2024-06-01"
+        raise _Usage(msg) from exc
+
+
+def _parse_built_by(spelling: str | None) -> Target | None:
+    """``--built-by`` as the target that built the warehouse a ``--valid-at``
+    request reads history from (S-0100/D-5), or a usage error naming the two."""
+
+    if spelling is None:
+        return None
+
+    if spelling not in (Target.SQLMESH.value, Target.DBT.value):
+        msg = f"--built-by {spelling!r} is not one of: {Target.SQLMESH.value}, {Target.DBT.value}"
+        raise _Usage(msg)
+
+    return Target(spelling)
+
+
 # ....................... #
 
 
@@ -669,16 +699,25 @@ def _explain(arguments: argparse.Namespace) -> int:
     _check_names(dialect=arguments.dialect)
     where = _parse_where(arguments.where)
     policy = _parse_policy(arguments.policy)
+    valid_at = _parse_valid_at(arguments.valid_at)
+    built_by = _parse_built_by(arguments.built_by)
+    if valid_at is not None and built_by is None:
+        msg = (
+            "--valid-at needs --built-by sqlmesh or dbt: the two keep type2 history in "
+            "different relations, and the CLI reads no warehouse to tell which built yours"
+        )
+        raise _Usage(msg)
     request = MetricRequest(
         metrics=tuple(arguments.metrics.split(",")),
         dimensions=tuple(arguments.by.split(",")) if arguments.by else (),
         filters=parse_filter_json(where) if where is not None else (),
         time_grain=_parse_grain(arguments.grain),
         limit=arguments.limit,
+        valid_at=valid_at,
     )
     ir = _load_ir(arguments.directory, arguments.catalog)
     naming = DefaultNaming()
-    planner = MetricFlowPlanner(LruManifestHydrator(naming), naming=naming)
+    planner = MetricFlowPlanner(LruManifestHydrator(naming), naming=naming, built_by=built_by)
     query = planner.plan(ir, request, dialect=arguments.dialect, policy=policy)
 
     # Read once, into a name both branches and both sections use. The evidence
@@ -1024,6 +1063,14 @@ def build_parser() -> argparse.ArgumentParser:
     explain_parser.add_argument("--grain", help="time grain to group date-role dimensions by")
     explain_parser.add_argument("--limit", type=int, help="row limit")
     explain_parser.add_argument("--policy", help="row policy, as 'dimension op value'")
+    explain_parser.add_argument(
+        "--valid-at",
+        help="read every scd: type2 dimension as it stood at this ISO date or datetime",
+    )
+    explain_parser.add_argument(
+        "--built-by",
+        help="target that built the warehouse a --valid-at request reads: sqlmesh or dbt",
+    )
     explain_parser.add_argument("--dialect", default="duckdb", help="SQL dialect")
     _add_format(explain_parser)
     explain_parser.set_defaults(run=_explain)

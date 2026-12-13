@@ -51,7 +51,9 @@ pytestmark = pytest.mark.execution
 CASES = cases()
 IDS = [case.name for case in CASES]
 REPO = pathlib.Path(__file__).resolve().parents[2]
-PLANNER = make_planner()
+#: `built_by` names the warehouse these tests build, which is SQLMesh's; it is
+#: read only by a case asking at an instant (S-0100/D-5).
+PLANNER = make_planner(built_by=Target.SQLMESH)
 
 
 def _seeded(case: Case) -> duckdb.DuckDBPyConnection:
@@ -129,7 +131,9 @@ def test_bloomery_does_what_the_case_says(case: Case, expectation: Expectation) 
             project, target=Target.SQLMESH, dialect="duckdb", catalog=catalog
         )
         materialize(conn, artifacts, supplied=case.supplied)
-        plan = PLANNER.plan(ir, MetricRequest(metrics=case.metrics), dialect="duckdb")
+        plan = PLANNER.plan(
+            ir, MetricRequest(metrics=case.metrics, **case.request()), dialect="duckdb"
+        )
         (planned,) = conn.execute(plan.sql).fetchall()
     finally:
         conn.close()
