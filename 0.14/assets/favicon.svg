@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="bloomery">
+  <title>bloomery</title>
+  <!--
+    The same b as logo.svg, on its own plate.
+    A tab strip is not a page: it may be light, dark, or a colour the theme
+    picked, and a transparent mark has to survive all three. The plate fixes
+    the ground so the ember always sits on the contrast it was chosen for.
+    Plate and ember are lit from above, the README banner's palette: a plate
+    in the near-black ground's family, metal running from molten to ember.
+  -->
+  <defs>
+    <linearGradient id="bloomery-plate" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#222C36"/>
+      <stop offset="1" stop-color="#131A21"/>
+    </linearGradient>
+    <linearGradient id="bloomery-molten" x1="0" y1="5" x2="0" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9C45"/>
+      <stop offset="0.55" stop-color="#EE6A24"/>
+      <stop offset="1" stop-color="#D4461A"/>
+    </linearGradient>
+    <radialGradient id="bloomery-core">
+      <stop offset="0" stop-color="#FFF2CC"/>
+      <stop offset="1" stop-color="#FFB02E"/>
+    </radialGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#bloomery-plate)"/>
+  <rect x="7" y="5" width="5" height="22" rx="2.5" fill="url(#bloomery-molten)"/>
+  <circle cx="17.5" cy="18.5" r="6.25" fill="none" stroke="url(#bloomery-molten)" stroke-width="4.5"/>
+  <circle cx="17.5" cy="18.5" r="2.4" fill="url(#bloomery-core)"/>
+</svg>
