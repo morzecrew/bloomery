@@ -43,3 +43,20 @@ decisions:
     why: |-
       Logged in p1#5 and p1#6: the seed is 136 bytes, and Spec 0008 row 9 keeps the replay out of acceptance, as a step performed and logged
     from: p1#5
+declined:
+- from: p1#3
+  at: "2026-12-13T13:11:19Z"
+  why: |-
+    Not declined in substance: applied in row 1's amendment answering p1#2, which names the macro door's WHILE*2 refusal
+- from: p1#4
+  at: "2026-12-13T13:11:19Z"
+  why: |-
+    Not declined in substance: applied in row 1's amendment answering p1#2, whose consequence names the narrowing of Spec 0088 row 3
+- from: p1#7
+  at: "2026-12-13T13:11:19Z"
+  why: |-
+    Not declined in substance: applied in row 1's amendment answering p1#2, which says the message cuts the written text at 120 characters
+- from: p1#6
+  at: "2026-12-13T13:11:19Z"
+  why: |-
+    Not declined in substance: applied in row 2's amendment answering p1#5, which makes the replay a logged step (Spec 0008 row 9)
