@@ -2003,10 +2003,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#metricflowplannerhydrator-max_limit50_000-default_limitnone-namingnone" class="md-nav__link">
+  <a href="#metricflowplannerhydrator-max_limit50_000-default_limitnone-namingnone-built_bynone" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>MetricFlowPlanner(hydrator, max_limit=50_000, default_limit=None, *, naming=None)</code>
+        <code>MetricFlowPlanner(hydrator, max_limit=50_000, default_limit=None, *, naming=None, built_by=None)</code>
       </span>
     </span>
   </a>
@@ -2014,10 +2014,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#metricrequestmetrics-dimensions-filters-time_grainnone-order_by-limitnone" class="md-nav__link">
+  <a href="#metricrequestmetrics-dimensions-filters-time_grainnone-order_by-limitnone-valid_atnone" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>MetricRequest(metrics, dimensions=(), filters=(), time_grain=None, order_by=(), limit=None)</code>
+        <code>MetricRequest(metrics, dimensions=(), filters=(), time_grain=None, order_by=(), limit=None, valid_at=None)</code>
       </span>
     </span>
   </a>
@@ -2897,10 +2897,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#metricflowplannerhydrator-max_limit50_000-default_limitnone-namingnone" class="md-nav__link">
+  <a href="#metricflowplannerhydrator-max_limit50_000-default_limitnone-namingnone-built_bynone" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>MetricFlowPlanner(hydrator, max_limit=50_000, default_limit=None, *, naming=None)</code>
+        <code>MetricFlowPlanner(hydrator, max_limit=50_000, default_limit=None, *, naming=None, built_by=None)</code>
       </span>
     </span>
   </a>
@@ -2908,10 +2908,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#metricrequestmetrics-dimensions-filters-time_grainnone-order_by-limitnone" class="md-nav__link">
+  <a href="#metricrequestmetrics-dimensions-filters-time_grainnone-order_by-limitnone-valid_atnone" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>MetricRequest(metrics, dimensions=(), filters=(), time_grain=None, order_by=(), limit=None)</code>
+        <code>MetricRequest(metrics, dimensions=(), filters=(), time_grain=None, order_by=(), limit=None, valid_at=None)</code>
       </span>
     </span>
   </a>
@@ -3599,9 +3599,12 @@ or <code>flag</code> is named in <code>BackfillScope</code> instead.
 bloomery emits the replay merge artifact; executing it is the caller's. See <a href="../../how-to/add-quality-rules/">Add quality
 rules</a>.</p>
 <h2 id="request-time-planning">Request-time planning<a class="headerlink" href="#request-time-planning" title="Permanent link">&para;</a></h2>
-<h3 id="metricflowplannerhydrator-max_limit50_000-default_limitnone-namingnone"><code>MetricFlowPlanner(hydrator, max_limit=50_000, default_limit=None, *, naming=None)</code><a class="headerlink" href="#metricflowplannerhydrator-max_limit50_000-default_limitnone-namingnone" title="Permanent link">&para;</a></h3>
+<h3 id="metricflowplannerhydrator-max_limit50_000-default_limitnone-namingnone-built_bynone"><code>MetricFlowPlanner(hydrator, max_limit=50_000, default_limit=None, *, naming=None, built_by=None)</code><a class="headerlink" href="#metricflowplannerhydrator-max_limit50_000-default_limitnone-namingnone-built_bynone" title="Permanent link">&para;</a></h3>
 <p>The planner port backed by an embedded, render-only MetricFlow. <code>naming</code> must match
-the policy the artifacts were emitted with.</p>
+the policy the artifacts were emitted with. <code>built_by</code> is the <code>Target</code> that built the
+warehouse, <code>Target.SQLMESH</code> or <code>Target.DBT</code>; a <code>valid_at</code> request reads type2 history from
+the relation that target keeps it in, and is refused with <code>InvalidRequest</code> without one.
+Any other target is <code>InvalidRequest</code>.</p>
 <p><strong><code>.plan(ir, request, *, dialect, policy=None, paramstyle=None) -&gt; QueryPlan</code></strong> — validate
 the request, check mart coverage, and render SQL; nothing is executed. <code>paramstyle</code>, one
 of PEP 249's <code>qmark</code>, <code>numeric</code>, <code>named</code>, <code>format</code> and <code>pyformat</code>, binds every request
@@ -3609,10 +3612,14 @@ filter and row-policy value instead of inlining it; any other value is <code>Inv
 error taxonomy (<code>UnknownMember</code>, <code>UnreachableAtGrain</code>, <code>AmbiguousDimension</code>,
 <code>InvalidRequest</code>, <code>FilterTypeMismatch</code>, and the <code>UnsupportedFilter</code> family). See
 <a href="../../how-to/plan-a-metric-request/">Plan a metric request</a>.</p>
-<h3 id="metricrequestmetrics-dimensions-filters-time_grainnone-order_by-limitnone"><code>MetricRequest(metrics, dimensions=(), filters=(), time_grain=None, order_by=(), limit=None)</code><a class="headerlink" href="#metricrequestmetrics-dimensions-filters-time_grainnone-order_by-limitnone" title="Permanent link">&para;</a></h3>
+<h3 id="metricrequestmetrics-dimensions-filters-time_grainnone-order_by-limitnone-valid_atnone"><code>MetricRequest(metrics, dimensions=(), filters=(), time_grain=None, order_by=(), limit=None, valid_at=None)</code><a class="headerlink" href="#metricrequestmetrics-dimensions-filters-time_grainnone-order_by-limitnone-valid_atnone" title="Permanent link">&para;</a></h3>
 <p>A structured metric request. Construction enforces the structural rules (at least one
 metric, no duplicates, order over requested members only, <code>limit &gt;= 1</code>). <code>filters</code> is
-CNF: a tuple of clauses (implicit AND), each a <code>Predicate</code> or one <code>AnyOf</code> group.</p>
+CNF: a tuple of clauses (implicit AND), each a <code>Predicate</code> or one <code>AnyOf</code> group.
+<code>valid_at</code>, a <code>date</code> or <code>datetime</code>, reads every <code>scd: type2</code> dimension and filter at that
+instant; it is normalized to a naive UTC <code>datetime</code>, and anything else is
+<code>InvalidRequest</code>. See
+<a href="../../how-to/plan-a-metric-request/#read-history-at-one-instant">Read history at one instant</a>.</p>
 <h3 id="predicatedimension-op-values"><code>Predicate(dimension, op, values=())</code><a class="headerlink" href="#predicatedimension-op-values" title="Permanent link">&para;</a></h3>
 <p>One typed single-dimension filter (S-0032). <code>op</code> is an <code>Op</code> member; value arity is
 checked per operator (<code>is_null</code> takes exactly one bool; <code>like</code>/<code>ilike</code> take one or

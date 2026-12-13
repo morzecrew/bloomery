@@ -1225,6 +1225,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#read-history-at-one-instant" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read history at one instant
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#execute-the-sql-yourself" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2111,6 +2122,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#read-history-at-one-instant" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read history at one instant
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#execute-the-sql-yourself" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2526,6 +2548,46 @@ the same escaping pipeline as every other filter, prepended to the user's filter
 <p>The rendered predicate reaches every scan of the mart relation, and
 <code>explanation.render()</code> reports <code>policy:   applied</code> — the plan itself records that
 scoping happened.</p>
+<h2 id="read-history-at-one-instant">Read history at one instant<a class="headerlink" href="#read-history-at-one-instant" title="Permanent link">&para;</a></h2>
+<p>A mart reads an <code>scd: type2</code> dimension as each fact was filed: an order carries the
+segment its customer had on the order's date. To ask "revenue by the segment each
+customer had on 2024-06-01" instead, name the instant. Tell the planner which target built
+the warehouse, because SQLMesh keeps the history at the silver name and dbt in its
+<code>_snapshot</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">bloomery</span><span class="w"> </span><span class="kn">import</span> <span class="n">Target</span>
+
+<span class="n">planner</span> <span class="o">=</span> <span class="n">MetricFlowPlanner</span><span class="p">(</span><span class="n">LruManifestHydrator</span><span class="p">(</span><span class="n">naming</span><span class="p">),</span> <span class="n">naming</span><span class="o">=</span><span class="n">naming</span><span class="p">,</span> <span class="n">built_by</span><span class="o">=</span><span class="n">Target</span><span class="o">.</span><span class="n">SQLMESH</span><span class="p">)</span>
+<span class="n">plan</span> <span class="o">=</span> <span class="n">planner</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
+    <span class="n">ir</span><span class="p">,</span>
+    <span class="n">MetricRequest</span><span class="p">(</span>
+        <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s2">"revenue"</span><span class="p">,),</span>
+        <span class="n">dimensions</span><span class="o">=</span><span class="p">(</span><span class="s2">"customer_segment"</span><span class="p">,),</span>
+        <span class="n">valid_at</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="n">dialect</span><span class="o">=</span><span class="s2">"duckdb"</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Every dimension and filter that reads through a type2 hop is read at the instant. The
+planner aggregates the facts to the hop's key first, reads the versions valid at the
+instant, joins the two, and sums again, so no fact row is joined. Revenue moves between
+groups and the total never changes. A key with no version yet keeps its rows under a NULL
+group. <code>explanation.render()</code> adds a <code>valid at:</code> line, and the plan's evidence carries the
+lookup as rule <code>R022</code>.</p>
+<ul>
+<li><strong>A date is midnight; a datetime with an offset is read in UTC.</strong> Two spellings of one
+  instant plan identically. Under a <code>paramstyle</code> the instant is bound, so <code>shape</code> is the
+  same across instants.</li>
+<li><strong>A request that reads nothing through a type2 hop ignores the instant</strong>, with a
+  warning, and plans exactly as without it: no dimension, filter or metric restriction
+  reaches a type2 column, and the mart's base is not type2.</li>
+<li><strong>Refused, with <code>UnreachableAtGrain</code>:</strong> a metric that does not re-sum across keys
+  (distinct count, semi-additive, cumulative); a metric whose own <code>filter:</code> or expression
+  reads the hop; a date bucketed through the hop; a mart whose base entity is type2; a
+  request served by more than one mart; and an <code>any_of</code> that mixes the two readings.</li>
+<li><strong>The row policy applies at the mart's own reading</strong>, never at the instant.</li>
+</ul>
 <h2 id="execute-the-sql-yourself">Execute the SQL yourself<a class="headerlink" href="#execute-the-sql-yourself" title="Permanent link">&para;</a></h2>
 <p>The planner never sees a connection — execution is your side of the line. <code>plan.sql</code>
 runs directly on the dialect you asked for; on DuckDB, with the mart table built (by
