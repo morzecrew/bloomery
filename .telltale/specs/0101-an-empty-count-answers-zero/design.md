@@ -24,9 +24,11 @@
 
 `MetricRequest(metrics=("order_count",), filters=(<matches nothing>,))` answers `0`, as SQL's
 own `COUNT` does over no rows, rather than `NULL`. The same holds for `count_distinct`, for a
-count beside other metrics, for a count in a composed statement, and with `valid_at`. A `sum`,
-`min` or `max` over no rows keeps `NULL`. So do a ratio and a derived metric, including one
-whose inputs are counts.
+count beside other metrics, for a count in a composed statement, and for a `count` with
+`valid_at` (which refuses a `count_distinct`, S-0100/D-6). A `sum`, `min` or `max` over no rows
+keeps `NULL`. A ratio or derived metric is not coalesced: it answers what its expression gives
+over its inputs, and a count read as an input is not changed, so an offset's missing prior
+period stays `NULL`.
 
 ## 2. Motivation
 

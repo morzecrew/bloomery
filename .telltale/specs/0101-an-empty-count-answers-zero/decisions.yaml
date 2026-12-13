@@ -7,7 +7,7 @@ decisions:
 - id: 1
   grade: ASSUMED
   text: |-
-    A projected `count` or `count_distinct` metric answers 0, not NULL, where it counts no rows, cumulative counts included, on the single-mart, composed and `valid_at` paths alike; `sum`, `min`, `max`, ratio and derived metrics keep NULL, as SQL aggregates do over no rows. The owner chose `count_distinct` too, for coherence (#446).
+    A projected `count` or `count_distinct` metric answers 0, not NULL, where it counts no rows, cumulative counts included, on every path that serves it: single-mart, composed, and `valid_at` for a `count` (S-0100/D-6 refuses a `count_distinct` there). `sum`, `min` and `max` keep NULL, as SQL aggregates do over no rows; a ratio or derived metric is not coalesced and answers what its expression gives over its inputs. The owner chose `count_distinct` too, for coherence (#446).
   paths:
   - src/bloomery/planner/metricflow_planner.py
   history:
@@ -18,6 +18,12 @@ decisions:
     why: |-
       The build decides on agg alone, so a cumulative count is zeroed like any other count
     from: p1#3
+  - at: "2026-12-13T03:23:18Z"
+    field: text
+    was: |-
+      A projected `count` or `count_distinct` metric answers 0, not NULL, where it counts no rows, cumulative counts included, on the single-mart, composed and `valid_at` paths alike; `sum`, `min`, `max`, ratio and derived metrics keep NULL, as SQL aggregates do over no rows. The owner chose `count_distinct` too, for coherence (#446).
+    why: |-
+      Review on #448: valid_at refuses count_distinct, and a derived metric over a count_distinct input or a constant need not be NULL; the row claimed both
 - id: 2
   grade: ASSUMED
   text: |-
