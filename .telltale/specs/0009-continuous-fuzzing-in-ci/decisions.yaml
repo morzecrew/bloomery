@@ -57,11 +57,20 @@ decisions:
 - id: 6
   grade: OPEN
   text: |-
-    Nightly duration and matrix width — three hash seeds is the shape row 1's reasoning wants, and the per-entry time budget is set from the first week's execution counts
+    **Matrix width is settled; the time budget is not.** The fuzz matrix runs three hash seeds — 0, 1 and random — for each target, the shape row 1's reasoning wants (`.github/workflows/fuzz.yaml`). Still open: the per-entry time budget. It has been 600 s with a 30-minute job timeout since the lane landed, and the calibration from the first weeks' execution counts that was to set it has not been done.
 
     Consequence: The budget must stay well clear of the six-hour job cap and inside a public repository's free runner minutes; the execution counts that set it are also how a silently-failing job gets noticed.
   paths:
   - ".github/workflows/**"
+  history:
+  - at: "2026-12-13T19:04:01Z"
+    field: text
+    was: |-
+      Nightly duration and matrix width — three hash seeds is the shape row 1's reasoning wants, and the per-entry time budget is set from the first week's execution counts
+
+      Consequence: The budget must stay well clear of the six-hour job cap and inside a public repository's free runner minutes; the execution counts that set it are also how a silently-failing job gets noticed.
+    why: |-
+      Half of the question is settled in the workflow: the matrix is three seeds per target (.github/workflows/fuzz.yaml). The per-entry budget is still the landing value and was never calibrated, so the row stays OPEN for that half only.
 - id: 7
   grade: ASSUMED
   text: |-
