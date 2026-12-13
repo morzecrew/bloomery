@@ -699,6 +699,16 @@ def test_a_body_sqlglot_cannot_convert_is_a_step_error_not_a_value_error() -> No
     assert "resolve_customers@3" in str(excinfo.value)
 
 
+def test_a_body_sqlglot_cannot_read_back_is_a_step_error() -> None:
+    """S-0102/D-1, the #438 fuzz finding: the body parses, but the IR holds the
+    text SQLGlot writes for it, `... OVER w OVER (...)`, and emit crashed parsing
+    that text with a raw `ParseError`."""
+    body = "SELECT SUM(x) OVER (w) OVER (PARTITION BY y) AS k FROM t"
+    with pytest.raises(StepError, match="writes back as text it cannot parse") as excinfo:
+        build(sql_body=body, kind="sql_model", entrypoint=None)
+    assert "resolve_customers@3" in str(excinfo.value)
+
+
 def _with_produced(column: str) -> dict[str, object]:
     return {
         "customer": {

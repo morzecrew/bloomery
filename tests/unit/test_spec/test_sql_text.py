@@ -193,6 +193,50 @@ def test_an_expression_sqlglot_cannot_convert_is_refused_at_load() -> None:
     assert excinfo.value.source_path == "catalog: canonical_fields.unit_price.recipes[0].expr"
 
 
+#: Parses, and SQLGlot writes it back as `... OVER w OVER (...)`, which does
+#: not parse (#438). The IR holds the written text, so emit crashed on it.
+UNREADABLE = "SUM(amount) OVER (w) OVER (PARTITION BY amount)"
+
+
+@pytest.mark.parametrize(
+    ("documents", "address"),
+    [
+        (
+            lambda: load_project({"metrics": metrics(expr=UNREADABLE)}),
+            "metrics: metrics.order_count.expr",
+        ),
+        (
+            lambda: load_project({"metrics": metrics(derived=UNREADABLE)}),
+            "metrics: metrics.growth.derived.expr",
+        ),
+        (
+            lambda: load_catalog(catalog(recipe=UNREADABLE)),
+            "catalog: canonical_fields.unit_price.recipes[0].expr",
+        ),
+        (
+            lambda: load_catalog(catalog(template=UNREADABLE)),
+            "catalog: metric_templates.gross_revenue.expr",
+        ),
+    ],
+    ids=["metric", "derived", "recipe", "template"],
+)
+def test_an_expression_sqlglot_cannot_read_back_is_refused_at_load(
+    documents: object, address: str
+) -> None:
+    """S-0102/D-1: the first parse succeeds, so only parsing the written text
+    finds it. A window over a named window is the #438 shape."""
+    with pytest.raises(SpecParseError, match="writes it back as") as excinfo:
+        documents()  # type: ignore[operator]
+    assert excinfo.value.source_path == address
+    assert "OVER w OVER (PARTITION BY amount)" in str(excinfo.value)
+
+
+def test_a_named_window_alone_reads_back_and_loads() -> None:
+    """SQLGlot drops the parentheses around a lone named window too, and that
+    text parses, so the check refuses only what cannot be read back."""
+    assert load_catalog(catalog(recipe="SUM(amount) OVER (w)"))
+
+
 def test_a_second_statement_is_refused() -> None:
     """Parsing is necessary and not sufficient.
 

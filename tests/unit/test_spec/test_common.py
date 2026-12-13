@@ -265,6 +265,22 @@ def test_a_quality_expression_past_the_depth_cap_is_refused_at_load() -> None:
         load_project({"entity_model": entity_model(deep)})
 
 
+def test_a_quality_expression_sqlglot_cannot_read_back_is_refused_at_load() -> None:
+    """S-0102/D-1 reaches `DepthCappedSql` too. The quality guardrail reads
+    the written text, not the authored one, so this rule compiled and wrote
+    `SUM(1) OVER w OVER (PARTITION BY 1) > 0` into the reject model (#438)."""
+    from bloomery import load_project  # noqa: PLC0415
+
+    document = (
+        "spec_version: 1\nentities:\n  e:\n    grain: one e\n    key: [id]\n"
+        "    fields:\n      id: {type: string}\n      amount: {type: int}\n"
+        "    quality:\n      - {rule: expression, name: positive,\n"
+        '         expr: "SUM(1) OVER (w) OVER (PARTITION BY 1) > 0", on_fail: flag}\n'
+    )
+    with pytest.raises(SpecParseError, match="writes it back as SUM\\(1\\) OVER w OVER"):
+        load_project({"entity_model": document})
+
+
 def test_a_quality_expression_the_parser_cannot_convert_is_passed_on() -> None:
     """`DepthCappedSql` judges only depth, so a text the parser rejects is left
     for the quality guardrail, which owns this rule's other refusals — the bare

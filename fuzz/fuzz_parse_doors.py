@@ -42,6 +42,16 @@ Tier 2 step body whose JSON arrow carries a number SQLGlot's path parser calls
 It replays to a refusal — the parse raises `ValueError`, which every handler
 around a parse treats as the parser's rejection — and it is kept so a narrowed
 handler or a SQLGlot change that moves the failure is caught at its door.
+
+`window-over-a-named-window` is the #438 crash input (S-0102/D-2): a Tier 2
+step body holding `OVER (w) OVER (...)`, which SQLGlot parses and then writes
+back as `OVER w OVER (...)`, text it cannot parse. The IR holds the written
+text and emit parsed it again, so the compile crashed there::
+
+    just fuzz-repro parse_doors fuzz/fuzz_parse_doors_seed_corpus/window-over-a-named-window
+
+It replays to a refusal at `_parse_body`, which now parses the written text
+before admitting a body.
 """
 
 from __future__ import annotations

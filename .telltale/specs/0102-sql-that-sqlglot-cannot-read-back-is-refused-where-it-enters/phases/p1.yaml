@@ -1,0 +1,36 @@
+# telltale: the log of phase 1 of spec 0102: each departure, choice and close-out, in order.
+# Written only by the telltale command (telltale log plan|add|note, from the Claude Code plugin
+# github.com/morzecrew/telltale); never edit this file by hand.
+spec: 102
+phase: 1
+entries:
+- n: 1
+  at: "2026-12-13T12:50:28Z"
+  plan: |-
+    Files: src/bloomery/spec/common.py gains reads_back and _refuse_unreadable, called by _parses_as_sql and _within_sql_depth after _refuse_too_deep (row 1); src/bloomery/resolve/steps.py::_parse_body and src/bloomery/resolve/build.py::_macro_parts call reads_back after their depth checks and refuse with StepError (row 1); fuzz/fuzz_parse_doors_seed_corpus/window-over-a-named-window is the CI artifact's bytes and fuzz/fuzz_parse_doors.py's docstring names it (row 2); tests in tests/unit/test_spec/test_sql_text.py, tests/unit/test_steps/test_macro_fields.py and the Tier 2 body tests; CHANGELOG.md Fixed entry. Not settled by the spec: whether _within_sql_depth keeps its name now that it checks read-back too. Lean: keep it, update the docstring and the DepthCappedSql comment, since renaming an alias other modules import is churn the fix does not need.
+- n: 2
+  decision: 1
+  grade: ASSUMED
+  class: discovery
+  at: "2026-12-13T12:59:59Z"
+  attempt: 1
+  claim: |-
+    Order matters at the doors that also refuse statements. WHILE*2 is written back as the empty string, so a read-back check placed right after the depth cap refused it with 'writes it back as , which it cannot parse' instead of S-0088/D-2's statement message. The check now runs last in _parses_as_sql and after the Condition parse in _macro_parts.
+  evidence: |-
+    `uv run pytest tests/unit/test_spec/test_sql_text.py::test_a_statement_is_refused -q` -> 'WHILE*2-WHILEBLOCK' failed with the read-back message before the move; passes after it
+  action: departed
+  proposal: |-
+    Row 1 says 'run after the depth cap'; amend it to 'run after every other refusal at that door'.
+- n: 3
+  decision: 1
+  grade: ASSUMED
+  class: discovery
+  at: "2026-12-13T12:59:59Z"
+  attempt: 1
+  claim: |-
+    The macro door admitted WHILE*2 on main: _macro_parts only checks that the body parses into a Condition, not that the two parses agree as _parses_as_sql does (S-0088/D-2), so the body spliced as nothing. Read-back now refuses it, because its written text is empty.
+  evidence: |-
+    `build(CALL, registry(body='WHILE*2'))` -> StepError 'whose registered macro body SQLGlot parses but writes back as text it cannot parse: .'
+  action: departed
+  proposal: |-
+    Note it in row 1's consequence; the macro door's message for it is the read-back one, not a statement message, which is acceptable since no author writes WHILE*2 on purpose.
