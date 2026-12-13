@@ -91,3 +91,25 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to flatten.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
+- n: 9
+  decision: 18
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:52Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal for a registered macro body in _macro_parts (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided
+- n: 10
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:52Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal for a registered macro body in _macro_parts (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided

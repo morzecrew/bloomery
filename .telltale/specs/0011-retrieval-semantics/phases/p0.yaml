@@ -62,3 +62,47 @@ entries:
 - n: 6
   at: "2026-12-12T22:27:52Z"
   audit: "6 LOCKED rows: 6 hold, 0 not built, 0 superseded, 0 contradict"
+- n: 7
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:52Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds reads_back and a read-back refusal in _parses_as_sql and _within_sql_depth (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/spec/common.py | grep '^@@'` -> hunks in __all__, after _refuse_too_deep (reads_back, _refuse_unreadable), in _within_sql_depth and _parses_as_sql, and the DepthCappedSql comment
+  action: decided
+- n: 8
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:52Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds reads_back and a read-back refusal in _parses_as_sql and _within_sql_depth (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/spec/common.py | grep '^@@'` -> hunks in __all__, after _refuse_too_deep (reads_back, _refuse_unreadable), in _within_sql_depth and _parses_as_sql, and the DepthCappedSql comment
+  action: decided
+- n: 9
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:52Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds reads_back and a read-back refusal in _parses_as_sql and _within_sql_depth (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/spec/common.py | grep '^@@'` -> hunks in __all__, after _refuse_too_deep (reads_back, _refuse_unreadable), in _within_sql_depth and _parses_as_sql, and the DepthCappedSql comment
+  action: decided
+- n: 10
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:52Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds reads_back and a read-back refusal in _parses_as_sql and _within_sql_depth (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/spec/common.py | grep '^@@'` -> hunks in __all__, after _refuse_too_deep (reads_back, _refuse_unreadable), in _within_sql_depth and _parses_as_sql, and the DepthCappedSql comment
+  action: decided

@@ -124,7 +124,13 @@ from bloomery.resolve.resolution import Resolution, resolve
 from bloomery.resolve.steps import lower_steps, step_entities, unlisted_value
 from bloomery.semantic import Conversion, Refutation, consequence_of, prove_conversion
 from bloomery.spec.catalog import Catalog
-from bloomery.spec.common import MAX_SQL_DEPTH, SQLGLOT_PARSE_FAILURES, UTC_ZONES, sql_depth
+from bloomery.spec.common import (
+    MAX_SQL_DEPTH,
+    SQLGLOT_PARSE_FAILURES,
+    UTC_ZONES,
+    reads_back,
+    sql_depth,
+)
 from bloomery.spec.mapping import (
     ALIAS_BOUND,
     ConstFieldMapping,
@@ -1045,6 +1051,18 @@ def _macro_parts(
             "parse at all"
         )
         raise StepError(msg, source_path=source_path) from None
+
+    # The body reaches the column as the text SQLGlot writes for it, and every
+    # later stage parses that text, which need not parse: `OVER (w) OVER (...)`
+    # is written without the parentheses (S-0102/D-1, #438).
+    if not reads_back(parsed):
+        msg = (
+            f"field references step {use!r}, whose registered macro body SQLGlot parses "
+            f"but writes back as text it cannot parse: {parsed.sql()!s:.120}. The body is "
+            "spliced into the consuming column and parsed again from that text, so it is "
+            "refused here"
+        )
+        raise StepError(msg, source_path=source_path)
 
     _refuse_body_disagreement(use, manifest, parsed, source_path=source_path)
 
