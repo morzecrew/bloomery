@@ -1,8 +1,10 @@
+<p align="center">
+  <a href="https://morzecrew.github.io/bloomery/">
+    <img src="https://raw.githubusercontent.com/morzecrew/bloomery/main/.github/assets/bloomery-banner.png" alt="bloomery">
+  </a>
+</p>
+
 <div align="center">
-
-<img src="https://raw.githubusercontent.com/morzecrew/bloomery/main/pages/docs/assets/logo.png" alt="" width="96" height="96">
-
-# bloomery
 
 **Entity-first spec compiler — declarative specs in, SQLMesh, dbt and Cube artifacts out,
 byte-for-byte the same every time.**
