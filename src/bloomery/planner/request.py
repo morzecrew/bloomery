@@ -358,11 +358,17 @@ def _instant(value: object) -> datetime:
         if value.tzinfo is None:
             return value
         offset = value.utcoffset()
-        return (
-            (value - offset).replace(tzinfo=None)
-            if offset is not None
-            else value.replace(tzinfo=None)
-        )
+        if offset is None:
+            return value.replace(tzinfo=None)
+        try:
+            return (value - offset).replace(tzinfo=None)
+        except OverflowError:
+            msg = (
+                f"valid_at {value.isoformat()} is outside the range a datetime holds once it "
+                "is read in UTC (S-0100/D-1). Fix: pass an instant between 0001-01-01 and "
+                "9999-12-31 in UTC"
+            )
+            raise InvalidRequest(msg) from None
 
     if isinstance(value, date):
         return datetime(value.year, value.month, value.day)

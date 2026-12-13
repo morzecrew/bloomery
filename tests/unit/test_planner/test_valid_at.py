@@ -386,3 +386,16 @@ def test_a_metric_sharing_a_dimensions_name_reads_neither_for_the_other() -> Non
     assert len({column.sql_alias for column in plan.columns}) == 3
     assert "branch.order__amount AS order__amount" in plan.sql
     assert "SUM(branch.amount) AS amount" in plan.sql
+
+
+@pytest.mark.parametrize(
+    "edge",
+    [
+        datetime.datetime(1, 1, 1, tzinfo=datetime.timezone(datetime.timedelta(hours=1))),
+        datetime.datetime(9999, 12, 31, 23, tzinfo=datetime.timezone(datetime.timedelta(hours=-2))),
+    ],
+    ids=["before-year-one", "after-year-9999"],
+)
+def test_an_instant_outside_the_utc_range_is_refused_not_raised(edge: datetime.datetime) -> None:
+    with pytest.raises(InvalidRequest, match="outside the range a datetime holds"):
+        MetricRequest(metrics=("revenue",), valid_at=edge)

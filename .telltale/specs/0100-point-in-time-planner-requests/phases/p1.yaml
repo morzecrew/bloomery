@@ -223,3 +223,15 @@ entries:
   evidence: |-
     `uv run pytest tests/execution/test_planner_valid_at_chain.py -q -k proof_names` 2 passed; with root-only premises, 2 failed
   action: departed
+- n: 21
+  decision: 1
+  grade: ASSUMED
+  class: discovery
+  kind: departed
+  at: "2026-12-13T00:45:57Z"
+  attempt: 1
+  claim: |-
+    Normalizing an aware valid_at to UTC can leave the datetime range (0001-01-01T00:00+01:00, 9999-12-31T23:00-02:00): the subtraction raised OverflowError outside the BloomeryError hierarchy. It is now refused as InvalidRequest with a Fix:
+  evidence: |-
+    `uv run pytest tests/unit/test_planner/test_valid_at.py -q -k outside_the_utc_range` 2 passed
+  action: departed
