@@ -2305,7 +2305,8 @@ warehouse marked merely suspect.</p>
   duplication, which <code>dedupe:</code> owns, and this audit stays out of it.</li>
 </ul>
 <p>If it fires, the answer is usually not to make it stop. Overlapping keys need a match, not a
-merge — go to <a href="../resolve-identities/">Resolve identities across systems</a>.</p>
+merge — go to <a href="../resolve-identities/">Resolve identities across systems</a>. The audit's own
+file says the same in its header, on both targets, so a failure names its way out.</p>
 <div class="admonition note">
 <p class="admonition-title">Disjointness is a run-time guarantee, not a compile-time one</p>
 <p>A project can pass every compile-time check and fail on its first run. That is the
