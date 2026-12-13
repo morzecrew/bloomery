@@ -6,9 +6,6 @@
 
 <div align="center">
 
-**Entity-first spec compiler — declarative specs in, SQLMesh, dbt and Cube artifacts out,
-byte-for-byte the same every time.**
-
 [![PyPI](https://img.shields.io/pypi/v/bloomery?logo=pypi&logoColor=white)](https://pypi.org/project/bloomery/)
 [![Python](https://img.shields.io/pypi/pyversions/bloomery?logo=python&logoColor=white)](https://pypi.org/project/bloomery/)
 [![Coverage](https://codecov.io/gh/morzecrew/bloomery/branch/main/graph/badge.svg)](https://codecov.io/gh/morzecrew/bloomery)
