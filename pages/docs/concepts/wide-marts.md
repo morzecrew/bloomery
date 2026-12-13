@@ -247,9 +247,10 @@ declaration rather than the whole request, so it rides the branch that owns that
 measure and no other: `eu_order_count` beside an unfiltered `line_discount` is planned,
 and the explanation says what the filter restricts on that measure's line —
 `[additive — COUNT (restricted to region eq ['EU'])]`. The joined domain is still every
-key any branch produced, so a group the filter emptied reads NULL for that metric; the
-restriction named on the column is how a reader tells that NULL from a group with no
-rows at all.
+key any branch produced, so a group the filter emptied still appears, and reads 0 for a
+count like this one and NULL for any other aggregation. A group with no rows at all
+reads the same, so the restriction named on the column is what tells a reader the
+filter emptied it.
 
 A metric whose own components live on different marts — a ratio, or a `derived:`
 expression — is answered too. Each component is aggregated by the mart that owns it and

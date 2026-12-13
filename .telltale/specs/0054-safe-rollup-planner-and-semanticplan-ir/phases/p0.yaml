@@ -135,3 +135,25 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
   action: decided
+- n: 14
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T02:59:29Z"
+  attempt: 1
+  claim: |-
+    Holds: the change is to an accepted plan's projection only; no mart, representation check or answerability decision moves
+  evidence: |-
+    `uv run pytest tests/unit tests/golden tests/execution tests/property -q -n 4` 6942 passed, 22 skipped (parity_baseline.tsv unchanged); `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 28 passed
+  action: decided
+- n: 15
+  decision: 11
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T02:59:29Z"
+  attempt: 1
+  claim: |-
+    Holds: no refusal changes class; parity_baseline.tsv is unchanged, and _zeroed raising on an accepted request would have shown there as a new PlannerError row
+  evidence: |-
+    `uv run pytest tests/unit tests/golden tests/execution tests/property -q -n 4` 6942 passed, 22 skipped (parity_baseline.tsv unchanged); `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 28 passed
+  action: decided

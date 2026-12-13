@@ -25,7 +25,7 @@ import hashlib
 import json
 import logging
 from datetime import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Final
 
 from metricflow.engine.metricflow_engine import (
     MetricFlowEngine,
@@ -39,6 +39,8 @@ from metricflow_semantics.errors.error_classes import (
     MetricNotFoundError,
     UnknownMetricError,
 )
+from sqlglot import TokenType
+from sqlglot.dialects.dialect import Dialect
 
 import bloomery.planner.compose as compose
 import bloomery.planner.coverage as coverage
@@ -62,6 +64,8 @@ from bloomery.planner.result import ColumnDescriptor, QueryPlan
 from bloomery.runtime import sql_client_for_dialect
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from metricflow.engine.metricflow_engine import MetricFlowExplainResult
 
     from bloomery.ir import MetricIR, ProjectIR
@@ -77,6 +81,9 @@ __all__ = [
     "MetricFlowPlanner",
     "translate_mf_error",
 ]
+
+#: The aggregations whose answer over no rows is 0 (S-0101/D-1).
+_COUNTED: Final = frozenset({"count", "count_distinct"})
 
 #: The delegation boundary (S-0004 (§4)).
 _LOG = logging.getLogger("bloomery.planner")
@@ -460,6 +467,7 @@ class MetricFlowPlanner:
             ),
         )
 
+        sql = _zeroed(sql, dialect=dialect, aliases=_counted(columns, metrics_by_name))
         sql, params = _spelled(sql, binds, paramstyle)
         return QueryPlan(
             sql=sql,
@@ -646,6 +654,7 @@ class MetricFlowPlanner:
             built_by=self._built_by,
             dialect=port,
         )
+        sql = _zeroed(sql, dialect=dialect, aliases=_counted(plain.columns, metrics_by_name))
         sql, params = _spelled(sql, binds, paramstyle)
 
         branch_explanation = explain.build(
@@ -865,12 +874,14 @@ class MetricFlowPlanner:
             filters=explain.shared_predicates(explanation, resolved, policy=policy),
         )
 
+        columns = names.columns_from(
+            result.query_spec, mart=resolved.mart, metrics_by_name=metrics_by_name
+        )
+        sql = _zeroed(sql, dialect=dialect, aliases=_counted(columns, metrics_by_name))
         sql, params = _spelled(sql, binds, paramstyle)
         return QueryPlan(
             sql=sql,
-            columns=names.columns_from(
-                result.query_spec, mart=resolved.mart, metrics_by_name=metrics_by_name
-            ),
+            columns=columns,
             mart=resolved.mart.name,
             warnings=warnings,
             explanation=explanation,
@@ -891,6 +902,100 @@ class MetricFlowPlanner:
                 ),
             ),
         )
+
+
+# ....................... #
+
+
+def _counted(
+    columns: Sequence[ColumnDescriptor], metrics_by_name: dict[str, MetricIR]
+) -> tuple[str, ...]:
+    """The output aliases of the projected ``count`` and ``count_distinct``
+    metrics, cumulative ones included: the columns :func:`_zeroed` answers 0
+    for (S-0101/D-1). A measure column always names a metric of the IR, so a
+    missing one is a planner bug and raises rather than going unzeroed."""
+
+    return tuple(
+        column.sql_alias
+        for column in columns
+        if column.role == "measure" and metrics_by_name[column.name].agg in _COUNTED
+    )
+
+
+# ....................... #
+
+
+def _zeroed(sql: str, *, dialect: str, aliases: Sequence[str]) -> str:
+    """``sql`` with each item of its outermost SELECT named in ``aliases``
+    wrapped as ``COALESCE(<item>, 0) AS <alias>``, and every other character
+    as it was (S-0101/D-3).
+
+    The outermost SELECT is the first ``SELECT`` at parenthesis depth 0: a
+    CTE body and a subquery are both inside parentheses. Its items run to the
+    depth-0 ``FROM``, split at depth-0 commas, and an item's name is the token
+    after ``AS``, or a bare column's own name. Tokenized as :meth:`filters.Binds.spelled`
+    reads the same text, so a comment or a quoted string never reads as SQL.
+
+    An alias the outermost SELECT does not project means the columns and the
+    statement disagree, which is a planner bug, so it raises rather than
+    return a statement that answers NULL after all.
+    """
+
+    if not aliases:
+        return sql
+
+    tokens = Dialect.get_or_raise(dialect).tokenize(sql)
+    depth = 0
+    begin: int | None = None
+    items: list[tuple[int, int]] = []
+
+    for index, token in enumerate(tokens):
+        if token.token_type is TokenType.L_PAREN:
+            depth += 1
+        elif token.token_type is TokenType.R_PAREN:
+            depth -= 1
+        elif (depth == 0 and begin is None and token.token_type is TokenType.SELECT) or (
+            begin == index and token.token_type is TokenType.DISTINCT
+        ):
+            begin = index + 1
+        elif depth == 0 and begin is not None and token.token_type is TokenType.COMMA:
+            items.append((begin, index))
+            begin = index + 1
+        elif depth == 0 and begin is not None and token.token_type is TokenType.FROM:
+            items.append((begin, index))
+            break
+
+    pieces: list[str] = []
+    cursor = 0
+    found: set[str] = set()
+
+    for first, end in items:
+        name = tokens[end - 1]
+        aliased = end - first >= 3 and tokens[end - 2].token_type is TokenType.ALIAS
+        bare = all(
+            token.token_type in {TokenType.VAR, TokenType.IDENTIFIER, TokenType.DOT}
+            for token in tokens[first:end]
+        )
+        if name.text not in aliases or not (aliased or bare):
+            continue
+
+        last = tokens[end - 3] if aliased else name
+        pieces += [
+            sql[cursor : tokens[first].start],
+            f"COALESCE({sql[tokens[first].start : last.end + 1]}, 0) AS ",
+            sql[name.start : name.end + 1],
+        ]
+        cursor = name.end + 1
+        found.add(name.text)
+
+    if missing := [alias for alias in aliases if alias not in found]:
+        msg = (
+            f"the statement's outermost SELECT projects no column {missing[0]!r}, which the "
+            "plan's columns name as a count to answer 0 over no rows (S-0101/D-3)"
+        )
+        raise PlannerError(msg)
+
+    return "".join([*pieces, sql[cursor:]])
 
 
 # ....................... #

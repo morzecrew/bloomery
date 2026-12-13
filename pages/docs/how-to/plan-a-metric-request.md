@@ -273,7 +273,8 @@ get back and not on rows one branch contributed.
 A metric's own `filter:` is admitted: it restricts only its own measure, on the branch
 that owns it, and that measure's line in the explanation says so —
 `[additive — COUNT (restricted to region eq ['EU'])]`. A group the filter leaves empty
-reads NULL for that metric while other branches still report it.
+reads 0 for a count and NULL for any other aggregation, while other branches still
+report it.
 
 A metric whose components span the marts — a ratio, or a `derived:` expression — is
 computed once above the join, over operands each branch aggregated, with its inputs' own
@@ -397,6 +398,11 @@ freshness (a load watermark, or a time to live).
 
 - `limit` is clamped to the planner's `max_limit` (default 50 000) with a warning on
   the plan, and `default_limit` applies when a request carries none.
+- A `count` or `count_distinct` metric answers `0` where no row reaches it, on every
+  path, cumulative counts included. `sum`, `min`, `max`, ratios and derived metrics answer
+  `NULL` there, as SQL aggregates do. The planner adds no group: with dimensions, a group
+  appears only when some requested metric, or an offset input, reaches it, and a count
+  with no rows in that group reads `0`.
 - `TimeGrain.HOUR` is accepted by the contract but refused at coverage — marts expand
   date roles to day–year buckets only.
 - A non-additive ratio metric is planned from its additive components on the mart that

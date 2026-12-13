@@ -33,6 +33,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   --built-by sqlmesh`. Checked on DuckDB,
   PostgreSQL and Trino, with the instant inline and bound. (S-0100, #440)
 
+### Changed
+
+- **A planner count of nothing answers 0, not NULL.** A `count` or `count_distinct`
+  metric that no row reaches now answers `0`, on a single mart, in a statement joining
+  several marts, and with `valid_at`, cumulative counts included. Before, an empty
+  `count` answered `NULL`. An empty `count_distinct` already answered `0` on one mart,
+  but answered `NULL` for a group its own mart had no rows for in a statement joining
+  several marts. A consumer that tested a count for `NULL` should test for `0`. `sum`,
+  `min`, `max`, ratios and derived metrics still answer `NULL` over no rows, and the
+  planner still adds no group of its own. The
+  emitted MetricFlow manifest is unchanged, so MetricFlow queried directly still answers
+  `NULL`. (S-0101, #446)
+
 ## [0.13.0] - 2026-11-23
 
 ### Added

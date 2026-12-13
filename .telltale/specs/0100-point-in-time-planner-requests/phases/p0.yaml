@@ -1,0 +1,17 @@
+# telltale: the audit log of spec 0100: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 100
+phase: 0
+entries:
+- n: 1
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T02:59:29Z"
+  attempt: 1
+  claim: |-
+    Holds as meant: a valid_at=None request takes exactly the path it took before Spec 0100, and the parity baseline is unchanged. Its text is no longer byte-identical to pre-0100 when it projects a count, because Spec 0101 now wraps that count in COALESCE(..., 0) on every path alike, the valid_at path included, so the two paths still agree with each other
+  evidence: |-
+    `uv run pytest tests/unit tests/golden tests/execution tests/property -q -n 4` 6942 passed, 22 skipped (parity_baseline.tsv unchanged); `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 28 passed
+  action: decided
