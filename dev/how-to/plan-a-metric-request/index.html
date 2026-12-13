@@ -2511,7 +2511,8 @@ get back and not on rows one branch contributed.</p>
 <p>A metric's own <code>filter:</code> is admitted: it restricts only its own measure, on the branch
 that owns it, and that measure's line in the explanation says so —
 <code>[additive — COUNT (restricted to region eq ['EU'])]</code>. A group the filter leaves empty
-reads NULL for that metric while other branches still report it.</p>
+reads 0 for a count and NULL for any other aggregation, while other branches still
+report it.</p>
 <p>A metric whose components span the marts — a ratio, or a <code>derived:</code> expression — is
 computed once above the join, over operands each branch aggregated, with its inputs' own
 filters named on its column. Three shapes stay refused: a component that itself needs
@@ -2614,6 +2615,13 @@ freshness (a load watermark, or a time to live).</p>
 <ul>
 <li><code>limit</code> is clamped to the planner's <code>max_limit</code> (default 50 000) with a warning on
   the plan, and <code>default_limit</code> applies when a request carries none.</li>
+<li>A <code>count</code> or <code>count_distinct</code> metric answers <code>0</code> where no row reaches it, cumulative
+  counts included, on every path that serves it (<code>valid_at</code> refuses a <code>count_distinct</code>).
+  <code>sum</code>, <code>min</code> and <code>max</code> answer <code>NULL</code> there, as SQL aggregates do. A ratio or derived
+  metric is not coalesced: it answers what its expression gives over its inputs, so an
+  offset's missing prior period stays <code>NULL</code>. The planner adds no group: with dimensions, a group
+  appears only when some requested metric, or an offset input, reaches it, and a count
+  with no rows in that group reads <code>0</code>.</li>
 <li><code>TimeGrain.HOUR</code> is accepted by the contract but refused at coverage — marts expand
   date roles to day–year buckets only.</li>
 <li>A non-additive ratio metric is planned from its additive components on the mart that
