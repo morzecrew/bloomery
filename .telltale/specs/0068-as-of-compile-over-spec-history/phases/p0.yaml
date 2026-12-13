@@ -56,3 +56,7 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
   action: decided
+- n: 7
+  at: "2026-12-13T01:52:17Z"
+  note: |-
+    Correction to p0#3-#6: rows 1, 2, 3 and 6 are superseded by Spec 0073 row 1 (p0#1), not holding; those entries should have said so. What they checked stands: the branch adds --valid-at, which is data time on one request, and no command gains --as-of or reads spec history, so the boundary Spec 0073 row 1 restates (p0#2) holds.
