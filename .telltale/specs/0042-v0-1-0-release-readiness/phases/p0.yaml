@@ -41,3 +41,13 @@ entries:
   evidence: |-
     `git diff --stat origin/main -- pages/docs/reference/stability.md` -> 2 hunks, pin wording and one sentence
   action: decided
+- n: 5
+  decision: 6
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T19:29:12Z"
+  attempt: 2
+  claim: |-
+    Superseded, not held: entry 4 was wrong. Spec 0078 row 7 deleted the retired register this row formats, as the audit at entry 1 records, so there is no register for this row to hold over. This branch does not recreate it.
+  evidence: "`git ls-files RETIRED.md '**/RETIRED.md' | wc -l` -> 0"
+  action: decided
