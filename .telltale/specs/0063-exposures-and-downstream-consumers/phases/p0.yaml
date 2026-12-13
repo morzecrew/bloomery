@@ -90,3 +90,14 @@ entries:
     Holds. In the files this row governs, errors.py: only the NonAdditiveWithoutComponents docstring changed. Nothing the row decides is touched.
   evidence: "`git diff --stat origin/main -- src/bloomery/errors.py` -> errors.py"
   action: decided
+- n: 10
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T19:15:06Z"
+  attempt: 1
+  claim: |-
+    Holds. declare-an-exposure.md now names the refusal class, DanglingExposure, for an exposure naming an undeclared metric or mart, which is the refusal this row decides.
+  evidence: |-
+    `grep -n 'DanglingExposure' pages/docs/how-to/declare-an-exposure.md` -> the refusal paragraph
+  action: decided
