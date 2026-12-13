@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import pytest
 
-from bloomery import build_project_ir, load_project
+from bloomery import build_project_ir, load_catalog, load_project
 from bloomery.errors import (
     GuardrailError,
     InvalidMetricShape,
@@ -21,7 +21,7 @@ from bloomery.errors import (
 )
 from bloomery.ir import ProjectIR
 from bloomery.guardrails.additivity import _REMEDIES, _UNKNOWN_REMEDY
-from support.compiling import fixture_sources, load_fixture, spec_fixture_names
+from support.compiling import FIXTURES, fixture_sources, load_fixture, spec_fixture_names
 from support.steps import registry_for
 
 pytestmark = pytest.mark.unit
@@ -360,7 +360,7 @@ def test_a_cumulative_ratio_is_refused_even_carrying_an_aggregation() -> None:
     assert all(isinstance(leaf, InvalidMetricShape) for leaf in leaves)
     (cumulative,) = [leaf for leaf in leaves if "no measure to accumulate" in str(leaf)]
     assert "is ratio" in str(cumulative)
-    assert any("declares ratio: and also agg:, expr:" in str(leaf) for leaf in leaves)
+    assert any("is a ratio and also declares agg:, expr:." in str(leaf) for leaf in leaves)
 
 
 def test_a_derived_metric_is_told_one_thing_and_not_two() -> None:
@@ -487,7 +487,49 @@ def test_a_ratio_may_not_also_declare_a_measure(body: str, also: str) -> None:
     )
 
     assert isinstance(leaf, InvalidMetricShape)
-    assert f"declares ratio: and also {also}" in str(leaf)
+    # The period pins the list's end, so `agg:` alone cannot pass naming `expr:` too.
+    assert f"is a ratio and also declares {also}. A ratio" in str(leaf)
+    assert "Fix: delete them" in str(leaf)
+
+
+def test_a_ratio_missing_its_block_hears_the_measure_refusal_in_the_same_run() -> None:
+    """Either half of a ratio triggers S-0053/D-13, so `additivity: ratio` with
+    `agg:` and no `ratio:` block gets both refusals at once; keyed on the block
+    alone, following the first refusal's fix earned the second next run."""
+    leaves = violations("  half_a_ratio:\n    additivity: ratio\n    agg: sum\n")
+
+    assert len(leaves) == 2
+    assert any("declares additivity: ratio but no ratio: block" in str(leaf) for leaf in leaves)
+    assert any("is a ratio and also declares agg:." in str(leaf) for leaf in leaves)
+
+
+def test_a_ratio_whose_template_supplies_a_measure_is_refused() -> None:
+    """The check reads the merged metric, so `agg:` and `expr:` a template
+    supplies are refused like the metric's own: a missing key falls back to the
+    template's value, which the Fix clause names."""
+    sources = dict(fixture_sources(FIXTURE))
+    sources["metrics"] += (
+        "  templated_ratio:\n"
+        "    template: summed\n"
+        "    additivity: ratio\n"
+        "    ratio: {numerator: revenue, denominator: revenue, includes_zero_denominator: true}\n"
+    )
+    catalog_text = (FIXTURES / FIXTURE / "catalog.yaml").read_text(encoding="utf-8")
+    catalog_text += (
+        "metric_templates:\n"
+        "  summed:\n"
+        "    grain: sale\n"
+        "    additivity: additive\n"
+        "    agg: sum\n"
+        '    expr: "amount"\n'
+    )
+    with pytest.raises(GuardrailError) as excinfo:
+        build_project_ir(load_project(sources), load_catalog(catalog_text))
+    (leaf,) = excinfo.value.collected
+
+    assert isinstance(leaf, InvalidMetricShape)
+    assert "'templated_ratio' is a ratio and also declares agg:, expr:." in str(leaf)
+    assert "stop using a template that supplies them" in str(leaf)
 
 
 def test_a_derived_metric_with_a_ratio_and_a_measure_is_refused_once() -> None:
@@ -712,7 +754,6 @@ def test_a_value_the_column_cannot_hold_is_refused(clause: str) -> None:
 def _compared(clause: str, *, role_of: bool = True) -> ProjectIR:
     """The two-roles project with ``revenue`` filtered by ``clause``, its
     flattens declared roles of ``address`` or left bare."""
-    from bloomery import load_catalog
     from golden.roles_of_one_dimension import CATALOG, DOCUMENTS
 
     marts = DOCUMENTS["marts"] if role_of else DOCUMENTS["marts"].replace(", role_of: address", "")

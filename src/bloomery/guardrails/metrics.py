@@ -503,13 +503,16 @@ def _check_shape(metric: MetricIR, path: str) -> list[GuardrailError]:
 
     if (
         metric.derived is None
-        and metric.ratio is not None
+        and (metric.ratio is not None or metric.additivity is Additivity.RATIO)
         and (metric.agg is not None or metric.expr is not None)
     ):
         # The same silence as `derived:` above: the emitter lowers the ratio
         # from its operands and drops these, but `MetricIR.agg` keeps them, and
-        # a reader that skips the shape acts on them (#448 zeroed a ratio's
-        # NULL for a stray `agg: count`). Not for a `derived:` metric, which
+        # a reader that skips the shape acts on them (#448 had to exclude
+        # ratios by hand). Either half of a ratio triggers it, so a metric
+        # missing the other half hears both refusals in one run, not this one
+        # after fixing that. The keys are the merged ones: a template that
+        # supplies them is refused too. Not for a `derived:` metric, which
         # the arm above already refuses for the same keys.
         extra = ", ".join(
             name
@@ -520,11 +523,11 @@ def _check_shape(metric: MetricIR, path: str) -> list[GuardrailError]:
             if present
         )
         msg = (
-            f"metric {metric.name!r} declares ratio: and also {extra}. A ratio is its "
+            f"metric {metric.name!r} is a ratio and also declares {extra}. A ratio is its "
             "numerator and denominator, recomputed at query time, and has no measure of its "
             "own to aggregate, so the emitter ignores these and the metric would say more "
-            "than it means (S-0053/D-13). Fix: delete them; the operands carry the "
-            "aggregation"
+            "than it means (S-0053/D-13). Fix: delete them, or stop using a template that "
+            "supplies them; the operands carry the aggregation"
         )
         violations.append(InvalidMetricShape(msg, source_path=path))
 

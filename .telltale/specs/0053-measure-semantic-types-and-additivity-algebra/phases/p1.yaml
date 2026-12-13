@@ -43,3 +43,39 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_planner/test_zeroed.py -q -k declaring` -> 3 passed; 3 failed with the COMPUTED clause removed from _counted
   action: departed
+- n: 5
+  decision: 13
+  grade: ASSUMED
+  class: discovery
+  at: "2026-12-13T13:19:31Z"
+  attempt: 1
+  claim: |-
+    Keyed on the ratio: block alone, a metric with additivity: ratio, agg: and no block heard only row 7's refusal, whose fix (add the block) earned row 13's on the next run. The check now fires on either half of a ratio, so both refusals arrive in one run.
+  evidence: |-
+    `uv run pytest tests/unit/test_guardrails/test_metrics.py -q -k missing_its_block` -> 1 passed; 1 failed with the condition back on metric.ratio alone
+  action: departed
+  proposal: |-
+    Row 13 names a metric that is a ratio by its block or its additivity, not only one declaring ratio:.
+- n: 6
+  decision: 13
+  grade: ASSUMED
+  class: spec-gap
+  at: "2026-12-13T13:19:31Z"
+  attempt: 1
+  claim: |-
+    Row 13 is silent on agg: or expr: a metric_template supplies. The check reads the merged metric, as the derived: refusal does, so a template's keys are refused like the metric's own; the metric cannot unset them, so the Fix names the template.
+  evidence: |-
+    `uv run pytest tests/unit/test_guardrails/test_metrics.py -q -k template_supplies` -> 1 passed
+  action: departed
+  proposal: "Row 13 says the keys are the merged ones, a template's included."
+- n: 7
+  decision: 13
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-13T13:19:35Z"
+  attempt: 1
+  claim: |-
+    The agg:-alone test matched 'declares ratio: and also agg:', a prefix of 'agg:, expr:', so it could not catch a message naming an expr: the metric lacks; it now pins the list's end with the period. The changelog claimed #448's planner once zeroed such a ratio, which no commit on main did; it now says #448 had to exclude ratios by hand.
+  evidence: |-
+    `uv run pytest tests/unit/test_guardrails/test_metrics.py -q` -> 68 passed
+  action: decided

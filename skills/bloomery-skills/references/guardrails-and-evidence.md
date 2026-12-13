@@ -34,7 +34,7 @@ the spec. Fix the spec; never look for a knob.
 | `FanoutRisk` | a `flatten:` through `one_to_many` | flatten the other way, or build a mart at the finer grain |
 | `AdditivityViolation` | a `ratio`/`non_additive` metric stored as a column | store its components, rename the column |
 | `NonAdditiveWithoutComponents` | `non_additive` with nothing additive to recompute from | declare it as a ratio of additive metrics |
-| `InvalidMetricShape` | `ratio:` without `additivity: ratio`, or the reverse | write both halves together |
+| `InvalidMetricShape` | `ratio:` without `additivity: ratio`, or the reverse; `agg:` or `expr:` on a ratio | write both halves together; delete the measure |
 | `FalseAdditivityClaim` | `avg`, `median`, `count_distinct` declared additive; `distinct_count` over anything but `count_distinct` | declare the true class |
 | `MartMissingTimeDimension` | a mart with measures and no date role | add `{date: …, role: …}` to `flatten:` |
 | `AssertLoweringError` | `min`/`max` on a string, `regex` on a number | match the assert to the field's type |
