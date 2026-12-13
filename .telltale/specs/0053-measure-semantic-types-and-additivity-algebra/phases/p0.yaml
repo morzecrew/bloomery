@@ -11,6 +11,17 @@ entries:
   decision: 1
   grade: LOCKED
   kind: resolved
+  at: "2026-12-13T13:00:53Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds reads_back and a read-back refusal in _parses_as_sql and _within_sql_depth (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/spec/common.py | grep '^@@'` -> hunks in __all__, after _refuse_too_deep (reads_back, _refuse_unreadable), in _within_sql_depth and _parses_as_sql, and the DepthCappedSql comment
+  action: decided
+- n: 3
+  decision: 1
+  grade: LOCKED
+  kind: resolved
   at: "2026-12-13T13:26:09Z"
   attempt: 1
   claim: |-
@@ -18,7 +29,7 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
   action: decided
-- n: 3
+- n: 4
   decision: 2
   grade: LOCKED
   kind: resolved
@@ -29,7 +40,7 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
   action: decided
-- n: 4
+- n: 5
   decision: 8
   grade: LOCKED
   kind: resolved

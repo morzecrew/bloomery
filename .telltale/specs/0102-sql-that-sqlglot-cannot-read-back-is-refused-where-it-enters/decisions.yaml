@@ -1,0 +1,62 @@
+# telltale: the graded decision rows of spec 0102. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 102
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    Every door that admits authored SQL or a registry body refuses a text SQLGlot parses but cannot parse again once written back (`parse_one(tree.sql())` fails): `_parses_as_sql` and `_within_sql_depth` in `spec/common.py` as `SpecParseError`, `_parse_body` in `resolve/steps.py` and `_macro_parts` in `resolve/build.py` as `StepError`. The check is one predicate, `spec/common.py::reads_back`, run after every other refusal at its door, so a statement is still named as one, and its message cuts the written text at 120 characters. A chain's composed expression is not checked: no composition reproduces the shape.
+
+    Consequence: the IR never holds text its own emit-time parse rejects, so #438's input is a refusal naming the field or step instead of a raw `ParseError`. A quality rule's `expr` is refused at load for read-back as well as depth, narrowing Spec 0088 row 3, so it can no longer write unparseable SQL into a reject model; and a `WHILE*2` macro body, which the macro door's statement check admitted, is refused because its written text is empty.
+  paths:
+  - src/bloomery/spec/common.py
+  - src/bloomery/resolve/steps.py
+  - src/bloomery/resolve/build.py
+  history:
+  - at: "2026-12-13T13:10:43Z"
+    field: text
+    was: |-
+      Every door that admits authored SQL or a registry body refuses a text SQLGlot parses but cannot parse again once written back (`parse_one(tree.sql())` fails): `_parses_as_sql` and `_within_sql_depth` in `spec/common.py` as `SpecParseError`, `_parse_body` in `resolve/steps.py` and `_macro_parts` in `resolve/build.py` as `StepError`. The check is one predicate, `spec/common.py::reads_back`, run after the depth cap. A chain's composed expression is not checked: no composition reproduces the shape.
+
+      Consequence: the IR never holds text its own emit-time parse rejects, so #438's input is a refusal naming the field or step instead of a raw `ParseError`, and a quality rule can no longer write unparseable SQL into a reject model.
+    why: |-
+      Logged in p1#2, p1#3, p1#4 and p1#7: the check runs after each door's other refusals so a statement is named as one, it narrows Spec 0088 row 3 at the quality door, and the macro door's WHILE*2 is refused by it
+    from: p1#2
+- id: 2
+  grade: ASSUMED
+  text: |-
+    The #438 crash input joins `fuzz/fuzz_parse_doors_seed_corpus/` as `window-over-a-named-window`, the CI artifact's 136 bytes unchanged, and the target's docstring names it beside `json-arrow-exponent`. Replaying it is a step the executor performs and logs, not an acceptance command (Spec 0008 row 9).
+
+    Consequence: every fuzz run replays the finding first, so a removed check or a SQLGlot change that moves the failure is caught at its door.
+  paths:
+  - fuzz/fuzz_parse_doors.py
+  - fuzz/fuzz_parse_doors_seed_corpus/window-over-a-named-window
+  history:
+  - at: "2026-12-13T13:10:43Z"
+    field: text
+    was: |-
+      The #438 crash input joins `fuzz/fuzz_parse_doors_seed_corpus/` as `window-over-a-named-window`, the CI artifact's 137 bytes unchanged, and the target's docstring names it beside `json-arrow-exponent`.
+
+      Consequence: every fuzz run replays the finding first, so a removed check or a SQLGlot change that moves the failure is caught at its door.
+    why: |-
+      Logged in p1#5 and p1#6: the seed is 136 bytes, and Spec 0008 row 9 keeps the replay out of acceptance, as a step performed and logged
+    from: p1#5
+declined:
+- from: p1#3
+  at: "2026-12-13T13:11:19Z"
+  why: |-
+    Not declined in substance: applied in row 1's amendment answering p1#2, which names the macro door's WHILE*2 refusal
+- from: p1#4
+  at: "2026-12-13T13:11:19Z"
+  why: |-
+    Not declined in substance: applied in row 1's amendment answering p1#2, whose consequence names the narrowing of Spec 0088 row 3
+- from: p1#7
+  at: "2026-12-13T13:11:19Z"
+  why: |-
+    Not declined in substance: applied in row 1's amendment answering p1#2, which says the message cuts the written text at 120 characters
+- from: p1#6
+  at: "2026-12-13T13:11:19Z"
+  why: |-
+    Not declined in substance: applied in row 2's amendment answering p1#5, which makes the replay a logged step (Spec 0008 row 9)

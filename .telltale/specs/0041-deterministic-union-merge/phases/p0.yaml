@@ -135,3 +135,80 @@ entries:
   evidence: |-
     tests/golden/multi_source/dbt/postgres/tests/order_line_source_collision.sql:3
   action: decided
+- n: 14
+  decision: 12
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:52Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal for a registered macro body in _macro_parts (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided
+- n: 15
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:53Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal for a registered macro body in _macro_parts (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided
+- n: 16
+  decision: 32
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:53Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal for a registered macro body in _macro_parts (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided
+- n: 17
+  decision: 33
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:53Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal for a registered macro body in _macro_parts (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided
+- n: 18
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:53Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal for a registered macro body in _macro_parts (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided
+- n: 19
+  decision: 18
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:01:03Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal for a Tier 1/2 body in _parse_body and for a macro body in _macro_parts (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/steps.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _parse_body
+  action: decided
+- n: 20
+  decision: 21
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:01:03Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal for a Tier 1/2 body in _parse_body and for a macro body in _macro_parts (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/steps.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _parse_body
+  action: decided

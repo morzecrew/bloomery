@@ -54,6 +54,7 @@ from bloomery.spec.common import (
     MAX_SQL_DEPTH,
     RESERVED_MEMBER_REASONS,
     SQLGLOT_PARSE_FAILURES,
+    reads_back,
     sql_depth,
 )
 from bloomery.spec.project import produced_fields
@@ -1104,6 +1105,17 @@ def _parse_body(wiring: StepWiring, body: str) -> tuple[object | None, list[Bloo
             f"step {wiring.use!r} has a body that nests {depth} levels deep, past the "
             f"{MAX_SQL_DEPTH} authored SQL may nest. Every later stage parses it again, "
             "deeper in the stack"
+        )
+        return None, [StepError(msg, source_path=_path(wiring))]
+
+    # The IR holds the body as the text SQLGlot writes for it, and emit parses
+    # that text, not this one. They can differ: `OVER (w) OVER (...)` is written
+    # without the parentheses and no longer parses (S-0102/D-1, #438).
+    if not reads_back(parsed):
+        msg = (
+            f"step {wiring.use!r} has a body SQLGlot parses but writes back as text it "
+            f"cannot parse: {parsed.sql()!s:.120}. Bloomery parses that text again at emit, "
+            "so the body is refused here rather than crashing the compile"
         )
         return None, [StepError(msg, source_path=_path(wiring))]
 

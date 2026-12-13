@@ -120,6 +120,28 @@ entries:
   decision: 1
   grade: LOCKED
   kind: resolved
+  at: "2026-12-13T13:00:53Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds a read-back refusal for a registered macro body in _macro_parts (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided
+- n: 12
+  decision: 8
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:00:53Z"
+  attempt: 1
+  claim: |-
+    Holds. The branch adds reads_back and a read-back refusal in _parses_as_sql and _within_sql_depth (Spec 0102 row 1), which refuses only SQL whose written text SQLGlot cannot parse; nothing this row governs changes.
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/spec/common.py | grep '^@@'` -> hunks in __all__, after _refuse_too_deep (reads_back, _refuse_unreadable), in _within_sql_depth and _parses_as_sql, and the DepthCappedSql comment
+  action: decided
+- n: 13
+  decision: 1
+  grade: LOCKED
+  kind: resolved
   at: "2026-12-13T13:26:08Z"
   attempt: 1
   claim: |-
@@ -127,7 +149,7 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
   action: decided
-- n: 12
+- n: 14
   decision: 5
   grade: LOCKED
   kind: resolved
@@ -138,7 +160,7 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
   action: decided
-- n: 13
+- n: 15
   decision: 6
   grade: LOCKED
   kind: resolved
@@ -149,7 +171,7 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
   action: decided
-- n: 14
+- n: 16
   decision: 7
   grade: LOCKED
   kind: resolved
@@ -160,7 +182,7 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
   action: decided
-- n: 15
+- n: 17
   decision: 9
   grade: LOCKED
   kind: resolved

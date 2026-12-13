@@ -75,6 +75,17 @@ entries:
   decision: 1
   grade: LOCKED
   kind: resolved
+  at: "2026-12-13T13:01:03Z"
+  attempt: 1
+  claim: |-
+    Spec 0001 is superseded by Spec 0078, so this row binds nothing. For the record, the branch keeps compilation pure: reads_back parses a string it is handed and performs no I/O (Spec 0102 row 1).
+  evidence: |-
+    `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
+  action: decided
+- n: 9
+  decision: 1
+  grade: LOCKED
+  kind: resolved
   at: "2026-12-13T13:26:08Z"
   attempt: 1
   claim: |-
