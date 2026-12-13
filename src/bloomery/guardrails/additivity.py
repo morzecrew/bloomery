@@ -137,7 +137,7 @@ def _check_non_additive(metric: MetricIR, draft: ProjectIR, path: str) -> list[G
             f"{expr_note} Fix: a derived: expression over the metrics it is recomputed "
             "from, or — if it is a quotient — additivity: ratio with ratio: {numerator, "
             "denominator} naming its additive components; a median or another aggregate "
-            "with no decomposition has no non_additive form"
+            "with no decomposition has no non_additive form, so drop the metric"
         )
         violations.append(NonAdditiveWithoutComponents(msg, source_path=path))
 

@@ -362,9 +362,10 @@ def test_a_non_additive_metric_whose_components_are_absent_is_simply_absent() ->
 
 
 def test_a_non_additive_metric_without_a_ratio_is_refused_not_dropped() -> None:
-    """The additivity guardrail accepts a non-additive metric backed by an
-    additive *decomposition* instead of a ratio (S-0023/additivity), and only the
-    ratio has a Cube shape.
+    """Only the ratio has a Cube shape, so a non-additive metric on a mart is
+    refused. The IR is built directly: since S-0053/D-14 no spec reaches this
+    shape (an `expr` decomposes nothing, and every `derived:` metric is refused
+    first), and the refusal stays as the emitter's own guard.
 
     Skipping every non-additive metric from the stored pass while the
     calculated pass picks up only the ratio-backed ones made this one vanish
@@ -388,8 +389,8 @@ def test_a_non_additive_metric_without_a_ratio_is_refused_not_dropped() -> None:
 def test_a_ratio_never_templates_against_a_measure_the_cube_does_not_define() -> None:
     """The consequence the refusal above prevents, kept as its own case.
 
-    A ratio whose component is itself non-additive and decomposition-backed
-    emitted `{margin_rate} / NULLIF({order_count}, 0)` while `margin_rate` was
+    A ratio whose component is itself non-additive, in an IR built directly
+    as above, emitted `{margin_rate} / NULLIF({order_count}, 0)` while `margin_rate` was
     nowhere in the cube — Cube's `{member}` templating resolving against a
     measure that does not exist.
     """

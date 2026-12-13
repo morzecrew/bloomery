@@ -171,7 +171,7 @@ may ever be aggregated or stored:
 | `additive` | Sums correctly over every dimension (revenue, quantity) | `agg`, `expr` |
 | `semi_additive` | Sums over every dimension *except* one (inventory balance over time) | `SemiAdditivePolicy(over, rule)` with `rule` ∈ `last`/`first`/`avg`/`max`/`min` |
 | `ratio` | A quotient, kept as its operands | `RatioSpec(numerator, denominator)` over additive components |
-| `non_additive` | Never summable, and not a ratio | a `derived:` expression, or an `expr` over additive dependencies |
+| `non_additive` | Never summable, and not a ratio | a `derived:` expression over other metrics |
 | `distinct_count` | A count of distinct identities (active users) — computed from rows at the requested grain, never rolled up | `agg: count_distinct` with `expr` naming the identity, and nothing else |
 
 ```yaml
@@ -184,9 +184,10 @@ metrics:
 
 Additivity is not documentation — it is enforced. A `ratio` or `non_additive` metric may
 never be materialized as a stored number, only recomputed from its components at query
-time; a `non_additive` metric declared without a `RatioSpec` (or equivalent additive
-decomposition) is refused outright, because with nothing to recompute from it could only
-ever be answered by storing it. The two halves of a ratio are one declaration and are
+time; a `non_additive` metric declared without a `derived:` block is refused outright,
+because with nothing to recompute from it could only ever be answered by storing it. An
+`expr:` does not count: it aggregates columns, not the metrics the value is recomputed
+from. The two halves of a ratio are one declaration and are
 checked as one: `ratio:` under any other additivity, and `additivity: ratio` with no
 `ratio:` block, are both refused — a ratio kept as a materialized quotient is what
 `SUM(num)/SUM(den)` and `AVG(ratio)` disagreeing about is. The *policy* — what may be stored, what may be summed —

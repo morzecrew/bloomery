@@ -916,8 +916,8 @@ def _counted(
     for (S-0101/D-1). A measure column always names a metric of the IR, so a
     missing one is a planner bug and raises rather than going unzeroed.
 
-    A metric computed over others (``COMPUTED``: a ratio, a non-additive
-    expression) emits no measure, so its ``agg:`` aggregates nothing, and an
+    A metric computed over others (``COMPUTED``: a ratio, or a non-additive
+    metric's ``derived:`` block) emits no measure, so its ``agg:`` aggregates nothing, and an
     ``agg: count`` written on one anyway must not turn its NULL into 0."""
 
     return tuple(

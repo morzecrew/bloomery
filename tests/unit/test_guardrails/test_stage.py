@@ -218,7 +218,6 @@ metrics:
     assert "additivity: ratio with ratio: {numerator, denominator}" in str(leaf)
 
 
-
 @pytest.mark.parametrize("target", list(Target))
 def test_a_non_additive_expr_metric_is_refused_before_any_target_compiles(
     target: Target,
@@ -248,7 +247,10 @@ def test_a_non_additive_expr_metric_is_refused_before_any_target_compiles(
 
     (leaf,) = excinfo.value.collected
     assert isinstance(leaf, NonAdditiveWithoutComponents)
-    assert "'median_order_value'" in str(leaf)
+    assert "'median_order_value' is non_additive but declares no derived: block" in str(leaf)
+    assert "Its expr: is not one" in str(leaf)
+    assert "Fix: a derived: expression over the metrics it is recomputed from" in str(leaf)
+    assert "has no non_additive form, so drop the metric" in str(leaf)
 
 
 # ....................... #

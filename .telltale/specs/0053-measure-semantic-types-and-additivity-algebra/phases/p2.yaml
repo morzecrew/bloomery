@@ -19,3 +19,36 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_guardrails/test_additivity.py tests/unit/test_guardrails/test_stage.py -q` -> 62 passed; 7 failed with the expr branch restored
   action: departed
+- n: 3
+  decision: 14
+  grade: ASSUMED
+  class: discovery
+  at: "2026-12-13T16:02:18Z"
+  attempt: 1
+  claim: |-
+    After row 14 the Cube emitter's NON_ADDITIVE refusal in _measures cannot fire from a spec: a non_additive metric must carry derived:, and _refuse_time_shaped refuses every derived: metric project-wide before any cube is built. It is kept as the emitter's own guard for an IR assembled some other way, and its comments, docstring and tests now say so; its Fix named 'a ratio' under non_additive, which row 7 refuses, and now names additivity: ratio.
+  evidence: |-
+    `uv run pytest tests/unit/test_emit/test_cube.py tests/golden/test_cube.py -q` -> 44 passed
+  action: departed
+- n: 4
+  decision: 14
+  grade: ASSUMED
+  class: spec-gap
+  at: "2026-12-13T16:02:18Z"
+  attempt: 1
+  claim: |-
+    Row 14 is silent on MetricFlow for an IR that skips the guardrail: such an IR still drops a non_additive metric with no derived: block without a word. The planner already refuses that IR (PlannerError, 'the guardrail stage should have refused it'), so the emitter keeps no refusal of its own, as the phase plan leaned.
+  evidence: src/bloomery/emit/metricflow/__init__.py:695
+  action: departed
+  proposal: |-
+    Row 14 names the MetricFlow emitter as relying on the guardrail and the planner, with no refusal of its own.
+- n: 5
+  decision: 14
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-13T16:02:18Z"
+  attempt: 1
+  claim: |-
+    Docs that still offered an expr as a non_additive decomposition are corrected: the specs-and-catalog class table and prose, the skills metrics table, the emit-cube how-to, the spec-schemas derived row, and the RatioSpec, Ratio, spec/metrics and semantic_plan docstrings. The refusal message now says to drop a metric with no decomposition, and the stage test asserts the remedy on #455's own metric. Left alone: the 'non-additive ratio' wording in a few planner and Cube docs, which predates this phase and is row 7's vocabulary, not row 14's.
+  evidence: "`uv run pytest tests/unit/test_guardrails -q` -> 463 passed"
+  action: decided

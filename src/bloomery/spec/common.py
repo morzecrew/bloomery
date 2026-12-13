@@ -615,7 +615,7 @@ class Grants(SpecModel):
 
 
 class RatioSpec(SpecModel):
-    """Additive decomposition of a non-additive metric (S-0019/D-9, S-0028/D-5)."""
+    """Additive decomposition of a ratio metric (S-0019/D-9, S-0028/D-5, S-0053/D-2)."""
 
     numerator: str
     denominator: str
