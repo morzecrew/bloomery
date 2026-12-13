@@ -82,15 +82,31 @@ decisions:
   - src/bloomery/cli/render.py
   - tests/unit/test_determinism_guard.py
 - id: 7
-  grade: OPEN
+  grade: ASSUMED
   text: |-
-    Whether a proof is retained after acceptance or discarded once the obligation closes. The explain surface needs one; a compile may not, and holding every proof for a large project is an unmeasured cost. Decide it — a return value, a lazily rebuilt artifact, or retention behind a flag — and log the decision with whatever measurement prompted it
+    **A proof is a return value: built when asked, never retained.** `can_roll_up` builds a `RollupProof`, or a `RollupRefusal`, each time it is asked, and nothing is stored on `ProjectIR`, so a compile that asks nothing pays nothing. A `SemanticPlan` node carries the proof it used as part of the plan the planner returns, which is how the explain surface gets one. Retention behind a flag was not built: no consumer has asked for a proof it did not request.
 
-    Consequence: The answer decides whether a proof is a return value or an artifact, which is the difference between a compile that pays nothing for proofs nobody asked for and one that carries every derivation it built.
+    The question this row first asked: whether a proof is retained after acceptance or discarded once the obligation closes — a return value, a lazily rebuilt artifact, or retention behind a flag.
+
+    Consequence: A compile carries no derivation nobody asked for. A consumer that wants a proof again asks again; caching one is that consumer's choice, not the compiler's.
   paths:
   - src/bloomery/semantic/proof.py
   - src/bloomery/semantic/closure.py
   - src/bloomery/planner/semantic_plan.py
+  history:
+  - at: "2026-12-13T19:04:01Z"
+    field: text
+    was: |-
+      Whether a proof is retained after acceptance or discarded once the obligation closes. The explain surface needs one; a compile may not, and holding every proof for a large project is an unmeasured cost. Decide it — a return value, a lazily rebuilt artifact, or retention behind a flag — and log the decision with whatever measurement prompted it
+
+      Consequence: The answer decides whether a proof is a return value or an artifact, which is the difference between a compile that pays nothing for proofs nobody asked for and one that carries every derivation it built.
+    why: |-
+      The code answered the question and no row recorded it: proof.py builds a proof when asked and stores nothing on ProjectIR (src/bloomery/semantic/proof.py:18-21), and can_roll_up returns RollupProof | RollupRefusal (closure.py). The decision was logged only in the retired logs/T-0020.md, which the torve migration did not carry.
+  - at: "2026-12-13T19:04:01Z"
+    field: grade
+    was: OPEN
+    why: |-
+      Settled by the shipped code (src/bloomery/semantic/proof.py:18-21, closure.py can_roll_up): a proof is a return value. ASSUMED, not LOCKED: the owner has not reviewed it.
 - id: 8
   grade: ASSUMED
   text: |-

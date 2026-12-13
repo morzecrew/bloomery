@@ -119,3 +119,45 @@ entries:
   evidence: |-
     `git diff --stat origin/main -- pages/docs/concepts/guardrails.md` -> guardrails.md
   action: decided
+- n: 12
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T19:15:06Z"
+  attempt: 1
+  claim: |-
+    Holds, and the README now states it. The shortened README first said bloomery refuses the wrong number; it now says it refuses what does not preserve the declared grains, units, tax bases and additivity, and that it checks the declarations, not their truth, linking what-bloomery-proves. guardrails.md and what-bloomery-proves.md change only RFC to spec.
+  evidence: "`grep -n 'not whether your declarations are true' README.md` -> one line"
+  action: decided
+- n: 13
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T19:15:06Z"
+  attempt: 1
+  claim: |-
+    Holds. The README's planner sentences describe the shipped planner: specs plan metric requests into SQL, and a query it cannot derive from the declarations is refused.
+  evidence: |-
+    `uv run python examples/quickstart/run.py` -> prints -- plan.sql -- with SQL
+  action: decided
+- n: 14
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T19:15:06Z"
+  attempt: 1
+  claim: |-
+    Holds. The README now names the two guarantees apart: refusing to compile a model that does not preserve the declarations, and refusing to plan a query it cannot derive from them. what-bloomery-proves.md, which documents the distinction, changes only RFC to spec.
+  evidence: "`grep -n 'refuses to compile a model' README.md` -> one line"
+  action: decided
+- n: 15
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T19:15:06Z"
+  attempt: 1
+  claim: |-
+    Holds after a rewrite. Each correctness claim in the shortened README now says what is proven (preservation of declared grains, units, tax bases, additivity), from what (the declarations), when (compile or plan time; byte identity within one release) and what is excluded (whether the declarations are true of the data).
+  evidence: |-
+    `git log --oneline -1 -- README.md` -> docs(readme): state what the refusal proves and when
+  action: decided

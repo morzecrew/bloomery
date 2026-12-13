@@ -13,7 +13,7 @@ pip install bloomery
 bloomery --version
 ```
 
-**Pin the minor** (`bloomery>=0.4,<0.5`): below 1.0 a minor release may carry a breaking
+**Pin the minor** (`bloomery~=0.MINOR.0`, with the minor you test against): below 1.0 a minor release may carry a breaking
 change, always with a changelog entry. SQLMesh, dbt and Cube are not dependencies; install
 them wherever the emitted artifacts run.
 
@@ -74,6 +74,7 @@ bloomery import metricflow semantic_manifest.json specs/
 
 Notes that change what you type:
 
+- `explain --valid-at DATE` needs `--built-by sqlmesh|dbt`, else it exits 2.
 - `compile` without `--out` prints the artifacts as JSON (path, content, kind, checksum).
   `--target` takes `sqlmesh`, `dbt`, `cube`, `metricflow` or a registered emitter name;
   `metricflow` writes one `semantic_manifest.json`.
@@ -153,8 +154,9 @@ credentials, network or target, so it runs in pre-commit and on a runner with no
   run: bloomery check .
 ```
 
-Only a refusal fails `check`. An unreachable metric or an open decision does not: those
-describe an incomplete draft, not a wrong one. Each printed count is a surface that was
+Only a refusal fails `check`. An unreachable metric, an open decision or a blocked
+exposure does not: those describe an incomplete draft, not a wrong one. To gate on
+exposures, use `bloomery resolve specs/ --format json | jq -e '[.exposures[] | select(.state != "ready")] == []'`. Each printed count is a surface that was
 checked; there is no total.
 
 ## Editor support

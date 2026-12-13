@@ -353,7 +353,7 @@ Two notes worth having before you adopt it:
   is one that already closed its obligation — the project is sound and would compile
   without the annotation. You are asking a different question, not a harder version of the
   same one.
-- **`LOCKED` here and `LOCKED` on an RFC decision are analogous, not the same.** One grades
+- **`LOCKED` here and `LOCKED` on a design spec's row are analogous, not the same.** One grades
   a design decision, the other grades a fact about your project.
 
 ## Reading a correctness claim

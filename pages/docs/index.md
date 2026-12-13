@@ -14,17 +14,13 @@ with no clock, no randomness, and no filesystem anywhere in the compile path.
 
 It does four things:
 
-- **Compiles specs into artifacts** — Catalog, EntityModel, Mapping, MetricSet, Marts
+- **Compiles specs into artifacts** — Catalog, EntityModel, Mapping, MetricSet, MartSet
   and StepSet documents become SQLMesh, dbt, and Cube models, audits, and MetricFlow
   semantic manifests, with [declarative data quality](concepts/data-quality.md) —
   cleansing, dedupe, quarantine and replay — lowered into the same pipeline.
 - **Plans metric queries** — a `MetricRequest` becomes SQL over wide, pre-joined
-  marts, with no execution and no join before an aggregate. Measures from different
-  grains are aggregated on their own marts and joined only afterwards, where every
-  requested dimension is provably the same dimension on each; where it is not, the
-  request is refused. Behind the stable request/plan contract sits an embedded,
-  render-only MetricFlow — pinned, driven entirely in-process, never connected to a
-  database.
+  marts, and a request whose answer cannot be proven the same on every mart it touches
+  is refused.
 - **Diffs spec versions** — two compiled versions produce a plan in which every change
   is classified (additive, widening, rename, restating, breaking), with backfill scope
   and downstream impact computed from the dependency graph.
@@ -43,7 +39,7 @@ removes, how the spec kinds fit together, and — just as important — what it 
 does not do. Then work through the [Quickstart](get-started/quickstart.md), which takes
 one small project from YAML to compiled artifacts to a planned query.
 
-If you would rather see it run than read about it, the four
+If you would rather see it run than read about it, the five
 [examples](get-started/examples.md) are self-contained and execute everything they claim
 — including one that builds the same mart with SQLMesh and with dbt and compares the two
 row for row.

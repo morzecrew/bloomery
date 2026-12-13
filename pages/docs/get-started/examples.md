@@ -1,10 +1,10 @@
 # Examples
 
-Four runnable projects live in [`examples/`](https://github.com/morzecrew/bloomery/tree/main/examples).
+Five runnable projects live in [`examples/`](https://github.com/morzecrew/bloomery/tree/main/examples).
 Each one drives the public API end to end and executes what it claims, so nothing on this
 page is a promise you have to take on trust.
 
-Two need no setup at all. Two bring up containers and build real tables.
+Three need no setup at all. Two bring up containers and build real tables.
 
 | Example | What it demonstrates | Infrastructure |
 |---|---|---|
@@ -12,6 +12,7 @@ Two need no setup at all. Two bring up containers and build real tables.
 | `refusals/` | Five specs that look right and cannot be right | none |
 | `targets/` | SQLMesh, dbt, Cube and the planner all actually running | one container |
 | `lakehouse/` | Iceberg via Lakekeeper: union merge, quality rules, quarantine, a blocking audit | four containers |
+| `retrieval/` | A document-chunk corpus compiled to `retrieval_manifest.json`: one semantic space, two profiles | none |
 
 Start with `quickstart/` if you want the shape of a project, `refusals/` if you want to
 see the guardrails work, and `targets/` if you want proof that one spec set really does
@@ -36,9 +37,9 @@ The [Quickstart](quickstart.md) walks through these same documents step by step.
 Five tiny projects, each one a spec that a hand-written dbt or SQL project would run
 without complaint. Four of them return a silently wrong number: a dimension that keeps
 history flattened into a mart, an order-grain cost duplicated per line, a `one_to_many`
-flatten, EUR added to USD. The fifth is unsupported rather than wrong — a transform that
-typechecks and passes every guardrail, refused because no engine implements the call it
-would emit.
+flatten, EUR added to USD. The fifth is incomplete rather than wrong — a `convert` that
+typechecks and passes every guardrail, refused because the catalog declares no
+`fx_rates:` table to read a rate from.
 
 The runner prints what each spec would have done, then the message bloomery gives instead.
 
@@ -55,8 +56,8 @@ cd examples/refusals && just show
 ### "Do the three targets really agree?" — `targets/`
 
 One spec set, compiled to all three targets and each one run. SQLMesh builds the mart;
-dbt builds the mart; **the two are compared row for row**. Then a planned metric request
-executes against the warehouse they built, and Cube serves the same numbers over its REST
+dbt builds the mart; **the two are compared row for row**. Then two planned metric
+requests execute against the warehouse they built, and Cube serves the same numbers over its REST
 API.
 
 The comparison is the point. "Two frameworks, one spec, one answer" is a claim about the
@@ -87,6 +88,17 @@ cd examples/lakehouse && just demo
 
 `just break-it` gives both shops the same key and shows the collision audit stopping the
 plan; `just fix-it` puts it back.
+
+### "What does a retrieval target emit?" — `retrieval/`
+
+A document-chunk corpus compiled to `retrieval_manifest.json`: one semantic space and two
+profiles, each carrying its space inlined for a runtime that cannot see the spec tree. No
+containers and no provider account: no embedding is computed, read or validated anywhere
+in it.
+
+```bash
+uv run python examples/retrieval/run.py
+```
 
 ## The seed data is deliberately dirty
 

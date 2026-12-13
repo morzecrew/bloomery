@@ -25,7 +25,7 @@ across all documents are batched into a single `SpecParseError`.
 
 ## Compiling
 
-### `compile_project(project, *, target, dialect, naming=None, catalog=None, steps=EMPTY_REGISTRY) -> tuple[EmittedArtifact, ...]`
+### `compile_project(project, *, target, dialect, naming=None, catalog=None, steps=EMPTY_REGISTRY, upstream={}) -> tuple[EmittedArtifact, ...]`
 
 Compile a parsed project into target artifacts — the whole pipeline (resolve,
 typecheck, guardrails, lower, emit) as one pure function. `target` is a `Target` or
@@ -134,7 +134,7 @@ Each edge carries a **label** saying how one node feeds the next. The vocabulary
 The two parameterised labels carry a suffix after the `:` — a recipe id, or a macro's
 `ref@version`. Split on the colon to compare *families*.
 
-### `build_project_ir(project, catalog=None, *, steps=EMPTY_REGISTRY) -> ProjectIR`
+### `build_project_ir(project, catalog=None, *, steps=EMPTY_REGISTRY, upstream={}) -> ProjectIR`
 
 Compile specs into the frozen intermediate representation without emitting — the
 input to `project_fingerprint`, `plan`, and `MetricFlowPlanner.plan`. Runs the same
@@ -149,6 +149,9 @@ every emitted artifact's header. Stable within a bloomery version, deliberately 
 across versions.
 
 ### `evaluate(project, *, catalog=None, steps=EMPTY_REGISTRY, upstream={}) -> SpecEvidence`
+
+`upstream`, here and on `compile_project` and `build_project_ir`, maps an import alias to
+that project's `ProjectIR`, as `compile --upstream ALIAS=PATH` does.
 
 Everything knowable about a spec without touching data, as one frozen value: what is
 reachable, what is not and which leaf is missing, what was refused and where, and the
@@ -176,7 +179,7 @@ exposure and what keeps it from being built. `state` is a `Readiness`: `READY` o
 `Stage.COMPLETE`, `BLOCKED` at any stage where something is found against it,
 `UNDETERMINED` otherwise. The tuples are keys into the same `SpecEvidence`: metric names in
 `unreachable`, `OpenDecision.canonical` values in `unresolved`, `source_path` values in
-`refusals`. See [Evaluate a spec](../how-to/evaluate-a-spec.md#which-consumers-can-be-built).
+`refusals`. See [Assess a spec](../how-to/evaluate-a-spec.md#which-consumers-can-be-built).
 
 ### `OpenDecision`
 
@@ -310,7 +313,9 @@ rules](../how-to/add-quality-rules.md).
 The planner port backed by an embedded, render-only MetricFlow. `naming` must match
 the policy the artifacts were emitted with. `built_by` is the `Target` that built the
 warehouse, `Target.SQLMESH` or `Target.DBT`; a `valid_at` request reads type2 history from
-the relation that target keeps it in, and is refused with `InvalidRequest` without one.
+the relation that target keeps it in. A `valid_at` request that reads an `scd: type2`
+dimension is refused with `InvalidRequest` without one; one that reads none plans as
+without `valid_at`, with a warning.
 Any other target is `InvalidRequest`.
 
 **`.plan(ir, request, *, dialect, policy=None, paramstyle=None) -> QueryPlan`** — validate

@@ -21,7 +21,8 @@ It never raises for a refusal. It runs no SQL, opens no connection, and reads no
 
 ## Read `stage_reached` first
 
-Every tuple on `SpecEvidence` is empty in two situations that mean opposite things.
+Every tuple on `SpecEvidence` is empty in two situations that mean opposite things — all
+but `exposures`, which is empty only when the project declares no exposure.
 
 | `stage_reached` | `unreachable == ()` means |
 |---|---|
@@ -134,7 +135,7 @@ this project neither builds nor refuses them.
 |---|---|
 | `ready` | Analysis reached `COMPLETE` and nothing it reads is blocked. |
 | `blocked` | A metric it reads is unreachable, or a refusal is about it, a mart it names, or a metric it reads. Reported at any stage. |
-| `undetermined` | Analysis stopped before `COMPLETE` and the stages that ran found nothing against it. |
+| `undetermined` | Analysis stopped before `COMPLETE` and the stages that ran found nothing against it, a mart it names, or a metric it reads directly. |
 
 `ready` needs `COMPLETE`, so a partial analysis never reads as ready, and you read
 `state` rather than testing the tuples for emptiness. The tuples are keys into the same

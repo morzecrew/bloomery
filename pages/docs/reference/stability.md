@@ -145,7 +145,9 @@ parses perfectly well and then lands its second statement *inside* the cast the 
 wrapped in — `CAST(total / qty; DROP TABLE x AS DECIMAL(12, 4))` — which is not merely
 wrong output but text no parser will read back. A whole statement fails the same way:
 `SELECT 1` is valid SQL and splices to `CAST(SELECT 1 AS DECIMAL(12, 4))`, so an `expr:`
-must be an expression rather than a query.
+must be an expression rather than a query. So is text SQLGlot parses but writes back as
+text it cannot parse, such as a window over a named window, `OVER (w) OVER (...)`: every
+later stage parses the written text.
 
 ```
 Value error, not parseable SQL: Error tokenizing 'SELECT 'ab'. Bloomery parses
@@ -259,8 +261,8 @@ The middle row is the whole split, so it is worth stating without the table:
   makes in the row above, extended to the Python surface once the surface has been used
   enough to be worth freezing.
 
-Pinning follows from that: pin the minor (`bloomery>=0.2,<0.3`) if you want the API to
-hold still, and read the changelog on every minor bump.
+Pinning follows from that: pin the minor (`bloomery~=0.MINOR.0`, with the minor you test
+against) if you want the API to hold still, and read the changelog on every minor bump.
 
 **The spec YAML promise does not wait**, and it is deliberately the strong one. A spec is
 authored by people and lives in a repository far longer than the library version that

@@ -196,6 +196,43 @@ def test_quickstart_plans_a_query_rather_than_an_empty_one() -> None:
     assert "revenue" in sql, "the requested metric is not in its own plan"
 
 
+def test_the_quickstart_page_shows_what_the_example_compiles() -> None:
+    """The tutorial prints the artifact list and one model; both must be today's.
+
+    The page claims "these exact bytes", and the model it showed went stale
+    without a test noticing: a fingerprint, an audit and two quality columns
+    behind the compiler. Compiled in-process rather than through the script,
+    so this fails on the page, not on the example's own run.
+    """
+    quickstart = EXAMPLES / "quickstart"
+    catalog = load_catalog((quickstart / "catalog.yaml").read_text(encoding="utf-8"))
+    documents = {
+        path.name: path.read_text(encoding="utf-8")
+        for path in sorted(quickstart.glob("*.yaml"))
+        if path.name != "catalog.yaml"
+    }
+    artifacts = {
+        artifact.path: artifact.content
+        for artifact in compile_project(
+            load_project(documents), target=Target.SQLMESH, dialect="duckdb", catalog=catalog
+        )
+    }
+    page = (REPO_ROOT / "pages" / "docs" / "get-started" / "quickstart.md").read_text(
+        encoding="utf-8"
+    )
+
+    listed = page.split("```text\nwrote ", 1)[1].split("```", 1)[0]
+    assert sorted(line.removeprefix("wrote ").removeprefix("out/") for line in
+                  ("wrote " + listed).strip().splitlines()) == sorted(artifacts), (
+        "quickstart.md lists different artifacts than the example compiles"
+    )
+
+    shown = page.split("Open `out/models/silver/order.sql`:\n\n```sql\n", 1)[1].split("```", 1)[0]
+    assert shown == artifacts["models/silver/order.sql"], (
+        "quickstart.md shows a stale models/silver/order.sql; paste the compiled one"
+    )
+
+
 # ....................... #
 # retrieval/ (S-0011/D-6 — the example the retrieval manifest ships with)
 

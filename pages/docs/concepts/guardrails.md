@@ -316,7 +316,7 @@ no relationship, one whose `via` names a relationship declared *from* another en
 one pointing back at its own entity; `unknown_member` on a non-string foreign key and
 `unknown_member` on a composite one; a malformed or unresolvable `reconcile` side; and a
 project metric colliding with a name the quality mart owns. The design authority names
-exactly five new leaves, and minting more would put names in `bloomery.errors` no RFC
+exactly five new leaves, and minting more would put names in `bloomery.errors` no spec
 decided on — so these carry their argument in the message instead. The
 [errors reference](../reference/errors.md#data-quality-refusals-without-their-own-class)
 lists each with its trigger.

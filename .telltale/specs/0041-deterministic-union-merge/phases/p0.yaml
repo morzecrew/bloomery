@@ -253,3 +253,14 @@ entries:
     Holds. In the files this row governs, nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
   evidence: "`git diff --stat origin/main -- src/bloomery/ir/nodes.py` -> nodes.py"
   action: decided
+- n: 25
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T19:15:05Z"
+  attempt: 1
+  claim: |-
+    Holds. tests/unit/test_examples.py gains one test, which pins the quickstart page to the compiled quickstart example; the union-merge collision audit this row decides is untouched.
+  evidence: |-
+    `git diff origin/main -- tests/unit/test_examples.py` -> one test added, test_the_quickstart_page_shows_what_the_example_compiles
+  action: decided

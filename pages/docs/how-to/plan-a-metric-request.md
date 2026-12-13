@@ -135,7 +135,7 @@ malformed `nulls`, `limit`, or `offset` value is `InvalidRequest`).
 | `columns` | Self-describing output envelope: one `ColumnDescriptor(name, type, role)` per output column, in bloomery names (`ordered_month`, never MetricFlow's internal names) |
 | `mart` | The serving mart's logical name — the first of `marts` |
 | `marts` | Every mart the plan read: one name, or one per branch when the measures span grains |
-| `warnings` | Non-fatal notices: a clamped `limit`, a `time_grain` with nothing to apply to |
+| `warnings` | Non-fatal notices: a clamped `limit`, a `time_grain` with nothing to apply to, a `valid_at` that reads no `scd: type2` dimension |
 | `explanation` | Deterministic provenance — `explanation.render()` gives the human-readable block |
 | `params` | The bound values as `(name, value)` pairs in placeholder order, named `p1`, `p2`, …; empty unless you passed a `paramstyle` |
 | `fingerprint` | Identifies the query, its values included: identical requests over identical specs give the same value, so a result cache keys on it together with the data's freshness |
@@ -325,11 +325,13 @@ scoping happened.
 
 ## Read history at one instant
 
-A mart reads an `scd: type2` dimension as each fact was filed: an order carries the
-segment its customer had on the order's date. To ask "revenue by the segment each
+A mart reads an `scd: type2` dimension one way, fixed when it was built: as of each fact's
+own date (`as_of:`) or current (`reading: current`); see
+[Historical dimensions need an anchor](../concepts/wide-marts.md#historical-dimensions-need-an-anchor).
+An order then carries the segment its customer had on the order's date, or has now. To ask "revenue by the segment each
 customer had on 2024-06-01" instead, name the instant. Tell the planner which target built
-the warehouse, because SQLMesh keeps the history at the silver name and dbt in its
-`_snapshot`:
+the warehouse, because SQLMesh keeps the history at the silver name and dbt in the entity's
+`<entity>_snapshot`:
 
 ```python
 from datetime import date
@@ -352,8 +354,8 @@ Every dimension and filter that reads through a type2 hop is read at the instant
 planner aggregates the facts to the hop's key first, reads the versions valid at the
 instant, joins the two, and sums again, so no fact row is joined. Revenue moves between
 groups and the total never changes. A key with no version yet keeps its rows under a NULL
-group. `explanation.render()` adds a `valid at:` line, and the plan's evidence carries the
-lookup as rule `R022`.
+group. `explanation.render()` adds a `valid at:` line, and `plan.semantic` carries the lookup
+as a `ReadAtInstant` proof, rule `R022`.
 
 - **A date is midnight; a datetime with an offset is read in UTC.** Two spellings of one
   instant plan identically. Under a `paramstyle` the instant is bound, so `shape` is the
@@ -362,7 +364,8 @@ lookup as rule `R022`.
   warning, and plans exactly as without it: no dimension, filter or metric restriction
   reaches a type2 column, and the mart's base is not type2.
 - **Refused, with `UnreachableAtGrain`:** a metric that does not re-sum across keys
-  (distinct count, semi-additive, cumulative); a metric whose own `filter:` or expression
+  (distinct count, semi-additive, cumulative, a `derived:` metric with an offset input, or a
+  ratio or derived metric over any of these); a metric whose own `filter:` or expression
   reads the hop; a date bucketed through the hop; a mart whose base entity is type2; a
   request served by more than one mart; and an `any_of` that mixes the two readings.
 - **The row policy applies at the mart's own reading**, never at the instant.
@@ -400,6 +403,8 @@ freshness (a load watermark, or a time to live).
   the plan, and `default_limit` applies when a request carries none.
 - A `count` or `count_distinct` metric answers `0` where no row reaches it, cumulative
   counts included, on every path that serves it (`valid_at` refuses a `count_distinct`).
+  The emitted MetricFlow manifest is unchanged, so MetricFlow queried directly still
+  answers `NULL`.
   `sum`, `min` and `max` answer `NULL` there, as SQL aggregates do. A ratio or derived
   metric is not coalesced: it answers what its expression gives over its inputs, so an
   offset's missing prior period stays `NULL`. The planner adds no group: with dimensions, a group

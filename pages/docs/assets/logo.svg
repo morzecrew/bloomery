@@ -6,17 +6,30 @@
     the middle. It reads as the project's initial before it reads as a
     furnace, which the arch it replaces never did at tab size.
 
-    Two colours and three shapes. The ring is a stroke, not a filled donut, so
-    its weight stays equal to the stem's at every size; at 16px the stem and
-    ring merge into a solid b and the core still shows as one amber dot.
+    Three shapes. The ring is a stroke, not a filled donut, so its weight
+    stays equal to the stem's at every size; at 16px the stem and ring merge
+    into a solid b and the core still shows as one amber dot. The metal runs
+    from molten at the top to ember at the foot, lit from above as in the
+    README banner.
 
-    Ember #E8621F clears 3:1 as a graphic on white and on the slate header;
-    see palette.css for the measured pairs. No ground here: favicon.svg is the
-    same mark on its own steel plate.
+    The ember's middle stop, #EE6A24, clears 3:1 as a graphic on white and
+    5.6:1 on the header; see palette.css for the measured pairs. No ground
+    here: favicon.svg is the same mark on its own plate.
   -->
+  <defs>
+    <linearGradient id="bloomery-molten" x1="0" y1="5" x2="0" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9C45"/>
+      <stop offset="0.55" stop-color="#EE6A24"/>
+      <stop offset="1" stop-color="#D4461A"/>
+    </linearGradient>
+    <radialGradient id="bloomery-core">
+      <stop offset="0" stop-color="#FFF2CC"/>
+      <stop offset="1" stop-color="#FFB02E"/>
+    </radialGradient>
+  </defs>
   <g transform="translate(16 16) scale(1.27) translate(-16.5 -16)">
-    <rect x="7" y="5" width="5" height="22" rx="2.5" fill="#E8621F"/>
-    <circle cx="17.5" cy="18.5" r="6.25" fill="none" stroke="#E8621F" stroke-width="4.5"/>
-    <circle cx="17.5" cy="18.5" r="2.4" fill="#F5A623"/>
+    <rect x="7" y="5" width="5" height="22" rx="2.5" fill="url(#bloomery-molten)"/>
+    <circle cx="17.5" cy="18.5" r="6.25" fill="none" stroke="url(#bloomery-molten)" stroke-width="4.5"/>
+    <circle cx="17.5" cy="18.5" r="2.4" fill="url(#bloomery-core)"/>
   </g>
 </svg>

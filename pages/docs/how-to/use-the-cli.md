@@ -497,7 +497,7 @@ bloomery resolve specs/ --format json | jq -e '[.exposures[] | select(.state != 
 
 It fails on `undetermined` too, which is the right answer for a gate: an analysis that
 stopped early has not shown the consumer can be built. See
-[Evaluate a spec](evaluate-a-spec.md#which-consumers-can-be-built).
+[Assess a spec](evaluate-a-spec.md#which-consumers-can-be-built).
 
 ## What the CLI will never grow
 

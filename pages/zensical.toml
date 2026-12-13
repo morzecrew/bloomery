@@ -90,8 +90,8 @@ extra_css = ["assets/palette.css"]
 
 [project.theme]
 # The mark is a lowercase b whose bowl holds the bloom, glowing amber in the
-# hearth. One asset serves the light page and the steel header because the
-# ember clears 3:1 on both; the favicon carries its own steel plate, since a tab
+# hearth. One asset serves the light and the dark header because the ember
+# clears 3:1 on both; the favicon carries its own plate, since a tab
 # strip is a background nobody controls.
 logo = "assets/logo.svg"
 favicon = "assets/favicon.svg"
