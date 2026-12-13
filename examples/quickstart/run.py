@@ -59,8 +59,9 @@ def main() -> None:
     # Filters can arrive as JSON: parse_filter_json normalizes the
     # Mongo-flavoured document (De Morgan, complement inversion, capped CNF)
     # into typed clauses. Reviewed-but-unsupported constructs raise
-    # UnsupportedFilter with a reason from KNOWN_UNSUPPORTED; malformed input
-    # raises InvalidRequest/InvalidLiteral, which are never in that list.
+    # UnsupportedFilter with a reason from KNOWN_UNSUPPORTED (a non-finite
+    # literal is InvalidLiteral, one of those refusals); malformed input
+    # raises InvalidRequest, which is never in that list.
     # The typed constructors remain the primary path.
     filters = parse_filter_json(FILTER_JSON)
     print(f"\nparsed {len(filters)} filter clause(s) from JSON")

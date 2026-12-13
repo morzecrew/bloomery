@@ -36,6 +36,18 @@ commit:
 uv add git+https://github.com/morzecrew/bloomery
 ```
 
+## Verify
+
+```bash
+bloomery --version
+python -c "import bloomery; print(sorted(bloomery.__all__))"
+```
+
+The first prints the release you installed — quote it in a bug report. The second prints
+the public API surface, `Advisory` through `timeline`, with `load_project`,
+`compile_project` and `MetricFlowPlanner` among it.
+
+
 ## Agent skill
 
 bloomery publishes one agent skill, `bloomery-skills`, for agents writing a bloomery
@@ -48,6 +60,14 @@ npx skills add morzecrew/bloomery
 
 It is a routing index over references whose examples are checked against the bloomery
 they ship with. It does not teach changing bloomery itself.
+
+## What comes with it
+
+The install brings the compilation toolchain as ordinary dependencies: SQLGlot (SQL as
+AST), Pydantic (spec validation), PyYAML, Jinja2 (artifact envelopes), and a pinned
+MetricFlow that powers the request-time planner — embedded and render-only, never
+connected to a database. The emitted artifacts are consumed by SQLMesh, dbt, or Cube;
+none of those need to be installed alongside bloomery, only wherever the artifacts run.
 
 ## For contributors
 
@@ -63,21 +83,4 @@ uv sync
 see [CONTRIBUTING.md](https://github.com/morzecrew/bloomery/blob/main/CONTRIBUTING.md)
 for the workflow.
 
-## What comes with it
-
-The install brings the compilation toolchain as ordinary dependencies: SQLGlot (SQL as
-AST), Pydantic (spec validation), PyYAML, Jinja2 (artifact envelopes), and a pinned
-MetricFlow that powers the request-time planner — embedded and render-only, never
-connected to a database. The emitted artifacts are consumed by SQLMesh, dbt, or Cube;
-none of those need to be installed alongside bloomery, only wherever the artifacts run.
-
-## Verify
-
-```bash
-bloomery --version
-python -c "import bloomery; print(sorted(bloomery.__all__))"
-```
-
-The first prints the release you installed — quote it in a bug report. The second prints
-the public API surface, `load_project` through `compile_project` to `MetricFlowPlanner`.
 Continue to the [Quickstart](quickstart.md) to compile your first project.

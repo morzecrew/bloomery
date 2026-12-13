@@ -16,15 +16,18 @@
 
 **bloomery** compiles declarative data specs into SQLMesh, dbt and Cube artifacts, a
 MetricFlow manifest, and SQL for metric requests. It is a pure function: it runs nothing,
-reads no warehouse, and returns byte-identical output for the same specs.
+orchestrates nothing, reads no warehouse and calls no LLM — SQLMesh, dbt and Cube run what
+it emits — and it returns byte-identical output for the same specs.
 
 Your specs declare what SQL cannot: **grains, units, tax bases and additivity**. So
 bloomery refuses the model that runs fine and returns the wrong number:
 
 ```text
 GuardrailError:
-  - marts.order_items.measures.shipping: measure 'shipping' has grain 'order' (one row
-    per order), not the mart's grain 'order_item' (one row per line on an order) [...]
+  1 error(s):
+  - marts: marts.order_items.measures.shipping: measure 'shipping' has grain 'order'
+    (one row per order), not the mart's grain 'order_item' (one row per line on an
+    order) [...]
     Flattened into the mart it is duplicated once per 'order_item' row and any SUM over
     it overstates. Fix: remove it from this mart's measures, or serve it from a mart at
     grain 'order'
@@ -37,7 +40,9 @@ uv add bloomery                     # or: pip install bloomery
 npx skills add morzecrew/bloomery   # optional: the skill for an agent writing your specs
 ```
 
-Python 3.12 to 3.14. No orchestrator, cloud SDK or database driver.
+Python 3.12 to 3.14. No orchestrator, cloud SDK or database driver. bloomery is 0.x: a
+minor release may break the Python API, always with a changelog entry, so pin the minor
+(`bloomery~=0.MINOR.0`).
 
 ## Use
 
@@ -58,18 +63,17 @@ bloomery compile specs/ --target sqlmesh --dialect duckdb --out out/
 bloomery resolve specs/                 # what is computable, missing or refused
 ```
 
-The same specs plan metric requests into SQL. The
-[quickstart](examples/quickstart/) shows both, and the test suite runs it on every commit.
+The same specs plan metric requests into SQL; the
+[quickstart](https://morzecrew.github.io/bloomery/latest/get-started/quickstart/) walks
+through both, and [`examples/quickstart/`](examples/quickstart/) runs them.
 
 ## Learn more
 
 - [Documentation](https://morzecrew.github.io/bloomery/latest/)
 - [What bloomery proves](https://morzecrew.github.io/bloomery/latest/concepts/what-bloomery-proves/), and what it cannot
-- [Examples](examples/): the quickstart, specs it refuses, every target running, a lakehouse
+- [Examples](examples/): the quickstart, specs it refuses, SQLMesh, dbt and Cube running,
+  a lakehouse, a retrieval manifest
 - [Stability](https://morzecrew.github.io/bloomery/latest/reference/stability/) and the [changelog](CHANGELOG.md)
-
-bloomery does not execute SQL, orchestrate, read your warehouse or call an LLM: SQLMesh,
-dbt and Cube run what it emits.
 
 ## Contributing
 

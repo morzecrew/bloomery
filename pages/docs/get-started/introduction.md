@@ -22,11 +22,13 @@ plausible number with no audit trail.
 Bloomery's answer is a compiler that refuses. Every spec is validated against a domain
 model that carries units, tax bases, grains, and additivity; anything that would produce
 a plausible-but-wrong number is a compile error with a source path, not a warning. The
-system may not know an answer, but it may not return a wrong one without warning.
+system may not know an answer, but it will not return one that contradicts what you
+declared — [what bloomery proves](../concepts/what-bloomery-proves.md) draws that line
+exactly.
 
-The `refusals/` [example](examples.md) is six of those specs, each one a project that a
-hand-written model would run without complaint, printed next to the message bloomery
-gives instead — worth ten minutes if this section is the reason you are here.
+The `refusals/` [example](examples.md) is five of those specs — four that a hand-written
+model would run without complaint, one that would fail on its first run — each printed
+next to the message bloomery gives instead — worth ten minutes if this section is the reason you are here.
 
 ## What bloomery is
 
@@ -39,14 +41,16 @@ executed, read, or written by the library itself.
 
 ## The spec kinds
 
-Six document kinds describe a deployment end to end. Each is strict YAML — unknown keys
+Five core document kinds describe a deployment end to end. Each is strict YAML — unknown keys
 are rejected loudly — and each self-identifies by its version key, so bloomery never has
 to guess what it is reading.
 
 The four below the Catalog are the tenant's project; the **Catalog** sits outside it,
-loaded separately and shared across tenants. The sixth kind, **StepSet**
-(`steps_version`), is optional: it wires platform-owned code into the pipeline where a
-declaration cannot reach — see [Steps](../concepts/step-registry.md).
+loaded separately and shared across tenants. Five more are optional: **StepSet**
+(`steps_version`) wires platform-owned code into the pipeline where a declaration cannot
+reach ([Steps](../concepts/step-registry.md)); ExposureSet, RetrievalSpec and the
+exports and imports composition documents are in
+[Spec schemas](../reference/spec-schemas.md).
 
 ### Catalog
 
@@ -81,7 +85,7 @@ entities:
     grain: one row per line on an order
     key: [order_id, line_no]
     fields:
-      unit_price: {type: decimal(12,4), canonical: unit_price}
+      unit_price: {type: "decimal(12,4)", canonical: unit_price}
       quantity:   {type: int, canonical: quantity}
 ```
 
@@ -119,7 +123,7 @@ metrics:
     expr: "unit_price * quantity"
 ```
 
-### Marts
+### MartSet
 
 The gold layer: one wide, pre-joined mart per (grain × subject area), with dimensions
 flattened in at build time so the common query path has no joins at all.
@@ -142,18 +146,19 @@ it untestable.
 
 1. **No I/O.** No filesystem, network, database, clock, environment, or randomness.
    Loaders take strings, not paths.
-2. **Deterministic.** `compile(x) == compile(x)` byte-for-byte, across processes,
+2. **Deterministic.** `compile_project(x) == compile_project(x)` byte-for-byte, across processes,
    machines, and `PYTHONHASHSEED` values — enforced by test, not by intent.
 3. **Tenant-agnostic.** The compiler does not know what a tenant is; tenant scoping is
    ordinary spec values supplied by the caller.
 4. **No framework dependency.** No orchestrator, no cloud SDK.
-5. **Total errors.** Every failure is a typed `BloomeryError` with a source path into
-   the offending spec node — never a bare `KeyError`.
+5. **Total errors.** Every failure is a typed `BloomeryError`, carrying a source path
+   into the offending spec node wherever one exists — never a bare `KeyError`.
 
 ## What bloomery is not
 
 - **It does not execute SQL.** It emits text and plans; something else runs them.
-- **It does not read catalogs or profile data.** Those are inputs, computed elsewhere.
+- **It does not read your warehouse.** Warehouse catalogs and data profiles are inputs,
+  computed elsewhere.
 - **It does no orchestration** — no scheduling, no backfill execution.
 - **It contains no LLM.** Proposals may be produced upstream with LLM assistance, but
   they arrive as validated specs, and everything the library outputs — including
