@@ -83,3 +83,7 @@ entries:
   evidence: src/bloomery/spec/common.py:234
   action: departed
   proposal: Section 5.1 says the text is cut at 120 characters.
+- n: 8
+  at: "2026-12-13T13:10:26Z"
+  review: |-
+    8 findings: 3 fixed (tests for the quality door and WHILE*2, the macro door's WHILE*2, source_path and Fix-clause assertions), 4 logged (p1#4 quality narrowing, p1#5 seed size, p1#6 fuzz acceptance against Spec 0008 row 9, p1#7 message cut), 1 already logged (p1#2 order); rows amended after the phase
