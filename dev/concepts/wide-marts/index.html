@@ -2334,6 +2334,8 @@ defaults to <code>incremental_by_partition</code>, so a partitioned current-read
 say <code>materialization: full</code> explicitly.</p>
 <p><code>scd: type2</code> itself is unchanged. It remains fully supported as a silver target on both
 SQLMesh and dbt.</p>
+<p>A planner request can read every type2 hop at one other instant instead: see
+<a href="../../how-to/plan-a-metric-request/#read-history-at-one-instant">Read history at one instant</a>.</p>
 <h2 id="role-playing-dimensions">Role-playing dimensions<a class="headerlink" href="#role-playing-dimensions" title="Permanent link">&para;</a></h2>
 <p>An order has an order date and a ship date — the same date dimension playing two roles.
 This is the concept that breaks naive semantic layers (joining one dimension table

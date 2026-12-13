@@ -2295,8 +2295,8 @@ is not Cube, and the pre-aggregation is what makes Cube fast.</p>
 <h2 id="what-cube-cannot-express">What Cube cannot express<a class="headerlink" href="#what-cube-cannot-express" title="Permanent link">&para;</a></h2>
 <p>What this target cannot express is refused per construct with
 <code>UnsupportedByTarget</code>, never approximated: an aggregation outside Cube's closed
-set, a metric with no expression, a <code>non_additive</code> metric (its <code>derived:</code> block
-has no Cube shape). SCD2 and incremental materialization never reach
+set, a metric with no expression, a <code>derived:</code> metric (every <code>non_additive</code> metric
+is one) or a <code>cumulative:</code> metric anywhere in the project, imported ones included. SCD2 and incremental materialization never reach
 this target at all — and that absence is irrelevance, not error: Cube consumes
 tables that SQLMesh (or dbt) builds and maintains.</p>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>

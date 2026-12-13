@@ -2361,7 +2361,7 @@ malformed <code>nulls</code>, <code>limit</code>, or <code>offset</code> value i
 </tr>
 <tr>
 <td><code>warnings</code></td>
-<td>Non-fatal notices: a clamped <code>limit</code>, a <code>time_grain</code> with nothing to apply to</td>
+<td>Non-fatal notices: a clamped <code>limit</code>, a <code>time_grain</code> with nothing to apply to, a <code>valid_at</code> that reads no <code>scd: type2</code> dimension</td>
 </tr>
 <tr>
 <td><code>explanation</code></td>
@@ -2550,11 +2550,13 @@ the same escaping pipeline as every other filter, prepended to the user's filter
 <code>explanation.render()</code> reports <code>policy:   applied</code> — the plan itself records that
 scoping happened.</p>
 <h2 id="read-history-at-one-instant">Read history at one instant<a class="headerlink" href="#read-history-at-one-instant" title="Permanent link">&para;</a></h2>
-<p>A mart reads an <code>scd: type2</code> dimension as each fact was filed: an order carries the
-segment its customer had on the order's date. To ask "revenue by the segment each
+<p>A mart reads an <code>scd: type2</code> dimension one way, fixed when it was built: as of each fact's
+own date (<code>as_of:</code>) or current (<code>reading: current</code>); see
+<a href="../../concepts/wide-marts/#historical-dimensions-need-an-anchor">Historical dimensions need an anchor</a>.
+An order then carries the segment its customer had on the order's date, or has now. To ask "revenue by the segment each
 customer had on 2024-06-01" instead, name the instant. Tell the planner which target built
-the warehouse, because SQLMesh keeps the history at the silver name and dbt in its
-<code>_snapshot</code>:</p>
+the warehouse, because SQLMesh keeps the history at the silver name and dbt in the entity's
+<code>&lt;entity&gt;_snapshot</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">bloomery</span><span class="w"> </span><span class="kn">import</span> <span class="n">Target</span>
@@ -2574,8 +2576,8 @@ the warehouse, because SQLMesh keeps the history at the silver name and dbt in i
 planner aggregates the facts to the hop's key first, reads the versions valid at the
 instant, joins the two, and sums again, so no fact row is joined. Revenue moves between
 groups and the total never changes. A key with no version yet keeps its rows under a NULL
-group. <code>explanation.render()</code> adds a <code>valid at:</code> line, and the plan's evidence carries the
-lookup as rule <code>R022</code>.</p>
+group. <code>explanation.render()</code> adds a <code>valid at:</code> line, and <code>plan.semantic</code> carries the lookup
+as a <code>ReadAtInstant</code> proof, rule <code>R022</code>.</p>
 <ul>
 <li><strong>A date is midnight; a datetime with an offset is read in UTC.</strong> Two spellings of one
   instant plan identically. Under a <code>paramstyle</code> the instant is bound, so <code>shape</code> is the
@@ -2584,7 +2586,8 @@ lookup as rule <code>R022</code>.</p>
   warning, and plans exactly as without it: no dimension, filter or metric restriction
   reaches a type2 column, and the mart's base is not type2.</li>
 <li><strong>Refused, with <code>UnreachableAtGrain</code>:</strong> a metric that does not re-sum across keys
-  (distinct count, semi-additive, cumulative); a metric whose own <code>filter:</code> or expression
+  (distinct count, semi-additive, cumulative, a <code>derived:</code> metric with an offset input, or a
+  ratio or derived metric over any of these); a metric whose own <code>filter:</code> or expression
   reads the hop; a date bucketed through the hop; a mart whose base entity is type2; a
   request served by more than one mart; and an <code>any_of</code> that mixes the two readings.</li>
 <li><strong>The row policy applies at the mart's own reading</strong>, never at the instant.</li>
@@ -2617,6 +2620,8 @@ freshness (a load watermark, or a time to live).</p>
   the plan, and <code>default_limit</code> applies when a request carries none.</li>
 <li>A <code>count</code> or <code>count_distinct</code> metric answers <code>0</code> where no row reaches it, cumulative
   counts included, on every path that serves it (<code>valid_at</code> refuses a <code>count_distinct</code>).
+  The emitted MetricFlow manifest is unchanged, so MetricFlow queried directly still
+  answers <code>NULL</code>.
   <code>sum</code>, <code>min</code> and <code>max</code> answer <code>NULL</code> there, as SQL aggregates do. A ratio or derived
   metric is not coalesced: it answers what its expression gives over its inputs, so an
   offset's missing prior period stays <code>NULL</code>. The planner adds no group: with dimensions, a group

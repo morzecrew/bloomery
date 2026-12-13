@@ -604,10 +604,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#marts" class="md-nav__link">
+  <a href="#martset" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Marts
+        MartSet
       </span>
     </span>
   </a>
@@ -2039,10 +2039,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#marts" class="md-nav__link">
+  <a href="#martset" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Marts
+        MartSet
       </span>
     </span>
   </a>
@@ -2168,10 +2168,12 @@ plausible number with no audit trail.</p>
 <p>Bloomery's answer is a compiler that refuses. Every spec is validated against a domain
 model that carries units, tax bases, grains, and additivity; anything that would produce
 a plausible-but-wrong number is a compile error with a source path, not a warning. The
-system may not know an answer, but it may not return a wrong one without warning.</p>
-<p>The <code>refusals/</code> <a href="../examples/">example</a> is six of those specs, each one a project that a
-hand-written model would run without complaint, printed next to the message bloomery
-gives instead — worth ten minutes if this section is the reason you are here.</p>
+system may not know an answer, but it will not return one that contradicts what you
+declared — <a href="../../concepts/what-bloomery-proves/">what bloomery proves</a> draws that line
+exactly.</p>
+<p>The <code>refusals/</code> <a href="../examples/">example</a> is five of those specs — four that a hand-written
+model would run without complaint, one that would fail on its first run — each printed
+next to the message bloomery gives instead — worth ten minutes if this section is the reason you are here.</p>
 <h2 id="what-bloomery-is">What bloomery is<a class="headerlink" href="#what-bloomery-is" title="Permanent link">&para;</a></h2>
 <p>A pure function library. Specs go in as data structures; artifacts and plans come out as
 data structures. Compilation produces SQLMesh, dbt, and Cube artifacts plus a MetricFlow
@@ -2180,13 +2182,15 @@ request time, using an embedded, render-only MetricFlow behind a stable bloomery
 contract; <code>plan()</code> diffs two spec versions and classifies every change. Nothing is
 executed, read, or written by the library itself.</p>
 <h2 id="the-spec-kinds">The spec kinds<a class="headerlink" href="#the-spec-kinds" title="Permanent link">&para;</a></h2>
-<p>Six document kinds describe a deployment end to end. Each is strict YAML — unknown keys
+<p>Five core document kinds describe a deployment end to end. Each is strict YAML — unknown keys
 are rejected loudly — and each self-identifies by its version key, so bloomery never has
 to guess what it is reading.</p>
 <p>The four below the Catalog are the tenant's project; the <strong>Catalog</strong> sits outside it,
-loaded separately and shared across tenants. The sixth kind, <strong>StepSet</strong>
-(<code>steps_version</code>), is optional: it wires platform-owned code into the pipeline where a
-declaration cannot reach — see <a href="../../concepts/step-registry/">Steps</a>.</p>
+loaded separately and shared across tenants. Five more are optional: <strong>StepSet</strong>
+(<code>steps_version</code>) wires platform-owned code into the pipeline where a declaration cannot
+reach (<a href="../../concepts/step-registry/">Steps</a>); ExposureSet, RetrievalSpec and the
+exports and imports composition documents are in
+<a href="../../reference/spec-schemas/">Spec schemas</a>.</p>
 <h3 id="catalog">Catalog<a class="headerlink" href="#catalog" title="Permanent link">&para;</a></h3>
 <p>Domain knowledge, one per vertical, written by the platform operator — never by tenants.
 It holds canonical fields with units and tax bases, derivation recipes ordered by
@@ -2213,7 +2217,7 @@ is tenant-native — legal, but it participates in no catalog-derived metric.</p
 <span class="w">    </span><span class="nt">grain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">one row per line on an order</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">order_id</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">line_no</span><span class="p p-Indicator">]</span>
 <span class="w">    </span><span class="nt">fields</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">unit_price</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="nv">decimal(12</span><span class="p p-Indicator">,</span><span class="nv">4)</span><span class="p p-Indicator">,</span><span class="nt"> canonical</span><span class="p">:</span><span class="w"> </span><span class="nv">unit_price</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="nt">unit_price</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"decimal(12,4)"</span><span class="p p-Indicator">,</span><span class="nt"> canonical</span><span class="p">:</span><span class="w"> </span><span class="nv">unit_price</span><span class="p p-Indicator">}</span>
 <span class="w">      </span><span class="nt">quantity</span><span class="p">:</span><span class="w">   </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="nv">int</span><span class="p p-Indicator">,</span><span class="nt"> canonical</span><span class="p">:</span><span class="w"> </span><span class="nv">quantity</span><span class="p p-Indicator">}</span>
 </code></pre></div>
 <h3 id="mapping">Mapping<a class="headerlink" href="#mapping" title="Permanent link">&para;</a></h3>
@@ -2242,7 +2246,7 @@ metric may ever be aggregated or stored.</p>
 <span class="w">    </span><span class="nt">agg</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sum</span>
 <span class="w">    </span><span class="nt">expr</span><span class="p">:</span><span class="w"> </span><span class="s">"unit_price</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">quantity"</span>
 </code></pre></div>
-<h3 id="marts">Marts<a class="headerlink" href="#marts" title="Permanent link">&para;</a></h3>
+<h3 id="martset">MartSet<a class="headerlink" href="#martset" title="Permanent link">&para;</a></h3>
 <p>The gold layer: one wide, pre-joined mart per (grain × subject area), with dimensions
 flattened in at build time so the common query path has no joins at all.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">marts</span><span class="p">:</span>
@@ -2260,18 +2264,19 @@ it untestable.</p>
 <ol>
 <li><strong>No I/O.</strong> No filesystem, network, database, clock, environment, or randomness.
    Loaders take strings, not paths.</li>
-<li><strong>Deterministic.</strong> <code>compile(x) == compile(x)</code> byte-for-byte, across processes,
+<li><strong>Deterministic.</strong> <code>compile_project(x) == compile_project(x)</code> byte-for-byte, across processes,
    machines, and <code>PYTHONHASHSEED</code> values — enforced by test, not by intent.</li>
 <li><strong>Tenant-agnostic.</strong> The compiler does not know what a tenant is; tenant scoping is
    ordinary spec values supplied by the caller.</li>
 <li><strong>No framework dependency.</strong> No orchestrator, no cloud SDK.</li>
-<li><strong>Total errors.</strong> Every failure is a typed <code>BloomeryError</code> with a source path into
-   the offending spec node — never a bare <code>KeyError</code>.</li>
+<li><strong>Total errors.</strong> Every failure is a typed <code>BloomeryError</code>, carrying a source path
+   into the offending spec node wherever one exists — never a bare <code>KeyError</code>.</li>
 </ol>
 <h2 id="what-bloomery-is-not">What bloomery is not<a class="headerlink" href="#what-bloomery-is-not" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>It does not execute SQL.</strong> It emits text and plans; something else runs them.</li>
-<li><strong>It does not read catalogs or profile data.</strong> Those are inputs, computed elsewhere.</li>
+<li><strong>It does not read your warehouse.</strong> Warehouse catalogs and data profiles are inputs,
+  computed elsewhere.</li>
 <li><strong>It does no orchestration</strong> — no scheduling, no backfill execution.</li>
 <li><strong>It contains no LLM.</strong> Proposals may be produced upstream with LLM assistance, but
   they arrive as validated specs, and everything the library outputs — including

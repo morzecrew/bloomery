@@ -2110,7 +2110,8 @@ compile" but <strong>"what would this give me."</strong></p>
 </code></pre></div>
 <p>It never raises for a refusal. It runs no SQL, opens no connection, and reads no data.</p>
 <h2 id="read-stage_reached-first">Read <code>stage_reached</code> first<a class="headerlink" href="#read-stage_reached-first" title="Permanent link">&para;</a></h2>
-<p>Every tuple on <code>SpecEvidence</code> is empty in two situations that mean opposite things.</p>
+<p>Every tuple on <code>SpecEvidence</code> is empty in two situations that mean opposite things — all
+but <code>exposures</code>, which is empty only when the project declares no exposure.</p>
 <table>
 <thead>
 <tr>
@@ -2241,7 +2242,7 @@ this project neither builds nor refuses them.</p>
 </tr>
 <tr>
 <td><code>undetermined</code></td>
-<td>Analysis stopped before <code>COMPLETE</code> and the stages that ran found nothing against it.</td>
+<td>Analysis stopped before <code>COMPLETE</code> and the stages that ran found nothing against it, a mart it names, or a metric it reads directly.</td>
 </tr>
 </tbody>
 </table>

@@ -2123,7 +2123,7 @@ everything it reads, and if not, what stands in the way:</p>
 <p><code>margin_app</code> reads <code>margin</code>, which waits on <code>cogs</code>; the <code>Open decisions</code> section above it
 names the edit. A mart counts through its measures: naming a mart whose measures are
 unreachable blocks the exposure too. <code>ready</code> is about the spec, never about the data. See
-<a href="../evaluate-a-spec/#which-consumers-can-be-built">Evaluate a spec</a> for the three states.</p>
+<a href="../evaluate-a-spec/#which-consumers-can-be-built">Assess a spec</a> for the three states.</p>
 <h2 id="what-gets-emitted">What gets emitted<a class="headerlink" href="#what-gets-emitted" title="Permanent link">&para;</a></h2>
 <p>dbt gets <code>models/exposures.yml</code>, so <code>dbt ls --select +exposure:*</code> walks upstream from
 each consumer into the models behind it. A metric dependency is written as a <code>ref()</code> on
@@ -2133,8 +2133,8 @@ bloomery does not emit — and the metric names you declared are kept under <cod
 Cube's consumers are its API's callers, and a SQLMesh tag is a label rather than an edge.
 Declaring a dashboard never restricts what you can compile.</p>
 <h2 id="the-refusals">The refusals<a class="headerlink" href="#the-refusals" title="Permanent link">&para;</a></h2>
-<p>An exposure naming a metric or a mart the project does not declare is refused at the
-guardrail stage, at <code>exposures: exposures.&lt;name&gt;</code>:</p>
+<p>An exposure naming a metric or a mart the project does not declare is refused as
+<code>DanglingExposure</code> at the guardrail stage, at <code>exposures: exposures.&lt;name&gt;</code>:</p>
 <div class="highlight"><pre><span></span><code>exposure 'weekly_revenue_review' depends on metric 'revenue_gross', which this project
 does not declare. An exposure pointing at nothing reports clean — it names no consumer of
 a change that should reach one (S-0063/D-2). Fix: correct the name, or declare the
@@ -2145,7 +2145,8 @@ change, so the impact report comes back naming nobody — which is worse than ha
 exposure at all, because a reader trusts it.</p>
 <p>An exposure that sets <code>requires_evidence: locked</code> is also refused, at
 <code>exposures: exposures.&lt;name&gt;.requires_evidence</code>, when a mart or metric it reads rests on
-weaker evidence (<code>InsufficientEvidence</code>). See
+weaker evidence (<code>InsufficientEvidence</code>; reported at the mart instead when the mart is
+itself <code>locked</code>). See
 <a href="../import-a-semantic-layer/#what-imported_from-costs-you">What <code>imported_from:</code> costs you</a>.</p>
 <h2 id="what-it-does-not-do">What it does not do<a class="headerlink" href="#what-it-does-not-do" title="Permanent link">&para;</a></h2>
 <ul>

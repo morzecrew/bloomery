@@ -1699,10 +1699,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#compile_projectproject-target-dialect-namingnone-catalognone-stepsempty_registry-tupleemittedartifact" class="md-nav__link">
+  <a href="#compile_projectproject-target-dialect-namingnone-catalognone-stepsempty_registry-upstream-tupleemittedartifact" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>compile_project(project, *, target, dialect, naming=None, catalog=None, steps=EMPTY_REGISTRY) -&gt; tuple[EmittedArtifact, ...]</code>
+        <code>compile_project(project, *, target, dialect, naming=None, catalog=None, steps=EMPTY_REGISTRY, upstream={}) -&gt; tuple[EmittedArtifact, ...]</code>
       </span>
     </span>
   </a>
@@ -1760,10 +1760,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#build_project_irproject-catalognone-stepsempty_registry-projectir" class="md-nav__link">
+  <a href="#build_project_irproject-catalognone-stepsempty_registry-upstream-projectir" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>build_project_ir(project, catalog=None, *, steps=EMPTY_REGISTRY) -&gt; ProjectIR</code>
+        <code>build_project_ir(project, catalog=None, *, steps=EMPTY_REGISTRY, upstream={}) -&gt; ProjectIR</code>
       </span>
     </span>
   </a>
@@ -2593,10 +2593,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#compile_projectproject-target-dialect-namingnone-catalognone-stepsempty_registry-tupleemittedartifact" class="md-nav__link">
+  <a href="#compile_projectproject-target-dialect-namingnone-catalognone-stepsempty_registry-upstream-tupleemittedartifact" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>compile_project(project, *, target, dialect, naming=None, catalog=None, steps=EMPTY_REGISTRY) -&gt; tuple[EmittedArtifact, ...]</code>
+        <code>compile_project(project, *, target, dialect, naming=None, catalog=None, steps=EMPTY_REGISTRY, upstream={}) -&gt; tuple[EmittedArtifact, ...]</code>
       </span>
     </span>
   </a>
@@ -2654,10 +2654,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#build_project_irproject-catalognone-stepsempty_registry-projectir" class="md-nav__link">
+  <a href="#build_project_irproject-catalognone-stepsempty_registry-upstream-projectir" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>build_project_ir(project, catalog=None, *, steps=EMPTY_REGISTRY) -&gt; ProjectIR</code>
+        <code>build_project_ir(project, catalog=None, *, steps=EMPTY_REGISTRY, upstream={}) -&gt; ProjectIR</code>
       </span>
     </span>
   </a>
@@ -3329,7 +3329,7 @@ source-path prefixes in errors), values are YAML text. Each document self-identi
 via its version key; documents are processed in sorted-name order, and all failures
 across all documents are batched into a single <code>SpecParseError</code>.</p>
 <h2 id="compiling">Compiling<a class="headerlink" href="#compiling" title="Permanent link">&para;</a></h2>
-<h3 id="compile_projectproject-target-dialect-namingnone-catalognone-stepsempty_registry-tupleemittedartifact"><code>compile_project(project, *, target, dialect, naming=None, catalog=None, steps=EMPTY_REGISTRY) -&gt; tuple[EmittedArtifact, ...]</code><a class="headerlink" href="#compile_projectproject-target-dialect-namingnone-catalognone-stepsempty_registry-tupleemittedartifact" title="Permanent link">&para;</a></h3>
+<h3 id="compile_projectproject-target-dialect-namingnone-catalognone-stepsempty_registry-upstream-tupleemittedartifact"><code>compile_project(project, *, target, dialect, naming=None, catalog=None, steps=EMPTY_REGISTRY, upstream={}) -&gt; tuple[EmittedArtifact, ...]</code><a class="headerlink" href="#compile_projectproject-target-dialect-namingnone-catalognone-stepsempty_registry-upstream-tupleemittedartifact" title="Permanent link">&para;</a></h3>
 <p>Compile a parsed project into target artifacts — the whole pipeline (resolve,
 typecheck, guardrails, lower, emit) as one pure function. <code>target</code> is a <code>Target</code> or
 the string name of a registered extension emitter; <code>dialect</code> is <code>"duckdb"</code>,
@@ -3470,7 +3470,7 @@ before returning.</p>
 </table>
 <p>The two parameterised labels carry a suffix after the <code>:</code> — a recipe id, or a macro's
 <code>ref@version</code>. Split on the colon to compare <em>families</em>.</p>
-<h3 id="build_project_irproject-catalognone-stepsempty_registry-projectir"><code>build_project_ir(project, catalog=None, *, steps=EMPTY_REGISTRY) -&gt; ProjectIR</code><a class="headerlink" href="#build_project_irproject-catalognone-stepsempty_registry-projectir" title="Permanent link">&para;</a></h3>
+<h3 id="build_project_irproject-catalognone-stepsempty_registry-upstream-projectir"><code>build_project_ir(project, catalog=None, *, steps=EMPTY_REGISTRY, upstream={}) -&gt; ProjectIR</code><a class="headerlink" href="#build_project_irproject-catalognone-stepsempty_registry-upstream-projectir" title="Permanent link">&para;</a></h3>
 <p>Compile specs into the frozen intermediate representation without emitting — the
 input to <code>project_fingerprint</code>, <code>plan</code>, and <code>MetricFlowPlanner.plan</code>. Runs the same
 resolution, typecheck, and guardrail stages as <code>compile_project</code>, so a spec that
@@ -3481,6 +3481,8 @@ the same terms.</p>
 every emitted artifact's header. Stable within a bloomery version, deliberately not
 across versions.</p>
 <h3 id="evaluateproject-catalognone-stepsempty_registry-upstream-specevidence"><code>evaluate(project, *, catalog=None, steps=EMPTY_REGISTRY, upstream={}) -&gt; SpecEvidence</code><a class="headerlink" href="#evaluateproject-catalognone-stepsempty_registry-upstream-specevidence" title="Permanent link">&para;</a></h3>
+<p><code>upstream</code>, here and on <code>compile_project</code> and <code>build_project_ir</code>, maps an import alias to
+that project's <code>ProjectIR</code>, as <code>compile --upstream ALIAS=PATH</code> does.</p>
 <p>Everything knowable about a spec without touching data, as one frozen value: what is
 reachable, what is not and which leaf is missing, what was refused and where, and the
 shape of every mart. <strong>Never raises for a spec-level refusal</strong> — refusals are the
@@ -3502,7 +3504,7 @@ exposure and what keeps it from being built. <code>state</code> is a <code>Readi
 <code>Stage.COMPLETE</code>, <code>BLOCKED</code> at any stage where something is found against it,
 <code>UNDETERMINED</code> otherwise. The tuples are keys into the same <code>SpecEvidence</code>: metric names in
 <code>unreachable</code>, <code>OpenDecision.canonical</code> values in <code>unresolved</code>, <code>source_path</code> values in
-<code>refusals</code>. See <a href="../../how-to/evaluate-a-spec/#which-consumers-can-be-built">Evaluate a spec</a>.</p>
+<code>refusals</code>. See <a href="../../how-to/evaluate-a-spec/#which-consumers-can-be-built">Assess a spec</a>.</p>
 <h3 id="opendecision"><code>OpenDecision</code><a class="headerlink" href="#opendecision" title="Permanent link">&para;</a></h3>
 <p><code>canonical</code>, <code>gap</code>, <code>entity</code>, <code>field</code>, <code>options</code>, <code>blocks</code> — one decision the spec leaves
 open, and the edit that would close it. <code>blocks</code> names the metrics waiting on it and is
@@ -3603,7 +3605,9 @@ rules</a>.</p>
 <p>The planner port backed by an embedded, render-only MetricFlow. <code>naming</code> must match
 the policy the artifacts were emitted with. <code>built_by</code> is the <code>Target</code> that built the
 warehouse, <code>Target.SQLMESH</code> or <code>Target.DBT</code>; a <code>valid_at</code> request reads type2 history from
-the relation that target keeps it in, and is refused with <code>InvalidRequest</code> without one.
+the relation that target keeps it in. A <code>valid_at</code> request that reads an <code>scd: type2</code>
+dimension is refused with <code>InvalidRequest</code> without one; one that reads none plans as
+without <code>valid_at</code>, with a warning.
 Any other target is <code>InvalidRequest</code>.</p>
 <p><strong><code>.plan(ir, request, *, dialect, policy=None, paramstyle=None) -&gt; QueryPlan</code></strong> — validate
 the request, check mart coverage, and render SQL; nothing is executed. <code>paramstyle</code>, one

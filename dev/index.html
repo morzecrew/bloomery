@@ -1900,17 +1900,13 @@ pure function library — specs in, byte-reproducible SQL artifacts and query pl
 with no clock, no randomness, and no filesystem anywhere in the compile path.</p>
 <p>It does four things:</p>
 <ul>
-<li><strong>Compiles specs into artifacts</strong> — Catalog, EntityModel, Mapping, MetricSet, Marts
+<li><strong>Compiles specs into artifacts</strong> — Catalog, EntityModel, Mapping, MetricSet, MartSet
   and StepSet documents become SQLMesh, dbt, and Cube models, audits, and MetricFlow
   semantic manifests, with <a href="concepts/data-quality/">declarative data quality</a> —
   cleansing, dedupe, quarantine and replay — lowered into the same pipeline.</li>
 <li><strong>Plans metric queries</strong> — a <code>MetricRequest</code> becomes SQL over wide, pre-joined
-  marts, with no execution and no join before an aggregate. Measures from different
-  grains are aggregated on their own marts and joined only afterwards, where every
-  requested dimension is provably the same dimension on each; where it is not, the
-  request is refused. Behind the stable request/plan contract sits an embedded,
-  render-only MetricFlow — pinned, driven entirely in-process, never connected to a
-  database.</li>
+  marts, and a request whose answer cannot be proven the same on every mart it touches
+  is refused.</li>
 <li><strong>Diffs spec versions</strong> — two compiled versions produce a plan in which every change
   is classified (additive, widening, rename, restating, breaking), with backfill scope
   and downstream impact computed from the dependency graph.</li>
@@ -1926,7 +1922,7 @@ with no clock, no randomness, and no filesystem anywhere in the compile path.</p
 removes, how the spec kinds fit together, and — just as important — what it deliberately
 does not do. Then work through the <a href="get-started/quickstart/">Quickstart</a>, which takes
 one small project from YAML to compiled artifacts to a planned query.</p>
-<p>If you would rather see it run than read about it, the four
+<p>If you would rather see it run than read about it, the five
 <a href="get-started/examples/">examples</a> are self-contained and execute everything they claim
 — including one that builds the same mart with SQLMesh and with dbt and compares the two
 row for row.</p>

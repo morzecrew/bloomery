@@ -1,7 +1,9 @@
-/* Steel and ember — the bloomery palette.
+/* Forge and ember — the bloomery palette.
  *
- * The theme's own `primary`/`accent` names stay set in zensical.toml (blue-grey
- * and deep-orange) because every structural rule in the stylesheet is keyed off
+ * Taken from the README banner: a near-black ground, a plate in the ground's
+ * own family, and metal running from molten to ember. The theme's own
+ * `primary`/`accent` names stay set in zensical.toml (blue-grey and
+ * deep-orange) because every structural rule in the stylesheet is keyed off
  * those attribute selectors. This file re-points the colours those rules read,
  * rather than replacing the rules.
  *
@@ -15,23 +17,28 @@
  *
  *   ember  #BF4318 on white ............ 5.21:1   AA text
  *   ember  #BF4318 on light code bg .... 4.78:1   AA text
- *   ember  #FF9A5E on slate body ....... 7.49:1   AAA text
- *   ember  #FF9A5E on slate code bg .... 6.57:1   AAA text
- *   white  on steel header #2B3A46 .... 11.69:1   AAA text
- *   white  on steel header #1D262E .... 15.34:1   AAA text
+ *   ember  #FF9A5E on dark page #0D1116  9.05:1   AAA text
+ *   ember  #FF9A5E on dark code #141A21  8.37:1   AAA text
+ *   mark   #EE6A24 on white ............ 3.12:1   graphic
+ *   mark   #EE6A24 on dark page #0D1116  6.06:1   graphic
  *
- * The link ember is darker than the logo ember on purpose: link text has to
- * clear 4.5:1 on white, and the mark only has to clear 3:1 as a graphic.
+ * The link ember is darker than the mark's on purpose: link text has to clear
+ * 4.5:1 on white, and the mark only has to clear 3:1 as a graphic.
+ *
+ * The header is not painted with the primary colour. The theme's modern
+ * variant draws it from the page colour, translucent, so the mark sits on
+ * white in light mode and on the dark page in dark mode — the two pairs
+ * measured above. The primary colours below reach the primary button.
  */
 
 /* ....................... */
-/* Light — steel header, forge-orange links */
+/* Light — ember links, the plate's colours on the primary button */
 
 [data-md-color-scheme="default"],
 [data-md-color-scheme="default"][data-md-color-primary="blue-grey"] {
-  --md-primary-fg-color: #2b3a46;
-  --md-primary-fg-color--light: #405363;
-  --md-primary-fg-color--dark: #1d262e;
+  --md-primary-fg-color: #131a21;
+  --md-primary-fg-color--light: #222c36;
+  --md-primary-fg-color--dark: #0a0d11;
   --md-primary-bg-color: #ffffff;
   --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
 
@@ -44,19 +51,21 @@
 }
 
 /* ....................... */
-/* Dark — the neutrals lean steel rather than the theme's default violet-blue */
+/* Dark — the banner's ground under the page and the code */
 
 [data-md-color-scheme="slate"] {
   /* 225deg is the theme default and reads faintly purple next to the ember.
-     210deg puts the greys on the same side of the wheel as the header. */
+     210deg puts the greys on the same side of the wheel as the ground. */
   --md-hue: 210deg;
+  --md-default-bg-color: #0d1116;
+  --md-code-bg-color: #141a21;
 }
 
 [data-md-color-scheme="slate"],
 [data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] {
-  --md-primary-fg-color: #1d262e;
-  --md-primary-fg-color--light: #2b3a46;
-  --md-primary-fg-color--dark: #141b21;
+  --md-primary-fg-color: #0a0d11;
+  --md-primary-fg-color--light: #131a21;
+  --md-primary-fg-color--dark: #07090c;
 
   --md-accent-fg-color: #ff8a4c;
   --md-accent-fg-color--transparent: rgba(255, 138, 76, 0.1);

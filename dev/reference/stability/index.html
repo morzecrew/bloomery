@@ -2334,7 +2334,9 @@ parses perfectly well and then lands its second statement <em>inside</em> the ca
 wrapped in — <code>CAST(total / qty; DROP TABLE x AS DECIMAL(12, 4))</code> — which is not merely
 wrong output but text no parser will read back. A whole statement fails the same way:
 <code>SELECT 1</code> is valid SQL and splices to <code>CAST(SELECT 1 AS DECIMAL(12, 4))</code>, so an <code>expr:</code>
-must be an expression rather than a query.</p>
+must be an expression rather than a query. So is text SQLGlot parses but writes back as
+text it cannot parse, such as a window over a named window, <code>OVER (w) OVER (...)</code>: every
+later stage parses the written text.</p>
 <div class="highlight"><pre><span></span><code>Value error, not parseable SQL: Error tokenizing 'SELECT 'ab'. Bloomery parses
 authored expressions at load, so this is refused here rather than by an engine
 reading the artifact
@@ -2450,8 +2452,8 @@ degree, and the difference is what SemVer itself says about versions below 1.0.<
   makes in the row above, extended to the Python surface once the surface has been used
   enough to be worth freezing.</li>
 </ul>
-<p>Pinning follows from that: pin the minor (<code>bloomery&gt;=0.2,&lt;0.3</code>) if you want the API to
-hold still, and read the changelog on every minor bump.</p>
+<p>Pinning follows from that: pin the minor (<code>bloomery~=0.MINOR.0</code>, with the minor you test
+against) if you want the API to hold still, and read the changelog on every minor bump.</p>
 <p><strong>The spec YAML promise does not wait</strong>, and it is deliberately the strong one. A spec is
 authored by people and lives in a repository far longer than the library version that
 compiled it, so <code>spec_version: 1</code> documents keep their meaning — a breaking grammar change

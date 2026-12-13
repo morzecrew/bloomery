@@ -662,6 +662,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#what-does-a-retrieval-target-emit-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        "What does a retrieval target emit?" — <code>retrieval/</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1983,6 +1994,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#what-does-a-retrieval-target-emit-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        "What does a retrieval target emit?" — <code>retrieval/</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2084,10 +2106,10 @@
 
 
 <h1 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h1>
-<p>Four runnable projects live in <a href="https://github.com/morzecrew/bloomery/tree/main/examples"><code>examples/</code></a>.
+<p>Five runnable projects live in <a href="https://github.com/morzecrew/bloomery/tree/main/examples"><code>examples/</code></a>.
 Each one drives the public API end to end and executes what it claims, so nothing on this
 page is a promise you have to take on trust.</p>
-<p>Two need no setup at all. Two bring up containers and build real tables.</p>
+<p>Three need no setup at all. Two bring up containers and build real tables.</p>
 <table>
 <thead>
 <tr>
@@ -2117,6 +2139,11 @@ page is a promise you have to take on trust.</p>
 <td>Iceberg via Lakekeeper: union merge, quality rules, quarantine, a blocking audit</td>
 <td>four containers</td>
 </tr>
+<tr>
+<td><code>retrieval/</code></td>
+<td>A document-chunk corpus compiled to <code>retrieval_manifest.json</code>: one semantic space, two profiles</td>
+<td>none</td>
+</tr>
 </tbody>
 </table>
 <p>Start with <code>quickstart/</code> if you want the shape of a project, <code>refusals/</code> if you want to
@@ -2134,9 +2161,9 @@ mart. <code>run.py</code> compiles it to SQLMesh artifacts for DuckDB, then plan
 <p>Five tiny projects, each one a spec that a hand-written dbt or SQL project would run
 without complaint. Four of them return a silently wrong number: a dimension that keeps
 history flattened into a mart, an order-grain cost duplicated per line, a <code>one_to_many</code>
-flatten, EUR added to USD. The fifth is unsupported rather than wrong — a transform that
-typechecks and passes every guardrail, refused because no engine implements the call it
-would emit.</p>
+flatten, EUR added to USD. The fifth is incomplete rather than wrong — a <code>convert</code> that
+typechecks and passes every guardrail, refused because the catalog declares no
+<code>fx_rates:</code> table to read a rate from.</p>
 <p>The runner prints what each spec would have done, then the message bloomery gives instead.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>examples/refusals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>just<span class="w"> </span>show
 </code></pre></div>
@@ -2148,8 +2175,8 @@ about its own subject.</p>
 </div>
 <h3 id="do-the-three-targets-really-agree-targets">"Do the three targets really agree?" — <code>targets/</code><a class="headerlink" href="#do-the-three-targets-really-agree-targets" title="Permanent link">&para;</a></h3>
 <p>One spec set, compiled to all three targets and each one run. SQLMesh builds the mart;
-dbt builds the mart; <strong>the two are compared row for row</strong>. Then a planned metric request
-executes against the warehouse they built, and Cube serves the same numbers over its REST
+dbt builds the mart; <strong>the two are compared row for row</strong>. Then two planned metric
+requests execute against the warehouse they built, and Cube serves the same numbers over its REST
 API.</p>
 <p>The comparison is the point. "Two frameworks, one spec, one answer" is a claim about the
 dialect port, and this turns it into a measurement that fails loudly if it ever stops
@@ -2170,6 +2197,13 @@ reject table with its raw payload rather than silently nulled.</p>
 </code></pre></div>
 <p><code>just break-it</code> gives both shops the same key and shows the collision audit stopping the
 plan; <code>just fix-it</code> puts it back.</p>
+<h3 id="what-does-a-retrieval-target-emit-retrieval">"What does a retrieval target emit?" — <code>retrieval/</code><a class="headerlink" href="#what-does-a-retrieval-target-emit-retrieval" title="Permanent link">&para;</a></h3>
+<p>A document-chunk corpus compiled to <code>retrieval_manifest.json</code>: one semantic space and two
+profiles, each carrying its space inlined for a runtime that cannot see the spec tree. No
+containers and no provider account: no embedding is computed, read or validated anywhere
+in it.</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>examples/retrieval/run.py
+</code></pre></div>
 <h2 id="the-seed-data-is-deliberately-dirty">The seed data is deliberately dirty<a class="headerlink" href="#the-seed-data-is-deliberately-dirty" title="Permanent link">&para;</a></h2>
 <p><code>targets/</code> and <code>lakehouse/</code> read from <code>seed/</code> directories holding a nested JSON event
 stream and CSV exports — the shapes a real bronze layer actually lands in, mess included:

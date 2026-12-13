@@ -575,10 +575,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#agent-skill" class="md-nav__link">
+  <a href="#verify" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Agent skill
+        Verify
       </span>
     </span>
   </a>
@@ -586,10 +586,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#for-contributors" class="md-nav__link">
+  <a href="#agent-skill" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        For contributors
+        Agent skill
       </span>
     </span>
   </a>
@@ -608,10 +608,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#verify" class="md-nav__link">
+  <a href="#for-contributors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Verify
+        For contributors
       </span>
     </span>
   </a>
@@ -1933,10 +1933,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#agent-skill" class="md-nav__link">
+  <a href="#verify" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Agent skill
+        Verify
       </span>
     </span>
   </a>
@@ -1944,10 +1944,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#for-contributors" class="md-nav__link">
+  <a href="#agent-skill" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        For contributors
+        Agent skill
       </span>
     </span>
   </a>
@@ -1966,10 +1966,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#verify" class="md-nav__link">
+  <a href="#for-contributors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Verify
+        For contributors
       </span>
     </span>
   </a>
@@ -2067,12 +2067,20 @@ does not need.</p>
 </code></pre></div>
 <p><strong>Pin the minor.</strong> Below 1.0 a breaking API change may ship in a minor release — never
 silently, always with a changelog entry naming the migration, but it may ship. So
-<code>bloomery&gt;=0.2,&lt;0.3</code> is the constraint that holds the API still; see
+<code>bloomery~=0.MINOR.0</code>, with the minor you test against, is the constraint that holds the
+API still; see
 <a href="../../reference/stability/">Stability</a> for exactly what each surface promises.</p>
 <p>To track unreleased work instead, install from the repository — append <code>@&lt;sha&gt;</code> to pin a
 commit:</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>add<span class="w"> </span>git+https://github.com/morzecrew/bloomery
 </code></pre></div>
+<h2 id="verify">Verify<a class="headerlink" href="#verify" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bloomery<span class="w"> </span>--version
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import bloomery; print(sorted(bloomery.__all__))"</span>
+</code></pre></div>
+<p>The first prints the release you installed — quote it in a bug report. The second prints
+the public API surface, <code>Advisory</code> through <code>timeline</code>, with <code>load_project</code>,
+<code>compile_project</code> and <code>MetricFlowPlanner</code> among it.</p>
 <h2 id="agent-skill">Agent skill<a class="headerlink" href="#agent-skill" title="Permanent link">&para;</a></h2>
 <p>bloomery publishes one agent skill, <code>bloomery-skills</code>, for agents writing a bloomery
 project: specs, compiling, planning a change, quality rules, targets and the Python API.
@@ -2081,6 +2089,12 @@ Install it into the project with:</p>
 </code></pre></div>
 <p>It is a routing index over references whose examples are checked against the bloomery
 they ship with. It does not teach changing bloomery itself.</p>
+<h2 id="what-comes-with-it">What comes with it<a class="headerlink" href="#what-comes-with-it" title="Permanent link">&para;</a></h2>
+<p>The install brings the compilation toolchain as ordinary dependencies: SQLGlot (SQL as
+AST), Pydantic (spec validation), PyYAML, Jinja2 (artifact envelopes), and a pinned
+MetricFlow that powers the request-time planner — embedded and render-only, never
+connected to a database. The emitted artifacts are consumed by SQLMesh, dbt, or Cube;
+none of those need to be installed alongside bloomery, only wherever the artifacts run.</p>
 <h2 id="for-contributors">For contributors<a class="headerlink" href="#for-contributors" title="Permanent link">&para;</a></h2>
 <p>Clone the repository and let uv build the environment from the lockfile:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/morzecrew/bloomery
@@ -2090,19 +2104,7 @@ uv<span class="w"> </span>sync
 <p><code>just quality -s</code> runs the full quality gate and <code>just test</code> the default test tiers —
 see <a href="https://github.com/morzecrew/bloomery/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
 for the workflow.</p>
-<h2 id="what-comes-with-it">What comes with it<a class="headerlink" href="#what-comes-with-it" title="Permanent link">&para;</a></h2>
-<p>The install brings the compilation toolchain as ordinary dependencies: SQLGlot (SQL as
-AST), Pydantic (spec validation), PyYAML, Jinja2 (artifact envelopes), and a pinned
-MetricFlow that powers the request-time planner — embedded and render-only, never
-connected to a database. The emitted artifacts are consumed by SQLMesh, dbt, or Cube;
-none of those need to be installed alongside bloomery, only wherever the artifacts run.</p>
-<h2 id="verify">Verify<a class="headerlink" href="#verify" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>bloomery<span class="w"> </span>--version
-python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import bloomery; print(sorted(bloomery.__all__))"</span>
-</code></pre></div>
-<p>The first prints the release you installed — quote it in a bug report. The second prints
-the public API surface, <code>load_project</code> through <code>compile_project</code> to <code>MetricFlowPlanner</code>.
-Continue to the <a href="../quickstart/">Quickstart</a> to compile your first project.</p>
+<p>Continue to the <a href="../quickstart/">Quickstart</a> to compile your first project.</p>
 
 
 
