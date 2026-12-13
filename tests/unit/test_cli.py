@@ -320,6 +320,25 @@ def test_explain_valid_at_without_built_by_is_a_usage_error(
     assert "--valid-at needs --built-by" in err
 
 
+def test_an_ignored_valid_at_is_warned_on_stderr_in_text_output(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    code, out, err = run(
+        capsys,
+        "explain",
+        str(FIXTURES / "scd2_as_of"),
+        "--metrics",
+        "revenue",
+        "--valid-at",
+        "2024-06-01",
+        "--built-by",
+        "sqlmesh",
+    )
+    assert code == EXIT_OK
+    assert "warning:" not in out
+    assert "bloomery: warning: valid_at 2024-06-01T00:00:00 reads no scd: type2" in err
+
+
 def test_a_bad_built_by_is_reported_before_a_bad_request(
     capsys: pytest.CaptureFixture[str],
 ) -> None:

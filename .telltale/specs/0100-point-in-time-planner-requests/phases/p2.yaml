@@ -60,3 +60,7 @@ entries:
   at: "2026-12-13T01:31:41Z"
   review: |-
     Independent review of the phase diff found no wrong answer and no traceback; four findings fixed: (1) the property strategy's claim to land at version boundaries was false (1 draw in 3000 within a day): half the draws are now a boundary or a microsecond either side; (2) --built-by was parsed after the request was built, so a request refusal hid its usage error: it is parsed with the other flags; (3) --valid-at without --built-by surfaced the planner's Python-only Fix: it is now a usage error naming the flag, checked after --valid-at's own parse; (4) the how-to said a request reading no type2 dimension ignores the instant, while a type2 base or a metric restriction is refused: reworded to 'reads nothing through a type2 hop'. Informational, not fixed: explain's text output prints no planner warnings (the D-12 'ignored' warning, like time_grain's, shows only under --format json), which predates this phase.
+- n: 7
+  at: "2026-12-13T01:45:46Z"
+  note: |-
+    After review on #447: explain's text output now writes each planner warning to stderr as 'bloomery: warning: ...', so a valid_at the planner ignored (D-12), or a time_grain, is no longer silent; stdout and every pinned rendering are unchanged, and --format json already carried warnings as a field. tests/unit/test_cli.py::test_an_ignored_valid_at_is_warned_on_stderr_in_text_output fails with the write removed.

@@ -764,6 +764,11 @@ def _explain(arguments: argparse.Namespace) -> int:
         )
 
         _emit(rendered, as_json=False)
+        # JSON carries `warnings` as a field; text has nowhere to put them on
+        # stdout without moving every pinned rendering, so they go to stderr.
+        # Without this a `--valid-at` or `--grain` the planner ignored is silent.
+        for warning in query.warnings:
+            sys.stderr.write(f"bloomery: warning: {warning}\n")
 
     return EXIT_OK
 
