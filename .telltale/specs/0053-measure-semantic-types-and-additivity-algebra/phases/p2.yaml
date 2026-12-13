@@ -52,3 +52,17 @@ entries:
     Docs that still offered an expr as a non_additive decomposition are corrected: the specs-and-catalog class table and prose, the skills metrics table, the emit-cube how-to, the spec-schemas derived row, and the RatioSpec, Ratio, spec/metrics and semantic_plan docstrings. The refusal message now says to drop a metric with no decomposition, and the stage test asserts the remedy on #455's own metric. Left alone: the 'non-additive ratio' wording in a few planner and Cube docs, which predates this phase and is row 7's vocabulary, not row 14's.
   evidence: "`uv run pytest tests/unit/test_guardrails -q` -> 463 passed"
   action: decided
+- n: 6
+  decision: 14
+  grade: ASSUMED
+  kind: resolved
+  at: "2026-12-13T16:03:52Z"
+  attempt: 1
+  claim: |-
+    Phase 2 acceptance: the guardrail suite and the full default test tiers pass with row 14 in place, and the quality gate is clean.
+  evidence: "`just test` -> 6991 passed, 22 skipped; `just quality -s` -> exit 0"
+  action: decided
+- n: 7
+  at: "2026-12-13T16:03:52Z"
+  review: |-
+    19 findings: 11 fixed (specs-and-catalog table and prose, skills metrics table, emit-cube how-to, spec-schemas derived row, metricflow_planner docstring, Cube refusal comments and Fix text, Cube test docstrings, the message names dropping the metric, the stage test asserts the remedy, the extra blank line), 2 logged (p2#3 Cube branch unreachable from a spec, p2#4 MetricFlow keeps no refusal), 4 pre-existing docstrings fixed too (RatioSpec, Ratio, spec/metrics, semantic_plan), 2 left as they are (the message's optional expr sentence, which is deliberate; the 'non-additive ratio' wording, which is row 7's and predates this phase)
