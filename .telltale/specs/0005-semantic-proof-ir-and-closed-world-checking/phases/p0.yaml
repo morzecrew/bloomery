@@ -124,3 +124,14 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to semantic_plan.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
+- n: 13
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:08Z"
+  attempt: 1
+  claim: |-
+    The new refusal is collected into the same aggregate GuardrailError as every other shape violation; no obligation is deleted.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
+  action: decided

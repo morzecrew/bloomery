@@ -29,3 +29,25 @@ entries:
   evidence: |-
     `git diff -U0 origin/main -- src/bloomery/resolve/steps.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _parse_body
   action: decided
+- n: 4
+  decision: 6
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    A docstring line is the only change to errors.py; the node-id collision refusal is untouched.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
+  action: decided
+- n: 5
+  decision: 7
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    A docstring line is the only change to errors.py; reserved entity names are untouched.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
+  action: decided

@@ -106,3 +106,14 @@ entries:
   evidence: |-
     `git diff -U0 origin/main -- src/bloomery/spec/common.py | grep '^@@'` -> hunks in __all__, after _refuse_too_deep (reads_back, _refuse_unreadable), in _within_sql_depth and _parses_as_sql, and the DepthCappedSql comment
   action: decided
+- n: 11
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:08Z"
+  attempt: 1
+  claim: |-
+    The change touches metric shape only; nothing reads, computes or validates an embedding value.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
+  action: decided

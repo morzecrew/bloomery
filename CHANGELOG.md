@@ -35,6 +35,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **A ratio metric may no longer declare `agg:` or `expr:`.** A `ratio:` block beside either
+  key is refused as `InvalidMetricShape`, naming each one, as the same keys beside
+  `derived:` already were. A ratio is recomputed from its numerator and denominator, so
+  the emitter ignored both keys, and a reader of the IR that skips the shape could act
+  on them: #448's planner had to exclude ratios by hand. A template that supplies either
+  key is refused too, and `additivity: ratio` with no `ratio:` block hears both refusals
+  in one run. This refuses projects that compiled before. **Migration:** delete the key; no artifact changes when
+  you do. (S-0053, #449)
+
 - **A planner count of nothing answers 0, not NULL.** A `count` or `count_distinct`
   metric that no row reaches now answers `0`, on a single mart and in a statement joining
   several marts, cumulative counts included, and so does a `count` with `valid_at` (a

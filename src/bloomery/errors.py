@@ -484,7 +484,8 @@ class NonAdditiveWithoutComponents(GuardrailError):
 
 class InvalidMetricShape(GuardrailError):
     """Guardrail stage (S-0050/D-5–S-0050/D-7): a metric whose declaration contradicts
-    itself — ``derived:`` beside ``cumulative:``, a derived metric declared
+    itself — ``derived:`` beside ``cumulative:``, ``agg:`` or ``expr:`` beside
+    ``derived:`` or on a ratio (S-0053/D-13), a derived metric declared
     additive, a cumulative one with no measure to accumulate, or a derived
     expression referencing an alias its ``inputs:`` do not declare. A measure
     whose ``expr`` names a column a mart carrying it lacks (S-0050/D-16) is the

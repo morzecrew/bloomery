@@ -82,3 +82,14 @@ entries:
   evidence: |-
     `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
   action: decided
+- n: 9
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:08Z"
+  attempt: 1
+  claim: |-
+    The new refusal reads only the metric already in hand: no I/O, no ambient state, so compilation stays a pure function.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
+  action: decided

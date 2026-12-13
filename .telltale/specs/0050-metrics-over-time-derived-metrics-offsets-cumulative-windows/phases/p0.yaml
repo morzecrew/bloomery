@@ -138,3 +138,58 @@ entries:
   evidence: |-
     `git diff -U0 origin/main -- src/bloomery/spec/common.py | grep '^@@'` -> hunks in __all__, after _refuse_too_deep (reads_back, _refuse_unreadable), in _within_sql_depth and _parses_as_sql, and the DepthCappedSql comment
   action: decided
+- n: 13
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:08Z"
+  attempt: 1
+  claim: |-
+    The new arm skips derived metrics, which the existing derived: refusal (row 1's shape) already covers for agg: and expr:, so a derived metric's shape and its one refusal are unchanged.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
+  action: decided
+- n: 14
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    A docstring line is the only change to errors.py; cumulative lowering and its removed refusal are untouched.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
+  action: decided
+- n: 15
+  decision: 6
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    A cumulative ratio was already refused for having no measure to accumulate, as row 6 requires; it now also hears the ratio-measure refusal when it declares agg: or expr:, and the cumulative refusal is unchanged.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
+  action: decided
+- n: 16
+  decision: 7
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    A docstring line is the only change to errors.py; derived: beside cumulative: is still refused by the same arm.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
+  action: decided
+- n: 17
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    A docstring line is the only change to errors.py; the filter-dimension check is untouched.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
+  action: decided

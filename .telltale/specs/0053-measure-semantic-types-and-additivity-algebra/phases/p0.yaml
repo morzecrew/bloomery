@@ -18,3 +18,36 @@ entries:
   evidence: |-
     `git diff -U0 origin/main -- src/bloomery/spec/common.py | grep '^@@'` -> hunks in __all__, after _refuse_too_deep (reads_back, _refuse_unreadable), in _within_sql_depth and _parses_as_sql, and the DepthCappedSql comment
   action: decided
+- n: 3
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    The new arm compares against the closed Additivity member RATIO; no string vocabulary is introduced.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
+  action: decided
+- n: 4
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    The new refusal strengthens row 2: a ratio may carry no measure of its own beside its operands, so nothing invites aggregating the quotient.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
+  action: decided
+- n: 5
+  decision: 8
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:09Z"
+  attempt: 1
+  claim: |-
+    The arm means 'a ratio specifically', the one metric recomputed from named operands, and tests exactly that member, as the row 7 arm beside it does; it does not stand in for COMPUTED, which would also catch non_additive metrics whose agg is their own.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
+  action: decided

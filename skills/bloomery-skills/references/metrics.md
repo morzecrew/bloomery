@@ -76,7 +76,8 @@ it.
 - A `ratio` or `non_additive` metric is never stored as a number; it is recomputed from its
   components at query time. `non_additive` with nothing to recompute from is refused.
 - `ratio:` under any other additivity, and `additivity: ratio` without `ratio:`, are both
-  refused.
+  refused. So is `agg:` or `expr:` on a ratio, its own or a template's: the operands carry
+  the aggregation.
 - A ratio's numerator must range over the denominator's rows or a subset of them
   (`RatioOperandsDisagree`). A conversion rate filters its numerator
   (`filter: [{dimension: outcome, op: eq, values: [converted]}]`) over an unfiltered count

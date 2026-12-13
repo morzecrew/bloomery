@@ -39,3 +39,14 @@ entries:
   evidence: |-
     `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
   action: decided
+- n: 5
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:26:08Z"
+  attempt: 1
+  claim: |-
+    The new arm judges a metric's own declaration as the shape checks beside it do, over the same composed view; which nodes a guard reads is unchanged.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
+  action: decided

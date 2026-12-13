@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import pytest
 
-from bloomery import build_project_ir, load_project
+from bloomery import build_project_ir, load_catalog, load_project
 from bloomery.errors import (
     GuardrailError,
     InvalidMetricShape,
@@ -21,7 +21,7 @@ from bloomery.errors import (
 )
 from bloomery.ir import ProjectIR
 from bloomery.guardrails.additivity import _REMEDIES, _UNKNOWN_REMEDY
-from support.compiling import fixture_sources, load_fixture, spec_fixture_names
+from support.compiling import FIXTURES, fixture_sources, load_fixture, spec_fixture_names
 from support.steps import registry_for
 
 pytestmark = pytest.mark.unit
@@ -342,12 +342,13 @@ def test_a_cumulative_ratio_is_refused_even_carrying_an_aggregation() -> None:
     """`_has_no_measure` reads the class, and the class is the whole answer.
 
     Without an `agg:` the second clause — no aggregation at all — answers this
-    too, so the case that distinguishes the two is a ratio written *with* one.
-    Nothing refuses that pairing on its own, so it is what a narrower predicate
-    would let through: a window accumulating a measure the metric never emits
-    (logs/T-0023.md, D-149).
+    too, so the case that distinguishes the two is a ratio written *with* one:
+    what a narrower predicate would let through is a window accumulating a
+    measure the metric never emits (logs/T-0023.md, D-149). S-0053/D-13 now
+    refuses the pairing on its own as well, a second mistake with its own
+    message, so the cumulative refusal is found among two.
     """
-    leaf = one_violation(
+    leaves = violations(
         "  aov_mtd:\n"
         "    additivity: ratio\n"
         "    agg: sum\n"
@@ -356,9 +357,10 @@ def test_a_cumulative_ratio_is_refused_even_carrying_an_aggregation() -> None:
         "    cumulative: {grain_to_date: month}\n"
     )
 
-    assert isinstance(leaf, InvalidMetricShape)
-    assert "no measure to accumulate" in str(leaf)
-    assert "is ratio" in str(leaf)
+    assert all(isinstance(leaf, InvalidMetricShape) for leaf in leaves)
+    (cumulative,) = [leaf for leaf in leaves if "no measure to accumulate" in str(leaf)]
+    assert "is ratio" in str(cumulative)
+    assert any("is a ratio and also declares agg:, expr:." in str(leaf) for leaf in leaves)
 
 
 def test_a_derived_metric_is_told_one_thing_and_not_two() -> None:
@@ -463,6 +465,87 @@ def test_a_derived_metric_may_not_also_declare_another_shape(body: str, also: st
 
     assert isinstance(leaf, InvalidMetricShape)
     assert f"and also {also}" in str(leaf)
+
+
+@pytest.mark.parametrize(
+    ("body", "also"),
+    [
+        ("    agg: count\n", "agg:"),
+        ('    expr: "amount"\n', "expr:"),
+        ('    agg: sum\n    expr: "amount"\n', "agg:, expr:"),
+    ],
+)
+def test_a_ratio_may_not_also_declare_a_measure(body: str, also: str) -> None:
+    """S-0053/D-13: a ratio is its operands, so the emitter ignores `agg:` and
+    `expr:` beside it, while `MetricIR.agg` still carries them for any reader
+    that skips the shape (#449; #448's planner zeroed such a ratio's NULL)."""
+    leaf = one_violation(
+        "  two_shapes:\n"
+        "    additivity: ratio\n"
+        "    ratio: {numerator: revenue, denominator: revenue, includes_zero_denominator: true}\n"
+        + body
+    )
+
+    assert isinstance(leaf, InvalidMetricShape)
+    # The period pins the list's end, so `agg:` alone cannot pass naming `expr:` too.
+    assert f"is a ratio and also declares {also}. A ratio" in str(leaf)
+    assert "Fix: delete them" in str(leaf)
+
+
+def test_a_ratio_missing_its_block_hears_the_measure_refusal_in_the_same_run() -> None:
+    """Either half of a ratio triggers S-0053/D-13, so `additivity: ratio` with
+    `agg:` and no `ratio:` block gets both refusals at once; keyed on the block
+    alone, following the first refusal's fix earned the second next run."""
+    leaves = violations("  half_a_ratio:\n    additivity: ratio\n    agg: sum\n")
+
+    assert len(leaves) == 2
+    assert any("declares additivity: ratio but no ratio: block" in str(leaf) for leaf in leaves)
+    assert any("is a ratio and also declares agg:." in str(leaf) for leaf in leaves)
+
+
+def test_a_ratio_whose_template_supplies_a_measure_is_refused() -> None:
+    """The check reads the merged metric, so `agg:` and `expr:` a template
+    supplies are refused like the metric's own: a missing key falls back to the
+    template's value, which the Fix clause names."""
+    sources = dict(fixture_sources(FIXTURE))
+    sources["metrics"] += (
+        "  templated_ratio:\n"
+        "    template: summed\n"
+        "    additivity: ratio\n"
+        "    ratio: {numerator: revenue, denominator: revenue, includes_zero_denominator: true}\n"
+    )
+    catalog_text = (FIXTURES / FIXTURE / "catalog.yaml").read_text(encoding="utf-8")
+    catalog_text += (
+        "metric_templates:\n"
+        "  summed:\n"
+        "    grain: sale\n"
+        "    additivity: additive\n"
+        "    agg: sum\n"
+        '    expr: "amount"\n'
+    )
+    with pytest.raises(GuardrailError) as excinfo:
+        build_project_ir(load_project(sources), load_catalog(catalog_text))
+    (leaf,) = excinfo.value.collected
+
+    assert isinstance(leaf, InvalidMetricShape)
+    assert "'templated_ratio' is a ratio and also declares agg:, expr:." in str(leaf)
+    assert "stop using a template that supplies them" in str(leaf)
+
+
+def test_a_derived_metric_with_a_ratio_and_a_measure_is_refused_once() -> None:
+    """The `derived:` refusal already names every extra key, so the ratio arm
+    stays quiet rather than report the same mistake twice."""
+    leaf = one_violation(
+        "  three_shapes:\n"
+        "    additivity: non_additive\n"
+        "    ratio: {numerator: revenue, denominator: revenue, includes_zero_denominator: true}\n"
+        "    agg: sum\n"
+        "    derived:\n"
+        '      expr: "a"\n'
+        "      inputs: {a: {metric: revenue}}\n"
+    )
+
+    assert "declares derived: and also agg:, ratio:" in str(leaf)
 
 
 # ....................... #
@@ -671,7 +754,6 @@ def test_a_value_the_column_cannot_hold_is_refused(clause: str) -> None:
 def _compared(clause: str, *, role_of: bool = True) -> ProjectIR:
     """The two-roles project with ``revenue`` filtered by ``clause``, its
     flattens declared roles of ``address`` or left bare."""
-    from bloomery import load_catalog
     from golden.roles_of_one_dimension import CATALOG, DOCUMENTS
 
     marts = DOCUMENTS["marts"] if role_of else DOCUMENTS["marts"].replace(", role_of: address", "")
