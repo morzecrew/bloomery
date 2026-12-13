@@ -58,6 +58,17 @@ entries:
     `grep -c torve justfile .github/workflows/ci.yml` justfile:0 .github/workflows/ci.yml:0
   action: decided
 - n: 6
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:11:25Z"
+  attempt: 1
+  claim: |-
+    Spec 0099 phase 1 adds two names to bloomery's root imports and __all__ (ExposureReadiness, Readiness), both from bloomery.evidence. No import of a new module, handler or dependency, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_exposure_readiness.py tests/unit/test_evidence.py tests/unit/test_cli.py tests/unit/test_advisories.py tests/unit/test_package.py tests/property/test_compile_properties.py -q` 441 passed, 6 skipped
+  action: decided
+- n: 7
   decision: 5
   grade: LOCKED
   class: drift
@@ -73,10 +84,10 @@ entries:
   - "amend the row: the variable gate keeps the default lane compile-only"
   - split each lane into two jobs as databricks-live.yaml does
   lean: amend the row
-- n: 7
-  at: "2026-12-12T22:27:52Z"
-  audit: "5 LOCKED rows: 4 hold, 0 not built, 0 superseded, 1 contradict (p0#6)"
 - n: 8
+  at: "2026-12-12T22:27:52Z"
+  audit: "5 LOCKED rows: 4 hold, 0 not built, 0 superseded, 1 contradict (p0#7)"
+- n: 9
   decision: 4
   grade: LOCKED
   kind: resolved

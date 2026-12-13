@@ -16,9 +16,42 @@ entries:
     `git diff --name-only origin/main -- 'src/bloomery/guardrails/**' 'src/bloomery/errors.py' 'src/bloomery/semantic/closure.py' 'src/bloomery/semantic/additivity.py' | grep -vc AGENTS.md` 0
   action: decided
 - n: 2
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:11:25Z"
+  attempt: 1
+  claim: |-
+    Spec 0099 phase 1 adds one section to render_evidence, Exposures (N), printed last and only when non-empty, from already-sorted tuples. No existing section, its order or its wording changed, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_exposure_readiness.py tests/unit/test_evidence.py tests/unit/test_cli.py tests/unit/test_advisories.py tests/unit/test_package.py tests/property/test_compile_properties.py -q` 441 passed, 6 skipped
+  action: decided
+- n: 3
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:11:25Z"
+  attempt: 1
+  claim: |-
+    Spec 0099 phase 1 adds one section to render_evidence, Exposures (N), printed last and only when non-empty, from already-sorted tuples. No existing section, its order or its wording changed, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_exposure_readiness.py tests/unit/test_evidence.py tests/unit/test_cli.py tests/unit/test_advisories.py tests/unit/test_package.py tests/property/test_compile_properties.py -q` 441 passed, 6 skipped
+  action: decided
+- n: 4
+  decision: 6
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:11:25Z"
+  attempt: 1
+  claim: |-
+    Spec 0099 phase 1 adds one section to render_evidence, Exposures (N), printed last and only when non-empty, from already-sorted tuples. No existing section, its order or its wording changed, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_exposure_readiness.py tests/unit/test_evidence.py tests/unit/test_cli.py tests/unit/test_advisories.py tests/unit/test_package.py tests/property/test_compile_properties.py -q` 441 passed, 6 skipped
+  action: decided
+- n: 5
   at: "2026-12-12T22:27:52Z"
   audit: "5 LOCKED rows: 5 hold, 0 not built, 0 superseded, 0 contradict"
-- n: 3
+- n: 6
   decision: 1
   grade: LOCKED
   kind: resolved
@@ -29,7 +62,7 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
   action: decided
-- n: 4
+- n: 7
   decision: 6
   grade: LOCKED
   kind: resolved
@@ -40,7 +73,7 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_planner tests/execution/test_period_over_period.py tests/execution/test_semantic_corpus.py -q` 527 passed, 1 skipped
   action: decided
-- n: 5
+- n: 8
   decision: 9
   grade: LOCKED
   kind: resolved

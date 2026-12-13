@@ -5,9 +5,20 @@ spec: 63
 phase: 0
 entries:
 - n: 1
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:11:26Z"
+  attempt: 1
+  claim: |-
+    declare-an-exposure.md now says an exposure naming an undeclared metric or mart is refused at the guardrail stage at exposures: exposures.<name>, which is where it is raised, and that evaluate() reports it blocked. The refusal itself is unchanged, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_exposure_readiness.py tests/unit/test_evidence.py tests/unit/test_cli.py tests/unit/test_advisories.py tests/unit/test_package.py tests/property/test_compile_properties.py -q` 441 passed, 6 skipped
+  action: decided
+- n: 2
   at: "2026-12-12T22:27:53Z"
   audit: "4 LOCKED rows: 4 hold, 0 not built, 0 superseded, 0 contradict"
-- n: 2
+- n: 3
   decision: 1
   grade: LOCKED
   kind: resolved
@@ -17,7 +28,7 @@ entries:
     The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
   evidence: "`uv run pytest tests/golden -q` 89 passed"
   action: decided
-- n: 3
+- n: 4
   decision: 2
   grade: LOCKED
   kind: resolved
@@ -27,7 +38,7 @@ entries:
     The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
   evidence: "`uv run pytest tests/golden -q` 89 passed"
   action: decided
-- n: 4
+- n: 5
   decision: 4
   grade: LOCKED
   kind: resolved

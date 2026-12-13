@@ -7,6 +7,17 @@ entries:
 - n: 1
   decision: 4
   grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:11:25Z"
+  attempt: 1
+  claim: |-
+    Spec 0099 phase 1 adds SpecEvidence.exposures, appended last, and _exposures, a pure function over the authored documents and the tuples evaluate() already holds: no I/O, no new analysis, no change to any existing field, refusal or advisory. This row's behaviour is untouched, so it holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_exposure_readiness.py tests/unit/test_evidence.py tests/unit/test_cli.py tests/unit/test_advisories.py tests/unit/test_package.py tests/property/test_compile_properties.py -q` 441 passed, 6 skipped
+  action: decided
+- n: 2
+  decision: 4
+  grade: LOCKED
   class: drift
   at: "2026-12-12T22:27:28Z"
   attempt: 1
@@ -21,7 +32,7 @@ entries:
     add a superseding row: the code follows the spec's own section 5.4 (commit c5acc255)
   - "restore the unconditional refusal: removes shipped currency conversion"
   lean: add a superseding row
-- n: 2
+- n: 3
   decision: 6
   grade: LOCKED
   class: drift
@@ -36,11 +47,11 @@ entries:
   options:
   - "add a superseding row; the one-construct half of row 6 held"
   lean: add a superseding row
-- n: 3
+- n: 4
   at: "2026-12-12T22:27:52Z"
   audit: |-
-    6 LOCKED rows: 3 hold, 0 not built, 1 superseded (row 2 by Spec 0080 row 1), 2 contradict (p0#1, p0#2)
-- n: 4
+    6 LOCKED rows: 3 hold, 0 not built, 1 superseded (row 2 by Spec 0080 row 1), 2 contradict (p0#2, p0#3)
+- n: 5
   decision: 18
   grade: LOCKED
   kind: resolved
@@ -50,7 +61,7 @@ entries:
     The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
   evidence: "`uv run pytest tests/golden -q` 89 passed"
   action: decided
-- n: 5
+- n: 6
   decision: 19
   grade: LOCKED
   kind: resolved

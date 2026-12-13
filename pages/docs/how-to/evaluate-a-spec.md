@@ -108,6 +108,45 @@ path to anything missing.
 which recipes the catalog offers for the job. See
 [Close an open decision](close-an-open-decision.md).
 
+## Which consumers can be built
+
+`exposures` says, for each declared consumer, whether the compiler would build everything
+it reads, and what blocks it if not. `ready` never means the data has arrived. It answers
+the question an owner asks while a source is onboarded. One entry per exposure in the
+`exposures:` document, sorted by name:
+
+```python
+ExposureReadiness(
+    name='margin_app',
+    state=Readiness.BLOCKED,
+    unreachable=('margin',),
+    decisions=('cogs',),
+    undecided=(),
+    refused_at=(),
+)
+```
+
+What an exposure reads is its metrics plus the measures of every mart it names, because a
+mart is built only if its measures are reachable. Imported metrics and marts add nothing:
+this project neither builds nor refuses them.
+
+| `state` | When |
+|---|---|
+| `ready` | Analysis reached `COMPLETE` and nothing it reads is blocked. |
+| `blocked` | A metric it reads is unreachable, or a refusal is about it, a mart it names, or a metric it reads. Reported at any stage. |
+| `undetermined` | Analysis stopped before `COMPLETE` and the stages that ran found nothing against it. |
+
+`ready` needs `COMPLETE`, so a partial analysis never reads as ready, and you read
+`state` rather than testing the tuples for emptiness. The tuples are keys into the same
+value, never copies: each `decisions` entry is an `OpenDecision.canonical` in `unresolved`,
+each `refused_at` entry is a `source_path` in `refusals`, and each `unreachable` entry is a
+name in `unreachable`. `undecided` lists missing leaves no single edit closes, today a leaf
+on an entity several mappings build. `exposures == ()` means the project declares no
+exposure, at every stage.
+
+A blocked exposure is not a refusal: `bloomery resolve` and `bloomery check` still exit `0`
+on a `COMPLETE` project. To gate on it, see [Use the CLI](use-the-cli.md#gate-on-exposure-readiness).
+
 ## What it does not do
 
 **No data-dependent evidence, ever.** Coercion failure rates, null deltas, sample rows and

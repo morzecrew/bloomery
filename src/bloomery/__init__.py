@@ -13,7 +13,9 @@ JSON Schema export (``spec_json_schema`` / ``all_spec_schemas`` with
 (``evaluate`` with ``SpecEvidence`` / ``MartSummary`` / ``Stage`` — S-0039;
 ``Materialization`` comes with it, reached through ``MartSummary``), the
 unresolved-work report a chooser iterates on (``OpenDecision`` / ``Gap`` /
-``RecipeOption``, reached through ``SpecEvidence`` — S-0047), the
+``RecipeOption``, reached through ``SpecEvidence`` — S-0047), which
+declared exposures can be built (``ExposureReadiness`` / ``Readiness`` —
+S-0099), the
 extension points (``register_transform``, ``register_emitter``), and the
 total error hierarchy rooted at ``BloomeryError`` (import leaves from
 :mod:`bloomery.errors`) — whose structured fix suggestions carry the two
@@ -43,9 +45,11 @@ from bloomery.evidence import (
     Advisory,
     AdvisoryCode,
     CheckedSurfaces,
+    ExposureReadiness,
     Gap,
     MartSummary,
     OpenDecision,
+    Readiness,
     RecipeOption,
     SpecEvidence,
     evaluate,
@@ -191,6 +195,7 @@ __all__ = [
     "EmittedArtifact",
     "EvidenceGrade",
     "Explanation",
+    "ExposureReadiness",
     "Facet",
     "FacetDelta",
     "FieldProvenance",
@@ -225,6 +230,7 @@ __all__ = [
     "Proof",
     "Provenance",
     "QueryPlan",
+    "Readiness",
     "RecipeOption",
     "ReplayScope",
     "Resolution",

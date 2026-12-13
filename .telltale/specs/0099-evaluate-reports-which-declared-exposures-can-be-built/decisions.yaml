@@ -1,0 +1,84 @@
+# telltale: the graded decision rows of spec 0099. Written only by the telltale command
+# (telltale row add|grade|amend|decline, from the Claude Code plugin github.com/morzecrew/telltale);
+# never edit this file by hand. LOCKED: code that contradicts the row halts the builder, who
+# asks the owner. ASSUMED: depart if building proves it wrong, and log it. OPEN: decide, and log it.
+spec: 99
+decisions:
+- id: 1
+  grade: ASSUMED
+  text: |-
+    SpecEvidence gains `exposures: tuple[ExposureReadiness, ...] = ()`, appended after `advisories` (never inserted: every field has a default, so an insertion rebinds positional callers, S-0035/D-1). Sorted by `name`; one entry per declared exposure at every stage, including after a refusal before resolution; `()` exactly when the project declares no exposure, whether it has no `exposures:` document or an empty one.
+  paths:
+  - src/bloomery/evidence.py
+  history:
+  - at: "2026-12-12T23:18:24Z"
+    field: text
+    was: |-
+      SpecEvidence gains `exposures: tuple[ExposureReadiness, ...] = ()`, appended after `advisories` (never inserted: every field has a default, so an insertion rebinds positional callers, S-0035/D-1). Sorted by `name`; one entry per declared exposure at every stage, including after a refusal before resolution; `()` exactly when the project has no `exposures:` document.
+    why: "exposures: {} loads, so () cannot mean the document is absent"
+    from: p1#5
+- id: 2
+  grade: ASSUMED
+  text: |-
+    `ExposureReadiness` is a frozen, slotted dataclass in `bloomery.evidence` with fields, in order: `name: str`, `state: Readiness`, `unreachable: tuple[str, ...] = ()`, `decisions: tuple[str, ...] = ()`, `undecided: tuple[str, ...] = ()`, `refused_at: tuple[str, ...] = ()`. No `kind` field: under the signature-closure rule it would export `ExposureKind` from `bloomery`, and readiness does not need it. Every tuple is sorted; `refused_at` is also deduplicated.
+  paths:
+  - src/bloomery/evidence.py
+- id: 3
+  grade: ASSUMED
+  text: |-
+    `Readiness` is a `StrEnum` in `bloomery.evidence` with members `READY = "ready"`, `BLOCKED = "blocked"`, `UNDETERMINED = "undetermined"`. `Readiness` and `ExposureReadiness` are added to `bloomery.evidence.__all__` and `bloomery.__all__`.
+  paths:
+  - src/bloomery/evidence.py
+  - src/bloomery/__init__.py
+- id: 4
+  grade: LOCKED
+  text: |-
+    An exposure's `state` is `BLOCKED` when `unreachable` or `refused_at` is non-empty; otherwise `READY` when `stage_reached is Stage.COMPLETE`; otherwise `UNDETERMINED`. `READY` is never reported before `COMPLETE`, so a partial analysis cannot read as ready; a CI gate relies on this.
+  paths:
+  - src/bloomery/evidence.py
+- id: 5
+  grade: ASSUMED
+  text: |-
+    The metrics an exposure reads are its `depends_on.metrics` plus the authored `measures` of each local mart in its `depends_on.marts` (`project.marts.marts[m].measures`). Imported names and names the project does not declare add nothing. `requires_metrics` is not walked: `UnreachableMetric` is already transitive.
+  paths:
+  - src/bloomery/evidence.py
+- id: 6
+  grade: ASSUMED
+  text: |-
+    `unreachable` is the metrics the exposure reads that `SpecEvidence.unreachable` names. `decisions` is the `canonical` of every `SpecEvidence.unresolved` entry whose `blocks` shares a metric with `unreachable`: a key into `unresolved`, never an embedded copy or an index. `undecided` is the union of `missing` over the `unreachable` metrics, minus `decisions`.
+  paths:
+  - src/bloomery/evidence.py
+- id: 7
+  grade: ASSUMED
+  text: |-
+    `refused_at` is the `source_path` of every refusal in `SpecEvidence.refusals` that equals, or starts with followed by `.`, one of: `exposures: exposures.<name>`; `marts: marts.<m>` for each local `m` in `depends_on.marts`; `metrics: metrics.<x>` for each declared metric the exposure reads. These are the literals the guardrails write for a member. A refusal at a bare document key (`metrics: metrics`) names no member and is attributed to no exposure, so its readers read `undetermined` until it is fixed. Tests pin the exposure, mart-measure, metric and `requires_evidence` families.
+  paths:
+  - src/bloomery/evidence.py
+  history:
+  - at: "2026-12-12T23:18:24Z"
+    field: text
+    was: |-
+      `refused_at` is the `source_path` of every refusal in `SpecEvidence.refusals` that equals, or starts with followed by `.`, one of: `exposures: exposures.<name>`; `marts: marts.<m>` for each `m` in `depends_on.marts`; `metrics: metrics.<x>` for each metric the exposure reads. These are the literals the guardrails write; one test per refusal family pins them.
+    why: |-
+      The reserved quality-mart name clash is refused at the bare metrics: metrics key, which names no metric
+    from: p1#4
+- id: 8
+  grade: ASSUMED
+  text: |-
+    Readiness is computed by one pure function in `src/bloomery/evidence.py`, called wherever a `SpecEvidence` is built (`_from_ir` and both narrower branches of `_partial`), reading the authored `project.exposures` and `project.marts`, never the draft IR. It changes no IR field, fingerprint, `bloomery_ir_version`, emitted artifact, guardrail or `OpenDecision`.
+  paths:
+  - src/bloomery/evidence.py
+- id: 9
+  grade: ASSUMED
+  text: |-
+    A blocked exposure is neither a refusal nor an advisory, and the exit codes of `bloomery resolve` and `bloomery check` stay a function of the stage alone: a `COMPLETE` project with a blocked exposure exits 0 from both. No `--require-ready` flag; the documented gate is `bloomery resolve specs/ --format json | jq -e '[.exposures[] | select(.state != "ready")] == []'`.
+- id: 10
+  grade: ASSUMED
+  text: |-
+    `bloomery resolve` prints an `Exposures (N)` section after `Refusals`, only when `exposures` is non-empty. Each row is the name, the state, then `unreachable: <metrics>`, `decisions: <canonicals>`, `no single edit: <undecided>` and `refused at: <paths>`, each only when non-empty. `bloomery check`'s table prints nothing new; both commands' `--format json` carry `exposures`.
+  paths:
+  - src/bloomery/cli/render.py
+- id: 11
+  grade: ASSUMED
+  text: |-
+    A refusal on a metric the exposure reaches only through `requires_metrics` is not attributed to the exposure; such an exposure reads `UNDETERMINED`, never `READY`.

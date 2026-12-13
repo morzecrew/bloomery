@@ -148,7 +148,7 @@ The `blm1:`-prefixed SHA-256 content hash of a project IR — the value stamped 
 every emitted artifact's header. Stable within a bloomery version, deliberately not
 across versions.
 
-### `evaluate(project, *, catalog=None, steps=EMPTY_REGISTRY) -> SpecEvidence`
+### `evaluate(project, *, catalog=None, steps=EMPTY_REGISTRY, upstream={}) -> SpecEvidence`
 
 Everything knowable about a spec without touching data, as one frozen value: what is
 reachable, what is not and which leaf is missing, what was refused and where, and the
@@ -162,10 +162,21 @@ return value, and whatever analysis completed before them comes back alongside.
 ### `SpecEvidence`
 
 `stage_reached`, `reachable`, `unreachable`, `refusals`, `marts`, `entities`,
-`unresolved`, `provenance`, `fingerprint`. **Read `stage_reached` first**: every tuple is
-empty both when there was nothing to find and when the stage that finds it never ran, and
-those mean opposite things. `fingerprint` is `None` unless `stage_reached is
-Stage.COMPLETE`.
+`fingerprint`, `unresolved`, `provenance`, `checked`, `advisories`, `exposures`. **Read
+`stage_reached` first**: every tuple is empty both when there was nothing to find and
+when the stage that finds it never ran, and those mean opposite things. `fingerprint` is
+`None` unless `stage_reached is Stage.COMPLETE`, and `checked` is `None` where no IR was
+built. `exposures` is the exception: `()` means only that the project declares no
+exposure.
+
+### `ExposureReadiness`
+
+`name`, `state`, `unreachable`, `decisions`, `undecided`, `refused_at` — one declared
+exposure and what keeps it from being built. `state` is a `Readiness`: `READY` only at
+`Stage.COMPLETE`, `BLOCKED` at any stage where something is found against it,
+`UNDETERMINED` otherwise. The tuples are keys into the same `SpecEvidence`: metric names in
+`unreachable`, `OpenDecision.canonical` values in `unresolved`, `source_path` values in
+`refusals`. See [Evaluate a spec](../how-to/evaluate-a-spec.md#which-consumers-can-be-built).
 
 ### `OpenDecision`
 
@@ -511,7 +522,7 @@ a deep import:
 | --- | --- |
 | Specs and IR | `Project`, `Catalog`, `ProjectIR`, `UnreachableMetric` |
 | Compilation | `EmittedArtifact`, `ArtifactKind`, `TargetEmitter`, `NamingPolicy`, `DefaultNaming` |
-| Analysis | `Resolution`, `FieldProvenance`, `Provenance`, `Node`, `NodeKind`, `Graph`, `Edge`, `Lineage`, `Direction`, `OpenDecision`, `Gap`, `RecipeOption` |
+| Analysis | `Resolution`, `FieldProvenance`, `Provenance`, `Node`, `NodeKind`, `Graph`, `Edge`, `Lineage`, `Direction`, `OpenDecision`, `Gap`, `RecipeOption`, `ExposureReadiness`, `Readiness` |
 | Planner | `Clause`, `Scalar`, `Explanation`, `MeasureExplanation`, `ColumnRole`, `OrderDirection` |
 | Steps | `StepRegistry`, `StepManifest`, `EMPTY_REGISTRY` |
 | Transforms and types | `TransformSpec`, `ArgKind`, `Builder`, `OutputType`, `LogicalType` |

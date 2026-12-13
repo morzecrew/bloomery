@@ -160,7 +160,8 @@ def test_advisories_is_the_last_field() -> None:
     """
     names = [field.name for field in dataclasses.fields(SpecEvidence)]
 
-    assert names[-1] == "advisories"
+    # `exposures` (S-0099/D-1) was appended after it, by the same rule.
+    assert names[-2:] == ["advisories", "exposures"]
 
 
 def test_positional_construction_still_binds_what_it_did() -> None:
@@ -196,6 +197,7 @@ def test_positional_construction_still_binds_what_it_did() -> None:
         (),
         (),
         checked,
+        (),
     )
 
     assert evidence.stage_reached is Stage.COMPLETE
@@ -206,18 +208,19 @@ def test_positional_construction_still_binds_what_it_did() -> None:
     assert evidence.provenance == ()
     assert evidence.checked is checked
     assert evidence.advisories == ()
+    assert evidence.exposures == ()
 
 
 def test_the_positional_call_above_covers_every_pre_existing_field() -> None:
     """The control that keeps the test above honest as the type grows.
 
-    It passes one argument per field that existed before `advisories`, and the
-    claim only holds while that is true — a field appended tomorrow leaves the
+    It passes one argument per field that existed before `exposures`, the
+    newest, and the claim only holds while that is true — a field appended tomorrow leaves the
     call one short and the insertion sabotage alive again, silently.
     """
     names = [field.name for field in dataclasses.fields(SpecEvidence)]
 
-    assert len(names) - 1 == 10
+    assert len(names) - 1 == 11
 
 
 def test_advisories_defaults_to_empty() -> None:

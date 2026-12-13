@@ -115,7 +115,7 @@ decisions:
       The replay macro wraps its three statements in an explicit `BEGIN`/`COMMIT`. `run_query` opens no transaction, and a failure between the entity `MERGE` and the reject stamps leaves a row both admitted and unresolved — double-counted in the quality mart and re-admitted on the next replay. SQLMesh's replay file states the same requirement in prose to a human; the macro has to state it to the engine.
     why: |-
       Databricks declares no begin_transaction spelling, so its replay macro opens no transaction and says so in its header
-    from: p0#1
+    from: p0#2
 - id: 15
   grade: ASSUMED
   text: |-

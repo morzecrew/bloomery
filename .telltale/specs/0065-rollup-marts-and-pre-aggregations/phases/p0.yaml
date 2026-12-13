@@ -60,9 +60,20 @@ entries:
     `git diff --name-only origin/main -- 'src/bloomery/emit/cube/__init__.py' 'src/bloomery/marts/**' | grep -vc AGENTS.md` 0
   action: decided
 - n: 6
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:11:26Z"
+  attempt: 1
+  claim: |-
+    Spec 0099 phase 1 adds one section to render_evidence, Exposures (N), printed last and only when non-empty, from already-sorted tuples. No existing section, its order or its wording changed, so the row holds.
+  evidence: |-
+    `uv run pytest tests/unit/test_exposure_readiness.py tests/unit/test_evidence.py tests/unit/test_cli.py tests/unit/test_advisories.py tests/unit/test_package.py tests/property/test_compile_properties.py -q` 441 passed, 6 skipped
+  action: decided
+- n: 7
   at: "2026-12-12T22:27:54Z"
   audit: "7 LOCKED rows: 7 hold, 0 not built, 0 superseded, 0 contradict"
-- n: 7
+- n: 8
   decision: 5
   grade: LOCKED
   kind: resolved
