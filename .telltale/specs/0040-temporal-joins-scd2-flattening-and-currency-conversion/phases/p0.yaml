@@ -146,3 +146,35 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
   action: decided
+- n: 14
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, errors.py: only the NonAdditiveWithoutComponents docstring changed; test_stage.py: one test added: #455's metric refused before any target compiles. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/errors.py tests/unit/test_guardrails/test_stage.py` -> errors.py, test_stage.py
+  action: decided
+- n: 15
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, errors.py: only the NonAdditiveWithoutComponents docstring changed; test_stage.py: one test added: #455's metric refused before any target compiles. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/errors.py tests/unit/test_guardrails/test_stage.py` -> errors.py, test_stage.py
+  action: decided
+- n: 16
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, errors.py: only the NonAdditiveWithoutComponents docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/errors.py` -> errors.py"
+  action: decided

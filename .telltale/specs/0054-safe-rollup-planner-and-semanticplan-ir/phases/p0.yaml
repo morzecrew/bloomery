@@ -157,3 +157,36 @@ entries:
   evidence: |-
     `uv run pytest tests/unit tests/golden tests/execution tests/property -q -n 4` 6942 passed, 22 skipped (parity_baseline.tsv unchanged); `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 28 passed
   action: decided
+- n: 16
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, metricflow_planner.py: only one docstring changed, naming COMPUTED's members; semantic_plan.py: only one docstring changed, naming the refusing class correctly. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/metricflow_planner.py src/bloomery/planner/semantic_plan.py` -> metricflow_planner.py, semantic_plan.py
+  action: decided
+- n: 17
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, semantic_plan.py: only one docstring changed, naming the refusing class correctly. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/semantic_plan.py` -> semantic_plan.py
+  action: decided
+- n: 18
+  decision: 11
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, metricflow_planner.py: only one docstring changed, naming COMPUTED's members; semantic_plan.py: only one docstring changed, naming the refusing class correctly. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/metricflow_planner.py src/bloomery/planner/semantic_plan.py` -> metricflow_planner.py, semantic_plan.py
+  action: decided

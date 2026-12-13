@@ -653,8 +653,8 @@ def _measures_are_embedded(
 
     Both conditions are reachable only where an earlier stage would already
     have refused: a measure no mart carries is `UnreachableAtGrain` from the
-    coverage precheck, and a non-additive metric with no decomposition is an
-    `AdditivityViolation` from the guardrail stage. They are checked anyway,
+    coverage precheck, and a non-additive metric with no decomposition is
+    `NonAdditiveWithoutComponents` from the guardrail stage. They are checked anyway,
     because a plan resting on a false R008 is worse than a plan withheld.
     """
 

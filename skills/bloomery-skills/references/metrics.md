@@ -70,7 +70,7 @@ it.
 | `additive` | sums over every dimension | `agg`, `expr` |
 | `semi_additive` | sums over every dimension but one (a balance over time) | `semi_additive: {over, rule}` |
 | `ratio` | a quotient kept as its operands | `ratio: {numerator, denominator}` |
-| `non_additive` | never summable, not a fixed ratio | `derived:`, or `expr` over additive dependencies |
+| `non_additive` | never summable, not a fixed ratio | `derived:` over other metrics |
 | `distinct_count` | distinct identities, never rolled up | `agg: count_distinct` and `expr` naming the identity |
 
 - A `ratio` or `non_additive` metric is never stored as a number; it is recomputed from its

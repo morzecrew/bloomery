@@ -934,7 +934,7 @@ class SemiAdditivePolicy:
 
 @dataclass(frozen=True, slots=True)
 class Ratio:
-    """Additive decomposition of a non-additive metric (S-0028/D-5)."""
+    """Additive decomposition of a ratio metric (S-0028/D-5, S-0053/D-2)."""
 
     numerator: str
     denominator: str

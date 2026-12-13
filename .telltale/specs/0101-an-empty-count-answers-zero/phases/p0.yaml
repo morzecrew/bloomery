@@ -1,0 +1,17 @@
+# telltale: the audit log of spec 0101: rows the code contradicted when audited outside any phase
+# (telltale audit). Written only by the telltale command (telltale log add|note, telltale audit, from the
+# Claude Code plugin github.com/morzecrew/telltale); never edit this file by hand.
+spec: 101
+phase: 0
+entries:
+- n: 1
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:29Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, metricflow_planner.py: only one docstring changed, naming COMPUTED's members. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/metricflow_planner.py` -> metricflow_planner.py
+  action: decided

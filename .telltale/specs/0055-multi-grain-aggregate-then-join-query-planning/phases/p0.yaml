@@ -137,3 +137,47 @@ entries:
   at: "2026-12-13T03:09:52Z"
   note: |-
     Spec 0101 (#446) refines D-13 for counts: a count or distinct count from a branch with no row for a group now surfaces as 0 rather than NULL, through COALESCE(..., 0) on the composed outer SELECT. The group still surfaces, and D-18's key domain and left joins are unchanged (Spec 0101 p1#4).
+- n: 15
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, semantic_plan.py: only one docstring changed, naming the refusing class correctly. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/semantic_plan.py` -> semantic_plan.py
+  action: decided
+- n: 16
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, semantic_plan.py: only one docstring changed, naming the refusing class correctly. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/semantic_plan.py` -> semantic_plan.py
+  action: decided
+- n: 17
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, metricflow_planner.py: only one docstring changed, naming COMPUTED's members; semantic_plan.py: only one docstring changed, naming the refusing class correctly. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/metricflow_planner.py src/bloomery/planner/semantic_plan.py` -> metricflow_planner.py, semantic_plan.py
+  action: decided
+- n: 18
+  decision: 11
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, metricflow_planner.py: only one docstring changed, naming COMPUTED's members. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/metricflow_planner.py` -> metricflow_planner.py
+  action: decided

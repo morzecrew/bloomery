@@ -44,14 +44,15 @@ Deterministic choices pinned here (each golden/unit-tested):
   skipped by the stored-measure pass and picked up by the calculated one. A
   named ratio whose components are *not* on the mart is simply absent, which
   is what the MetricFlow emitter does with the same spec.
-- A non-additive metric backed by an **additive decomposition rather than a
-  ratio** is refused with :class:`~bloomery.errors.UnsupportedByTarget`. The
-  additivity guardrail accepts either form (S-0023/additivity), and only the ratio
-  has a Cube shape: ``{num} / NULLIF({den}, 0)``. Refusing is not a
-  formality — without it such a metric is dropped from the stored pass and
-  skipped by the calculated one, so it vanishes from the artifact, and a ratio
-  naming it as a component emits ``{member}`` templating against a measure the
-  cube does not define (S-0025/D-3: fail loud, never approximate).
+- A ``non_additive`` metric on a mart's ``measures:`` is refused with
+  :class:`~bloomery.errors.UnsupportedByTarget`: only the ratio has a Cube
+  shape, ``{num} / NULLIF({den}, 0)``. From a spec this is defense in depth.
+  The guardrail admits a ``non_additive`` metric only with a ``derived:`` block
+  (S-0053/D-14), and every ``derived:`` metric is refused project-wide before
+  any cube is built. It guards an IR assembled some other way, where skipping
+  the metric would drop it from the artifact silently, and a ratio naming it as
+  a component would emit ``{member}`` templating against a measure the cube
+  does not define (S-0025/D-3: fail loud, never approximate).
 - Cube has no SCD/incremental concepts — their absence here is *irrelevance
   rather than error*: Cube consumes tables SQLMesh maintains (S-0025/cube-emitter-semantic).
 - **Nothing about how a relation is built is Cube's to refuse** (S-0034/D-52).
@@ -397,22 +398,23 @@ def _measures(mart: MartIR, ir: ProjectIR, owners: dict[str, MartIR]) -> list[ob
     #
     # Only the *ratio* form has a calculated shape, so the skip has to be exactly
     # as wide as the pass that picks it back up — `COMPUTED` minus `RATIO`, which
-    # is `NON_ADDITIVE`, is what this loop refuses. Such a metric carries a
-    # derived: block or an additive decomposition, both of which the additivity
-    # guardrail accepts (S-0023/additivity), and it is refused here rather than
-    # skipped: skipping it drops it from the artifact silently, and a ratio
-    # naming it as a component then templates `{member}` against a measure the
-    # cube does not define.
+    # is `NON_ADDITIVE`, is what this loop refuses. From a spec it cannot fire:
+    # such a metric must carry a derived: block (S-0053/D-14), and
+    # `_refuse_time_shaped` refuses every derived: metric before any cube is
+    # built. It stays for an IR assembled some other way, where skipping the
+    # metric drops it from the artifact silently, and a ratio naming it as a
+    # component then templates `{member}` against a measure the cube does not
+    # define.
     for name in owned:
         metric = metrics_by_name[name]
         if metric.additivity is Additivity.NON_ADDITIVE:
             msg = (
-                f"metric {name!r} is non_additive and declares an additive decomposition "
-                "rather than a ratio, which Cube has no calculated-measure shape for — "
-                "only ratio: {numerator, denominator} lowers to "
-                "'{num} / NULLIF({den}, 0)' (S-0025/cube-emitter-semantic). Fix: give the metric a "
-                f"ratio naming its two additive components, or drop {name!r} from this "
-                "mart's measures: and let a target that can decompose it serve the metric"
+                f"metric {name!r} is non_additive, which Cube has no calculated-measure "
+                "shape for — only a ratio lowers, to '{num} / NULLIF({den}, 0)' "
+                "(S-0025/cube-emitter-semantic). Fix: if it is a quotient, declare "
+                "additivity: ratio with ratio: {numerator, denominator} naming its two "
+                f"additive components; otherwise drop {name!r} from this mart's measures: "
+                "and let a target that can decompose it serve the metric"
             )
             raise UnsupportedByTarget(msg)
 

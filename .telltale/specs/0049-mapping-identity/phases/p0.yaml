@@ -73,3 +73,25 @@ entries:
   evidence: |-
     `git diff -U0 origin/main -- src/bloomery/spec/common.py | grep '^@@'` -> hunks in __all__, after _refuse_too_deep (reads_back, _refuse_unreadable), in _within_sql_depth and _parses_as_sql, and the DepthCappedSql comment
   action: decided
+- n: 8
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, common.py: only the RatioSpec docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/spec/common.py` -> common.py
+  action: decided
+- n: 9
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, common.py: only the RatioSpec docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/spec/common.py` -> common.py
+  action: decided

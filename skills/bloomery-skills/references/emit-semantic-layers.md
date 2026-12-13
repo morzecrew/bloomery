@@ -124,8 +124,8 @@ the rollup's gold table that SQLMesh or dbt builds. A rollup's measures are limi
 
 On MetricFlow only: a semi-additive rule other than `last` or `first`.
 
-On Cube only: a non-additive metric whose decomposition is not a ratio, any `derived:`
-or `cumulative:` metric (keep those for MetricFlow), `grants:`, a vector column as a
+On Cube only: a `non_additive` metric (its `derived:` block has no Cube shape), any
+`derived:` or `cumulative:` metric (keep those for MetricFlow), `grants:`, a vector column as a
 dimension, and a rollup that stores no measure.
 
 On both, as an `EmitError`: a mart measure whose metric was not imported alongside an

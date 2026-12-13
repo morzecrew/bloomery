@@ -117,3 +117,68 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
   action: decided
+- n: 12
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, common.py: only the RatioSpec docstring changed; metrics.py: only the module docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/spec/common.py src/bloomery/spec/metrics.py` -> common.py, metrics.py
+  action: decided
+- n: 13
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, additivity.py: the non_additive check now requires a derived: block and _has_decomposition is gone (row 14); no other rule in the file changed; common.py: only the RatioSpec docstring changed; metrics.py: only the module docstring changed.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/guardrails/additivity.py src/bloomery/spec/common.py src/bloomery/spec/metrics.py` -> additivity.py, common.py, metrics.py
+  action: decided
+- n: 14
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/ir/nodes.py` -> nodes.py"
+  action: decided
+- n: 15
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, common.py: only the RatioSpec docstring changed; metrics.py: only the module docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/spec/common.py src/bloomery/spec/metrics.py` -> common.py, metrics.py
+  action: decided
+- n: 16
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, common.py: only the RatioSpec docstring changed; metrics.py: only the module docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/spec/common.py src/bloomery/spec/metrics.py` -> common.py, metrics.py
+  action: decided
+- n: 17
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:43Z"
+  attempt: 1
+  claim: |-
+    Why row 2 holds over guardrails/additivity.py, beside the entry above: the change is metric shape only; nothing reads or validates an embedding.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/additivity.py` -> _check_non_additive requires derived:; _has_decomposition removed
+  action: decided

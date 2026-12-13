@@ -119,6 +119,24 @@ decisions:
     why: |-
       Logged in p1#3, p1#5 and p1#6: derived metrics are left to Spec 0050 row 1, either half of a ratio triggers the check, and a template's keys are refused; the #448 wording is corrected, since no commit on main zeroed a ratio
     from: p1#3
+- id: 14
+  grade: ASSUMED
+  text: |-
+    **A `non_additive` metric is decomposed by its `derived:` block, never by an `expr:`.** A `non_additive` metric with no `derived:` block (and no `ratio:` block, which row 7 refuses under this word) is `NonAdditiveWithoutComponents`, whatever `expr:` and `requires_metrics:` it carries. An `expr` cannot be a decomposition: on a mart it may name only columns that mart carries (Spec 0050 row 16), never the metrics it depends on, so `agg: median` over `expr: amount` passed as "an expression over additive dependencies" while recomputing nothing. Every consumer already agreed: the planner refuses such a metric as one "the guardrail stage should have refused", Cube refuses it, and MetricFlow left it out of the manifest without a word (#455). No emitter refuses the shape itself: from a spec it no longer reaches one, and for an IR assembled some other way the planner already refuses it, so MetricFlow keeps no refusal of its own and Cube's stays as that emitter's own guard.
+
+    Consequence: a project declaring `non_additive` with an `expr` and no `derived:` block, which compiled before, is refused at the guardrail stage. It was never served: MetricFlow dropped it, and Cube and the planner refused it. The fix is a `derived:` block over the metrics it is recomputed from, `additivity: ratio` for a quotient, or dropping the metric where no decomposition exists, as for a median.
+  paths:
+  - src/bloomery/guardrails/additivity.py
+  history:
+  - at: "2026-12-13T16:03:59Z"
+    field: text
+    was: |-
+      **A `non_additive` metric is decomposed by its `derived:` block, never by an `expr:`.** A `non_additive` metric with no `derived:` block (and no `ratio:` block, which row 7 refuses under this word) is `NonAdditiveWithoutComponents`, whatever `expr:` and `requires_metrics:` it carries. An `expr` cannot be a decomposition: on a mart it may name only columns that mart carries (Spec 0050 row 16), never the metrics it depends on, so `agg: median` over `expr: amount` passed as "an expression over additive dependencies" while recomputing nothing. Every consumer already agreed: the planner refuses such a metric as one "the guardrail stage should have refused", Cube refuses it, and MetricFlow left it out of the manifest without a word (#455).
+
+      Consequence: a project declaring `non_additive` with an `expr` and no `derived:` block, which compiled before, is refused at the guardrail stage. It was never served: MetricFlow dropped it, and Cube and the planner refused it. The fix is a `derived:` block over the metrics it is recomputed from, `additivity: ratio` for a quotient, or dropping the metric where no decomposition exists, as for a median.
+    why: |-
+      Logged in p2#3 and p2#4: no emitter refuses the shape itself; MetricFlow relies on the guardrail and the planner, and Cube's refusal stays as its own guard
+    from: p2#4
 declined:
 - from: p1#5
   at: "2026-12-13T13:26:28Z"

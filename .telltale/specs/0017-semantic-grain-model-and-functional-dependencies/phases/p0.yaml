@@ -49,3 +49,13 @@ entries:
     Holds under S-0100 phase 1 (valid_at): the change to __init__.py adds the instant path beside the existing one and changes nothing this row governs
   evidence: "`just test` 6849 passed, 22 skipped"
   action: decided
+- n: 6
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/ir/nodes.py` -> nodes.py"
+  action: decided

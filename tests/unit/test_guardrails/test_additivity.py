@@ -26,9 +26,11 @@ from bloomery.ir import (
     MartDimensionIR,
     MartIR,
     ColumnIR,
+    DerivedIR,
     DimensionRef,
     EntityIR,
     Materialization,
+    MetricInputIR,
     MetricIR,
     ProjectIR,
     Ratio,
@@ -53,6 +55,7 @@ def _metric(
     semi_additive: SemiAdditivePolicy | None = None,
     depends_on: tuple[str, ...] = (),
     agg: str | None = "sum",
+    derived: DerivedIR | None = None,
 ) -> MetricIR:
     return MetricIR(
         name=name,
@@ -63,7 +66,16 @@ def _metric(
         ratio=ratio,
         semi_additive=semi_additive,
         depends_on=depends_on,
+        derived=derived,
     )
+
+
+#: The decomposition a `non_additive` metric carries (S-0053/D-14): a derived
+#: expression over the metrics it is recomputed from.
+WIN_RATE = DerivedIR(
+    expr=SqlExpr("w / a"),
+    inputs=(MetricInputIR(alias="a", metric="attempts"), MetricInputIR(alias="w", metric="wins")),
+)
 
 
 def _entity(*column_names: str) -> EntityIR:
@@ -119,14 +131,46 @@ def test_a_ratio_with_its_operands_passes() -> None:
     assert check_additivity(ProjectIR(metrics=(metric,))) == []
 
 
-def test_non_additive_with_an_additive_decomposition_passes() -> None:
+def test_non_additive_with_a_derived_decomposition_passes() -> None:
     metric = _metric(
         "rate",
         additivity=Additivity.NON_ADDITIVE,
-        expr="wins / attempts",
+        agg=None,
+        derived=WIN_RATE,
         depends_on=("attempts", "wins"),
     )
     assert check_additivity(ProjectIR(metrics=(metric,))) == []
+
+
+@pytest.mark.parametrize(
+    "expr",
+    [
+        # #455: a median of a column, admitted as "an expression over additive
+        # dependencies" because it declared one, then dropped by MetricFlow.
+        "amount",
+        # Names its dependencies, which only an unserved metric can (S-0050/D-16),
+        # and no target emits or plans: still not a decomposition.
+        "wins / attempts",
+    ],
+)
+def test_an_expr_is_not_a_decomposition(expr: str) -> None:
+    """S-0053/D-14: only `derived:` decomposes a non_additive metric. An `expr`
+    with dependencies passed this guard, and every consumer then refused or
+    silently dropped the metric."""
+    metric = _metric(
+        "median_order_value",
+        additivity=Additivity.NON_ADDITIVE,
+        agg="median",
+        expr=expr,
+        depends_on=("attempts", "wins"),
+    )
+
+    (violation,) = check_additivity(ProjectIR(metrics=(metric,)))
+
+    assert isinstance(violation, NonAdditiveWithoutComponents)
+    assert "declares no derived: block" in str(violation)
+    assert "Its expr: is not one" in str(violation)
+    assert "Fix: a derived: expression" in str(violation)
 
 
 @pytest.mark.parametrize(
@@ -137,7 +181,7 @@ def test_non_additive_with_an_additive_decomposition_passes() -> None:
         # is shared by both arms of the dispatch, and a test that only ever reaches
         # it through the ratio arm would pass with the non-additive arm's call
         # deleted (logs/T-0023.md, D-146).
-        (Additivity.NON_ADDITIVE, {"expr": "wins / attempts", "depends_on": ("attempts", "wins")}),
+        (Additivity.NON_ADDITIVE, {"derived": WIN_RATE, "depends_on": ("attempts", "wins")}),
     ],
 )
 def test_a_computed_metric_stored_as_an_entity_column_is_refused(
@@ -587,7 +631,7 @@ def test_every_resolvable_member_reaches_an_arm_of_its_own() -> None:
         extra: dict[str, object] = {
             Additivity.ADDITIVE: {"expr": "amount"},
             Additivity.SEMI_ADDITIVE: {"expr": "stock", "semi_additive": POLICY},
-            Additivity.NON_ADDITIVE: {"expr": "wins / attempts", "depends_on": ("attempts",)},
+            Additivity.NON_ADDITIVE: {"derived": WIN_RATE, "depends_on": ("attempts", "wins")},
             Additivity.RATIO: {"ratio": Ratio(numerator="revenue", denominator="orders")},
             Additivity.DISTINCT_COUNT: {"expr": "customer_id", "agg": "count_distinct"},
         }[member]

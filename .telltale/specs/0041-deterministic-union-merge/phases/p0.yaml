@@ -212,3 +212,44 @@ entries:
   evidence: |-
     `git diff -U0 origin/main -- src/bloomery/resolve/steps.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _parse_body
   action: decided
+- n: 21
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/ir/nodes.py` -> nodes.py"
+  action: decided
+- n: 22
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/ir/nodes.py` -> nodes.py"
+  action: decided
+- n: 23
+  decision: 18
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, common.py: only the RatioSpec docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/spec/common.py` -> common.py
+  action: decided
+- n: 24
+  decision: 32
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/ir/nodes.py` -> nodes.py"
+  action: decided

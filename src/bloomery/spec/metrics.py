@@ -3,8 +3,9 @@
 Project-authored metrics mirroring the catalog's ``metric_templates``: a
 metric either references a template by ``template:`` or is fully inline
 (``expr``/``agg``/``grain``). Additivity is typed — ``semi_additive`` carries
-a :class:`~bloomery.spec.common.SemiAdditivePolicy`, ``non_additive`` a
-:class:`~bloomery.spec.common.RatioSpec` or a :class:`DerivedSpec`; their
+a :class:`~bloomery.spec.common.SemiAdditivePolicy`, ``ratio`` a
+:class:`~bloomery.spec.common.RatioSpec` and ``non_additive`` a
+:class:`DerivedSpec`; their
 *presence* is shape-validated here, their necessity is enforced at the
 guardrail stage (``NonAdditiveWithoutComponents``, S-0023).
 

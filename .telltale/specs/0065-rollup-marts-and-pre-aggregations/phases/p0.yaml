@@ -154,3 +154,68 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
   action: decided
+- n: 16
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:28Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py` -> __init__.py
+  action: decided
+- n: 17
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:28Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py` -> __init__.py
+  action: decided
+- n: 18
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:28Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, errors.py: only the NonAdditiveWithoutComponents docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/errors.py` -> errors.py"
+  action: decided
+- n: 19
+  decision: 7
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:28Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py` -> __init__.py
+  action: decided
+- n: 20
+  decision: 8
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:28Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py` -> __init__.py
+  action: decided
+- n: 21
+  decision: 14
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:28Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py` -> __init__.py
+  action: decided
