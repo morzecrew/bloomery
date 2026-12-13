@@ -62,8 +62,9 @@ but it reads a column of each fact row at build time.
   lowers to `valid_to IS NULL`. The classification is `qualify_as_of` / `AsOfState`
   (`src/bloomery/semantic/historical.py:41-104`).
 - `MetricRequest` has `metrics`, `dimensions`, `filters`, `time_grain`, `order_by`, `limit`
-  (`src/bloomery/planner/request.py:350-365`). Nothing under `src/bloomery/planner/` reads
-  `as_of`, `valid_from`, `valid_to` or `SCDKind`.
+  (`src/bloomery/planner/request.py:350-365`). Before phase 1, nothing under
+  `src/bloomery/planner/` read `as_of`, `valid_from`, `valid_to` or `SCDKind`; phase 1's
+  `instant.py` is the one reader.
 - The planner never joins unaggregated rows (S-0028/D-4, S-0055/D-10); `PreservingJoin` is
   kept out of `PlanNode` (`src/bloomery/semantic/plan.py:32-37, 779-785`). Its one join is
   the composed branch join over aggregates (`src/bloomery/planner/compose.py`, S-0055/D-9),

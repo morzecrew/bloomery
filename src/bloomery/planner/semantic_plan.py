@@ -942,44 +942,57 @@ def compose(
 
 
 def _read_at_instant(
-    entity: str, relationship: str, cardinality: str, keys: tuple[str, ...], at: str
+    entity: str,
+    hops: Sequence[tuple[str, str, str, bool]],
+    keys: tuple[str, ...],
+    at: str,
 ) -> Proof:
     """R022: the branch keeps its rows when the versions valid at ``at`` are
     left-joined to it (S-0100/D-9).
 
-    Three things make it true, and the proof names each: the branch is unique
-    at the key because its own aggregate grouped by it (``DERIVED``); the
-    entity holds one version per key at an instant, which is R004 read at
-    ``at`` rather than at a fact's own date (``DECLARED``, like every as-of
-    dependency); and the hop is one the mart could flatten at all, a declared
-    ``many_to_one`` or ``one_to_one``.
+    ``hops`` is every ``(entity, relationship, cardinality, historical)`` the
+    versions relation joins, the root first and each hop reached through it
+    after. The branch is unique at the key because its own aggregate grouped
+    by it (``DERIVED``); the relation stays unique at the root's key because
+    every ``type2`` hop holds one version per key at an instant, which is R004
+    read at ``at`` (``DECLARED``, like every as-of dependency), and every hop
+    is one the mart could flatten at all, a declared ``many_to_one`` or
+    ``one_to_one``. A chained hop is a premise like the root: the lookup joins
+    it, so the proof names it.
     """
 
     return Proof(
         rule="R022",
         conclusion=SemanticJudgement("ReadAtInstant", (("at", at), ("entity", entity))),
         premises=(
-            Proof(
-                rule="R004",
-                conclusion=SemanticJudgement("VersionAt", (("at", at), ("entity", entity))),
-                facts=(
-                    SemanticFact(
-                        source=f"entity:{entity}",
-                        provenance=Provenance.DECLARED,
-                        statement=f"{entity} is scd: type2, one version per key valid at {at}",
+            *(
+                Proof(
+                    rule="R004",
+                    conclusion=SemanticJudgement("VersionAt", (("at", at), ("entity", hop))),
+                    facts=(
+                        SemanticFact(
+                            source=f"entity:{hop}",
+                            provenance=Provenance.DECLARED,
+                            statement=f"{hop} is scd: type2, one version per key valid at {at}",
+                        ),
                     ),
-                ),
+                )
+                for hop, _relationship, _cardinality, historical in hops
+                if historical
             ),
-            Proof(
-                rule=BASIS_RULES[cardinality],
-                conclusion=SemanticJudgement("Relationship", (("name", relationship),)),
-                facts=(
-                    SemanticFact(
-                        source=f"relationship:{relationship}",
-                        provenance=Provenance.DECLARED,
-                        statement=f"{relationship} is {cardinality}",
+            *(
+                Proof(
+                    rule=BASIS_RULES[cardinality],
+                    conclusion=SemanticJudgement("Relationship", (("name", relationship),)),
+                    facts=(
+                        SemanticFact(
+                            source=f"relationship:{relationship}",
+                            provenance=Provenance.DECLARED,
+                            statement=f"{relationship} is {cardinality}",
+                        ),
                     ),
-                ),
+                )
+                for _hop, relationship, cardinality, _historical in hops
             ),
         ),
         facts=(
@@ -1022,7 +1035,9 @@ def instant(
     *,
     mart: MartIR,
     at: str,
-    reads: Sequence[tuple[str, str, str, tuple[str, ...], tuple[str, ...]]],
+    reads: Sequence[
+        tuple[str, tuple[tuple[str, str, str, bool], ...], tuple[str, ...], tuple[str, ...]]
+    ],
     predicates: tuple[str, ...],
     dimensions: tuple[str, ...],
     requested: tuple[str, ...],
@@ -1032,8 +1047,9 @@ def instant(
     root's versions read at the instant, the re-read filters, the rollup to
     the requested dimensions, and the metrics computed above it.
 
-    ``reads`` is one ``(entity, relationship, cardinality, keys, attributes)``
-    per root. ``branch`` ends in its own ``Project``, which this replaces.
+    ``reads`` is one ``(entity, hops, keys, attributes)`` per root, where
+    ``hops`` is every ``(entity, relationship, cardinality, historical)`` the
+    root's versions relation joins, the root's own hop first. ``branch`` ends in its own ``Project``, which this replaces.
     """
 
     aggregated = tuple(node.measures for node in branch.nodes if isinstance(node, Aggregate))[-1]
@@ -1049,9 +1065,9 @@ def instant(
                     at=at,
                     keys=keys,
                     attributes=attributes,
-                    proof=_read_at_instant(entity, relationship, cardinality, keys, at),
+                    proof=_read_at_instant(entity, hops, keys, at),
                 )
-                for entity, relationship, cardinality, keys, attributes in reads
+                for entity, hops, keys, attributes in reads
             ),
             *((Filter(predicates=predicates),) if predicates else ()),
             Aggregate(

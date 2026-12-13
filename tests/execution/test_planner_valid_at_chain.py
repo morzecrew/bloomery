@@ -257,3 +257,33 @@ def test_a_dbt_warehouse_reads_only_a_historical_entity_from_its_snapshot() -> N
 
     assert "FROM silver.customer_snapshot AS customer_" in sql
     assert "LEFT JOIN silver.region AS region_" in sql
+
+
+@pytest.mark.parametrize("versioned", [False, True], ids=["type1-region", "type2-region"])
+def test_the_proof_names_every_hop_the_lookup_joins(versioned: bool) -> None:
+    """The versions relation joins the region hop as well as the customer
+    one, so R022's premises name both relationships, and the region's own
+    version where it is ``type2``: the plan claims the lookup keeps the
+    branch's rows only for joins its proof covers."""
+
+    plan = make_planner(built_by=Target.SQLMESH).plan(
+        _ir(versioned=versioned),
+        MetricRequest(
+            metrics=("revenue",),
+            dimensions=("region_region_name",),
+            valid_at=datetime.date(2024, 6, 1),
+        ),
+        dialect="duckdb",
+    )
+
+    assert plan.semantic is not None
+    (read,) = [node for node in plan.semantic.nodes if type(node).__name__ == "ReadVersions"]
+    assert read.proof is not None
+    premises = {
+        (premise.rule, dict(premise.conclusion.operands).get("name") or dict(premise.conclusion.operands)["entity"])
+        for premise in read.proof.premises
+    }
+    assert ("R004", "customer") in premises
+    assert any(name == "order_of_customer" for _rule, name in premises)
+    assert any(name == "customer_of_region" for _rule, name in premises)
+    assert (("R004", "region") in premises) is versioned

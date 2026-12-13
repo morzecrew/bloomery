@@ -211,3 +211,15 @@ entries:
   at: "2026-12-12T23:56:02Z"
   review: |-
     Independent review of the phase diff found four defects, all fixed with regression tests: same-name metric and dimension (p1#18), dbt snapshot on a type1 chained hop (p1#17), a date bucket through a type2 hop filtered or restricted without refusal, and the refusal order against section 5.4 (p1#16). Its note that AsOfState.INSTANT was never produced is answered too: instant.reading classifies hops through qualify_as_of(instant=True). Chained type1 and type2 hops, NULL keys, binds under three paramstyles and rollups were checked correct; the chained cases now have execution tests. Trino timestamp precision for the inline instant is phase 2.
+- n: 20
+  decision: 9
+  grade: ASSUMED
+  class: discovery
+  kind: departed
+  at: "2026-12-13T00:14:12Z"
+  attempt: 1
+  claim: |-
+    Row 9's R022 names one relationship, but a root's versions relation also joins every hop reached through it, and stays unique at the root's key only if each of those is many_to_one or one_to_one and each type2 one is read at the instant. The proof now carries one relationship premise per hop and one R004 premise per type2 hop
+  evidence: |-
+    `uv run pytest tests/execution/test_planner_valid_at_chain.py -q -k proof_names` 2 passed; with root-only premises, 2 failed
+  action: departed

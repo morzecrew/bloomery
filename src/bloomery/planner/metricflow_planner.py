@@ -686,15 +686,22 @@ class MetricFlowPlanner:
             reads=tuple(
                 (
                     root.joins[0].entity,
-                    root.joins[0].relationship,
-                    guaranteed(
+                    tuple(
                         (
-                            relationships[name].cardinality.value
-                            for name in (root.joins[0].relationship,)
-                            if name in relationships
-                        ),
-                        expected=f"relationship {root.joins[0].relationship!r} of the mart's join",
-                        by="the mart flattener, which resolved the join through it",
+                            join.entity,
+                            join.relationship,
+                            guaranteed(
+                                (
+                                    relationships[name].cardinality.value
+                                    for name in (join.relationship,)
+                                    if name in relationships
+                                ),
+                                expected=f"relationship {join.relationship!r} of the mart's join",
+                                by="the mart flattener, which resolved the join through it",
+                            ),
+                            historical,
+                        )
+                        for join, historical in zip(root.joins, root.historical, strict=True)
                     ),
                     tuple(column for column, _entity_column in root.keys),
                     tuple(name for name in dict.fromkeys(named) if read.columns[name][0] == index),
