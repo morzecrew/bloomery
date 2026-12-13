@@ -1,13 +1,13 @@
 # 013 — A tier read at each order's date, asked at one instant
 
-- **Origin:** `industry-pattern`. A quarterly review lists the gold accounts as they stand
-  on the first day of the quarter, and asks what those accounts spent this year.
+- **Origin:** `industry-pattern`. A year-end account review segments customers by the
+  tier they held at the mid-year cut-off, and asks what each segment spent over the year.
 - **Tier:** execution (DuckDB). The PostgreSQL and Trino differential for the same lookup is
   `tests/engines/test_planner_valid_at_engines.py`.
 
 ## The business question
 
-> How much have the customers who were gold on 2025-07-01 spent this year?
+> How much did the customers who were gold on 2025-07-01 spend in 2025?
 
 ## Declared semantic facts
 

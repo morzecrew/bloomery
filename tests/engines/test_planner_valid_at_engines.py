@@ -70,8 +70,11 @@ def _mart(dialect: str) -> str:
 
 def _answer(rows: list[tuple[object, ...]]) -> dict[object, Decimal]:
     """Rows keyed by their group, the value compared as a number: engines
-    return the sum's scale differently, which is not this module's claim."""
-    return {row[0] if len(row) > 1 else None: Decimal(str(row[-1])) for row in rows}
+    return the sum's scale differently, which is not this module's claim.
+    A group twice is a wrong answer the mapping would hide, so it fails here."""
+    keyed = {row[0] if len(row) > 1 else None: Decimal(str(row[-1])) for row in rows}
+    assert len(keyed) == len(rows), f"a group returned more than once: {rows}"
+    return keyed
 
 
 @pytest.fixture(scope="module")
