@@ -207,6 +207,16 @@ entries:
     `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
   action: decided
 - n: 20
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T13:24:58Z"
+  attempt: 1
+  claim: |-
+    CodeQL now also runs on pull requests that touch no Python, forks included. The workflow references no secret and no environment, and its token holds contents: read, actions: read and security-events: write, so no cloud credential becomes reachable from an untrusted pull request and row 5 holds.
+  evidence: "`grep -c -E 'secrets\\.|environment:' .github/workflows/codeql.yml` -> 0"
+  action: decided
+- n: 21
   decision: 4
   grade: LOCKED
   kind: resolved
