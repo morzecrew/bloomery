@@ -1,0 +1,34 @@
+# telltale: the log of phase 1 of spec 0053: each departure, choice and close-out, in order.
+# Written only by the telltale command (telltale log plan|add|note, from the Claude Code plugin
+# github.com/morzecrew/telltale); never edit this file by hand.
+spec: 53
+phase: 1
+entries:
+- n: 1
+  at: "2026-12-13T13:03:33Z"
+  plan: |-
+    Files: src/bloomery/guardrails/metrics.py::_check_shape gains one refusal after the derived: one, for a ratio: block beside agg: or expr: (row 13); tests in tests/unit/test_guardrails/test_metrics.py; pages/docs/concepts/guardrails.md and pages/docs/reference/errors.md name the new case; CHANGELOG.md gains a Changed entry, since a project that compiled is now refused. Not settled by the spec: whether a template-supplied agg: or expr: (a metric using a catalog metric_template while declaring ratio:) is refused too. Lean: yes, because the guard reads the merged MetricIR as the derived: refusal does, and the message names the keys either way.
+- n: 2
+  decision: 13
+  grade: ASSUMED
+  class: discovery
+  at: "2026-12-13T13:08:42Z"
+  attempt: 1
+  claim: |-
+    An existing test relied on the gap: test_a_cumulative_ratio_is_refused_even_carrying_an_aggregation wrote agg: and expr: on a ratio because 'nothing refuses that pairing on its own', to pin that _has_no_measure reads the class. It now gets two refusals, the cumulative one and row 13's, so the test collects both and still pins the cumulative message.
+  evidence: |-
+    `uv run pytest tests/unit/test_guardrails/test_metrics.py -q` -> 1 failed (one_violation found two leaves) before the test change; 66 passed after it
+  action: departed
+- n: 3
+  decision: 13
+  grade: ASSUMED
+  class: spec-gap
+  at: "2026-12-13T13:08:42Z"
+  attempt: 1
+  claim: |-
+    Row 13 is silent on a derived: metric that also carries ratio: and agg:. The derived: arm already names every extra key, so the ratio arm is gated on derived being absent and the mistake is reported once, as _check_shape does for derived: with additivity: ratio.
+  evidence: |-
+    `uv run pytest tests/unit/test_guardrails/test_metrics.py -q -k refused_once` -> 1 passed
+  action: departed
+  proposal: |-
+    Add to row 13: not for a derived: metric, which the derived: refusal covers.

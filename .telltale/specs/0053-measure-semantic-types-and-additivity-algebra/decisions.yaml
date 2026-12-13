@@ -101,3 +101,11 @@ decisions:
   grade: ASSUMED
   text: |-
     **§3 is met by the fields in place; the consolidated node is not built, and `Unit` stays on the column.** T-0019's D108 deferred the single `Measure<…>` node to the first consumer needing it in one piece — Spec 0054's planner — and Spec 0054 and Spec 0055 both shipped reading the seven facts §3 lists where they are: `MetricIR.{grain, additivity, agg, expr, ratio, derived, semi_additive}` and `ColumnIR.{unit, currency}`. Every one is target-independent IR, which is what §3 demands; the consolidation is a refactor with no reader. §10's second question closes the same way: `Unit` is read through the column, as Spec 0066's conversion rule reads currency. Added by execution 2026-09-08 — see `logs/T-0028.md` (`logs/T-0028.md`).
+- id: 13
+  grade: ASSUMED
+  text: |-
+    **A metric declaring `ratio:` declares neither `agg:` nor `expr:`.** Either one beside a `ratio:` block is refused as `InvalidMetricShape`, naming each extra key, as Spec 0050 row 1 already refuses them beside `derived:`. A ratio is its operands (row 2); the MetricFlow emitter lowers the block and ignores both keys, so they describe a measure the metric never has, while `MetricIR.agg` still carries them for any reader that skips the shape (#448's planner read `agg: count` on a ratio and zeroed its NULL).
+
+    Consequence: a project that wrote `agg:` or `expr:` on a ratio, which compiled before, is refused; the fix is to delete the key, and no artifact changes when it is.
+  paths:
+  - src/bloomery/guardrails/metrics.py

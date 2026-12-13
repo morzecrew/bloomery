@@ -221,6 +221,8 @@ planner needs exactly those two, and `DistinctCount`/`Snapshot`/`SemiAdditive` b
 gate Spec 0055 (cost)-is-secondary-to-soundness sets. What may not be staged is D1: the enum is closed from the first
 commit even where a member has no lowering yet.
 
+- **P1 — A ratio declares no measure of its own (#449).** A metric with a `ratio:` block that also declares `agg:` or `expr:` is refused as `InvalidMetricShape`, naming each extra key, in `guardrails/metrics.py::_check_shape` beside the `derived:` refusal it mirrors (Spec 0050 row 1). Measured on main at 65c67973: all three combinations compile, and the MetricFlow manifest carries the ratio's operands only, so the extra key reaches no artifact and only a reader of `MetricIR.agg` sees it (#448 was one). Settles row 13. Tests: `agg:` alone, `expr:` alone, both, and an unchanged `derived:` refusal. Docs: the guardrails page and the `InvalidMetricShape` entry in the error reference, and a Changed entry in the changelog. Acceptance: `uv run pytest tests/unit/test_guardrails -q`; `just test`.
+
 ## 13. Questions torve recorded
 
 - **Q-1.** **Where the origin grain is authored.** A measure's grain is today implied by the entity it is defined on. Whether it becomes explicit syntax or stays derived decides how much of §7's migration is mechanical. (settled by row 6)

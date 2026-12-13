@@ -501,6 +501,33 @@ def _check_shape(metric: MetricIR, path: str) -> list[GuardrailError]:
         )
         violations.append(InvalidMetricShape(msg, source_path=path))
 
+    if (
+        metric.derived is None
+        and metric.ratio is not None
+        and (metric.agg is not None or metric.expr is not None)
+    ):
+        # The same silence as `derived:` above: the emitter lowers the ratio
+        # from its operands and drops these, but `MetricIR.agg` keeps them, and
+        # a reader that skips the shape acts on them (#448 zeroed a ratio's
+        # NULL for a stray `agg: count`). Not for a `derived:` metric, which
+        # the arm above already refuses for the same keys.
+        extra = ", ".join(
+            name
+            for name, present in (
+                ("agg:", metric.agg is not None),
+                ("expr:", metric.expr is not None),
+            )
+            if present
+        )
+        msg = (
+            f"metric {metric.name!r} declares ratio: and also {extra}. A ratio is its "
+            "numerator and denominator, recomputed at query time, and has no measure of its "
+            "own to aggregate, so the emitter ignores these and the metric would say more "
+            "than it means (S-0053/D-13). Fix: delete them; the operands carry the "
+            "aggregation"
+        )
+        violations.append(InvalidMetricShape(msg, source_path=path))
+
     if metric.derived is not None and metric.additivity is not Additivity.NON_ADDITIVE:
         msg = (
             f"metric {metric.name!r} is derived: but declares additivity "

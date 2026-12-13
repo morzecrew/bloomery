@@ -342,12 +342,13 @@ def test_a_cumulative_ratio_is_refused_even_carrying_an_aggregation() -> None:
     """`_has_no_measure` reads the class, and the class is the whole answer.
 
     Without an `agg:` the second clause — no aggregation at all — answers this
-    too, so the case that distinguishes the two is a ratio written *with* one.
-    Nothing refuses that pairing on its own, so it is what a narrower predicate
-    would let through: a window accumulating a measure the metric never emits
-    (logs/T-0023.md, D-149).
+    too, so the case that distinguishes the two is a ratio written *with* one:
+    what a narrower predicate would let through is a window accumulating a
+    measure the metric never emits (logs/T-0023.md, D-149). S-0053/D-13 now
+    refuses the pairing on its own as well, a second mistake with its own
+    message, so the cumulative refusal is found among two.
     """
-    leaf = one_violation(
+    leaves = violations(
         "  aov_mtd:\n"
         "    additivity: ratio\n"
         "    agg: sum\n"
@@ -356,9 +357,10 @@ def test_a_cumulative_ratio_is_refused_even_carrying_an_aggregation() -> None:
         "    cumulative: {grain_to_date: month}\n"
     )
 
-    assert isinstance(leaf, InvalidMetricShape)
-    assert "no measure to accumulate" in str(leaf)
-    assert "is ratio" in str(leaf)
+    assert all(isinstance(leaf, InvalidMetricShape) for leaf in leaves)
+    (cumulative,) = [leaf for leaf in leaves if "no measure to accumulate" in str(leaf)]
+    assert "is ratio" in str(cumulative)
+    assert any("declares ratio: and also agg:, expr:" in str(leaf) for leaf in leaves)
 
 
 def test_a_derived_metric_is_told_one_thing_and_not_two() -> None:
@@ -463,6 +465,45 @@ def test_a_derived_metric_may_not_also_declare_another_shape(body: str, also: st
 
     assert isinstance(leaf, InvalidMetricShape)
     assert f"and also {also}" in str(leaf)
+
+
+@pytest.mark.parametrize(
+    ("body", "also"),
+    [
+        ("    agg: count\n", "agg:"),
+        ('    expr: "amount"\n', "expr:"),
+        ('    agg: sum\n    expr: "amount"\n', "agg:, expr:"),
+    ],
+)
+def test_a_ratio_may_not_also_declare_a_measure(body: str, also: str) -> None:
+    """S-0053/D-13: a ratio is its operands, so the emitter ignores `agg:` and
+    `expr:` beside it, while `MetricIR.agg` still carries them for any reader
+    that skips the shape (#449; #448's planner zeroed such a ratio's NULL)."""
+    leaf = one_violation(
+        "  two_shapes:\n"
+        "    additivity: ratio\n"
+        "    ratio: {numerator: revenue, denominator: revenue, includes_zero_denominator: true}\n"
+        + body
+    )
+
+    assert isinstance(leaf, InvalidMetricShape)
+    assert f"declares ratio: and also {also}" in str(leaf)
+
+
+def test_a_derived_metric_with_a_ratio_and_a_measure_is_refused_once() -> None:
+    """The `derived:` refusal already names every extra key, so the ratio arm
+    stays quiet rather than report the same mistake twice."""
+    leaf = one_violation(
+        "  three_shapes:\n"
+        "    additivity: non_additive\n"
+        "    ratio: {numerator: revenue, denominator: revenue, includes_zero_denominator: true}\n"
+        "    agg: sum\n"
+        "    derived:\n"
+        '      expr: "a"\n'
+        "      inputs: {a: {metric: revenue}}\n"
+    )
+
+    assert "declares derived: and also agg:, ratio:" in str(leaf)
 
 
 # ....................... #

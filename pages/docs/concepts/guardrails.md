@@ -148,7 +148,9 @@ Additivity classes are enforced, not advisory:
 - A ratio's two halves are one declaration. A `ratio:` block under any additivity but
   `ratio`, and `additivity: ratio` with no `ratio:` block, are both `InvalidMetricShape`:
   the first stores the quotient the class exists to keep unstored, and the second names
-  no operands to recompute from.
+  no operands to recompute from. A ratio declares no measure of its own either: `agg:` or
+  `expr:` beside a `ratio:` block is `InvalidMetricShape`, since the operands carry the
+  aggregation and the emitter would ignore both.
 - A `semi_additive` metric may only be aggregated over dimensions other than its
   policy's `over:` dimension. Summing an inventory balance across time is refused.
 - `additivity: additive` is a claim, and it is checked. An `avg`, a `median` or a
