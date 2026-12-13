@@ -7,9 +7,17 @@ decisions:
 - id: 1
   grade: LOCKED
   text: |-
-    **The dbt emitter gains singular tests** — `.sql` files under a declared `test-paths`, one per audit with no schema-test mapping. This is the artifact five refusals were each missing, and it is dbt's own mechanism rather than an approximation of one. Consequence: `_entity_tests`'s `else` branch stops being a raise and becomes a route, so "no honest mapping" ceases to be a reachable state for an audit kind.
+    **The dbt emitter gains singular tests**: `.sql` files under a declared `test-paths`, one per audit with no schema-test mapping. This is the artifact five refusals were each missing, and it is dbt's own mechanism rather than an approximation of one. Consequence: every kind in the closed `assert:` vocabulary has a dbt mapping, and `_entity_tests`'s `else` branch stays a raise guarding a seventh kind no spec can produce.
   paths:
   - src/bloomery/emit/dbt/__init__.py
+  history:
+  - at: "2026-12-12T23:05:14Z"
+    field: text
+    was: |-
+      **The dbt emitter gains singular tests** — `.sql` files under a declared `test-paths`, one per audit with no schema-test mapping. This is the artifact five refusals were each missing, and it is dbt's own mechanism rather than an approximation of one. Consequence: `_entity_tests`'s `else` branch stops being a raise and becomes a route, so "no honest mapping" ceases to be a reachable state for an audit kind.
+    why: |-
+      Every assert kind has a dbt mapping, so the else branch in _entity_tests stayed a raise guarding an unreachable kind rather than becoming the route the row predicted
+    from: p0#1
 - id: 2
   grade: LOCKED
   text: |-

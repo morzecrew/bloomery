@@ -24,3 +24,34 @@ entries:
     The branch's change to the CI workflow removes the torve install step, the `.torve/**` path-filter entry and comments naming torve (Spec 0098 row 6); no fuzz job, live lane, credential, Environment or job split changed, so the row holds. Any other file it governs that the branch touched is a deleted torve-rendered `AGENTS.md` (Spec 0098 row 7).
   evidence: ".github/workflows/ci.yml:109"
   action: decided
+- n: 3
+  decision: 1
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    Continuous fuzzing runs Atheris on the interpreter astral-sh/setup-uv installs (Python 3.12), not on actions/setup-python, and two tests assert no setup-python step exists.
+  evidence: ".github/workflows/fuzz.yaml:203-210"
+  action: halted
+  proposal: |-
+    LOCKED: Continuous fuzzing runs plain Atheris on the Python 3.12 interpreter `astral-sh/setup-uv` installs, not ClusterFuzzLite: no Dockerfile, no OSS-Fuzz base image, no hand-built interpreter
+  options:
+  - |-
+    amend the row: matches fuzz.yaml and tests/unit/test_fuzz_workflows.py:168; the comments at fuzz.yaml:17 and :153 still say setup-python and need the same edit
+  - |-
+    return to actions/setup-python: fuzz.yaml:205-206 records that its 3.12 was never the one uv run selected
+  lean: amend the row
+- n: 4
+  at: "2026-12-12T22:27:52Z"
+  audit: "2 LOCKED rows: 1 hold, 0 not built, 0 superseded, 1 contradict (p0#3)"
+- n: 5
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:07:49Z"
+  attempt: 1
+  claim: |-
+    The branch changes two comments in .github/workflows/fuzz.yaml so they name astral-sh/setup-uv, the interpreter source Spec 0009 row 1 now states. No step, job, schedule or cache key changed, so the row holds.
+  evidence: ".github/workflows/fuzz.yaml:153"
+  action: decided

@@ -48,3 +48,22 @@ entries:
   evidence: |-
     `git diff --name-only origin/main -- tests/fixtures | grep -v AGENTS.md` tests/fixtures/semantic_corpus/README.md
   action: decided
+- n: 5
+  decision: 2
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    Cases 008 and 011 hold two rows each, below the row's three-row floor; both stay deterministic, order-independent and checkable by eye.
+  evidence: tests/fixtures/semantic_corpus/008-ratio-rollup/data/rows.sql:3-5
+  action: halted
+  proposal: |-
+    LOCKED: **Every case is hand-checkable: 2–20 rows, deterministic, order-independent.** A corpus case a reviewer cannot verify by eye is a test asserting whatever the implementation did on the day it was written.
+  options:
+  - "amend the floor to 2: the two cases are minimal by design"
+  - "add a row to cases 008 and 011: moves their pinned expected outcomes"
+  lean: amend the floor to 2
+- n: 6
+  at: "2026-12-12T22:27:53Z"
+  audit: "5 LOCKED rows: 4 hold, 0 not built, 0 superseded, 1 contradict (p0#5)"

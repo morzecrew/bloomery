@@ -15,3 +15,94 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_exposure_readiness.py tests/unit/test_evidence.py tests/unit/test_cli.py tests/unit/test_advisories.py tests/unit/test_package.py tests/property/test_compile_properties.py -q` 441 passed, 6 skipped
   action: decided
+- n: 2
+  decision: 14
+  grade: LOCKED
+  class: drift
+  at: "2026-12-12T22:27:28Z"
+  attempt: 1
+  claim: |-
+    On a dialect with no BEGIN spelling (Databricks) the dbt replay macro opens and commits no transaction, and its header says each statement commits on its own.
+  evidence: src/bloomery/emit/dbt/__init__.py:520-537
+  action: halted
+  proposal: |-
+    LOCKED: The replay macro wraps its three statements in an explicit `BEGIN`/`COMMIT` on every dialect that declares a `begin_transaction` spelling; on one that declares none (Databricks), it opens no transaction and its header says each statement commits on its own.
+  options:
+  - |-
+    amend the row: matches the code, pinned by tests/unit/test_emit/test_quality_artifacts.py:709
+  - |-
+    refuse replay on a dialect with no transaction: removes replay on Databricks
+  lean: amend the row
+- n: 3
+  at: "2026-12-12T22:27:53Z"
+  audit: "8 LOCKED rows: 7 hold, 0 not built, 0 superseded, 1 contradict (p0#2)"
+- n: 4
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided
+- n: 5
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided
+- n: 6
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided
+- n: 7
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided
+- n: 8
+  decision: 7
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided
+- n: 9
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided
+- n: 10
+  decision: 11
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-12T23:06:48Z"
+  attempt: 1
+  claim: |-
+    The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
+  evidence: "`uv run pytest tests/golden -q` 89 passed"
+  action: decided

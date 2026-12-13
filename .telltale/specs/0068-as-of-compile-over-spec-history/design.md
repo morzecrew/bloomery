@@ -1,8 +1,8 @@
 # Spec 0068 — As-of compile over spec history
 
-- **Status:** ✅ Complete
+- **Status:** ✅ Complete — rows 1, 2, 3 and 6 superseded by Spec 0073
 - **Scope:** design; change feat(cli). Moved from torve's `S-0068`.
-- **Related:** none
+- **Related:** Spec 0073
 
 ---
 

@@ -7,11 +7,21 @@ decisions:
 - id: 1
   grade: LOCKED
   text: |-
-    Continuous fuzzing runs plain Atheris on `actions/setup-python`, not ClusterFuzzLite: no Dockerfile, no OSS-Fuzz base image, no hand-built interpreter
+    Continuous fuzzing runs plain Atheris on the Python 3.12 interpreter `astral-sh/setup-uv` installs, not ClusterFuzzLite: no Dockerfile, no OSS-Fuzz base image, no hand-built interpreter
 
     Consequence: No crash deduplication, no hosted coverage report, no PR-diff targeting, no SARIF, and the OpenSSF Scorecard `Fuzzing` check stays unsatisfied while the project does more fuzzing than before.
   paths:
   - ".github/workflows/**"
+  history:
+  - at: "2026-12-12T23:05:14Z"
+    field: text
+    was: |-
+      Continuous fuzzing runs plain Atheris on `actions/setup-python`, not ClusterFuzzLite: no Dockerfile, no OSS-Fuzz base image, no hand-built interpreter
+
+      Consequence: No crash deduplication, no hosted coverage report, no PR-diff targeting, no SARIF, and the OpenSSF Scorecard `Fuzzing` check stays unsatisfied while the project does more fuzzing than before.
+    why: |-
+      CI fuzzing installs Python 3.12 with astral-sh/setup-uv (.github/workflows/fuzz.yaml), and the row named the action it replaced
+    from: p0#3
 - id: 2
   grade: LOCKED
   text: |-

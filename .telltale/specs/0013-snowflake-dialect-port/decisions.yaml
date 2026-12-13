@@ -15,12 +15,22 @@ decisions:
 - id: 2
   grade: LOCKED
   text: |-
-    Nothing is inherited from the PostgreSQL or the Trino port without being measured on Snowflake: each of the six rewrite points is re-established here from evidence
+    Nothing is inherited from the PostgreSQL or the Trino port without being measured on Snowflake, with one stated exception: the ISO-text separator takes the shared space-separated spelling unmeasured until the live execution corpus settles it, because a `T` Snowflake accepts costs a `REPLACE` while a form it rejects would read NULL
 
-    Consequence: A rewrite this port applies is a rewrite something measured on Snowflake asked for, so a copied `TO_UTF8`/`TO_HEX`/`LOWER` or a copied separator rewrite is a finding even when the tests are green; the reverse also holds, and a rewrite point Snowflake needs nothing for is answered by a capability flag or by nothing at all.
+    Consequence: A rewrite this port applies is a rewrite something measured on Snowflake asked for, the separator excepted, so a copied `TO_UTF8`/`TO_HEX`/`LOWER` is a finding even when the tests are green. The reverse also holds: a rewrite point Snowflake needs nothing for is answered by a capability flag or by nothing at all.
   paths:
   - "src/bloomery/dialects/**"
   - "tests/unit/test_dialects/**"
+  history:
+  - at: "2026-12-12T23:05:14Z"
+    field: text
+    was: |-
+      Nothing is inherited from the PostgreSQL or the Trino port without being measured on Snowflake: each of the six rewrite points is re-established here from evidence
+
+      Consequence: A rewrite this port applies is a rewrite something measured on Snowflake asked for, so a copied `TO_UTF8`/`TO_HEX`/`LOWER` or a copied separator rewrite is a finding even when the tests are green; the reverse also holds, and a rewrite point Snowflake needs nothing for is answered by a capability flag or by nothing at all.
+    why: |-
+      The Snowflake port takes the shared space-separated ISO-text spelling unmeasured (dialects/snowflake.py), an exception the row did not state
+    from: p0#3
 - id: 3
   grade: ASSUMED
   text: |-

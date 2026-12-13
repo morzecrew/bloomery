@@ -48,3 +48,6 @@ entries:
   evidence: |-
     `git diff --name-only origin/main -- 'examples/lakehouse/**' 'src/bloomery/dialects/postgres.py' 'src/bloomery/dialects/trino.py' 'src/bloomery/ir/nodes.py' 'src/bloomery/transforms/_builtins.py' | grep -vc AGENTS.md` 0
   action: decided
+- n: 5
+  at: "2026-12-12T22:27:53Z"
+  audit: "4 LOCKED rows: 4 hold, 0 not built, 0 superseded, 0 contradict"

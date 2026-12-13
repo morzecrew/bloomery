@@ -58,7 +58,9 @@ GuardrailError:
 ```
 
 Not a warning. A compile error, with the spec path that caused it and the two ways out.
-The system may fail to answer a question; it may not answer it wrongly without saying so.
+From the grains you declared, a measure the mart would overstate is refused at compile
+time, before any SQL runs; whether a declared grain is right about your data is outside
+what it checks.
 
 ## Quick start
 

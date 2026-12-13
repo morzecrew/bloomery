@@ -1725,6 +1725,23 @@ def _counted_as(predicate: Expression, name: str) -> Expression:
 #: The column the collision audit projects its per-key source count under.
 COLLISION_COUNT_COLUMN = "sources"
 
+#: The way out the collision audit names on every target (S-0041/D-5): SQL
+#: comment lines, so a failing audit's own file says what to do.
+COLLISION_NOTE = (
+    "-- If the sources name one real-world thing under keys of their own, this is not a\n"
+    "-- merge: resolve the identities in a Tier 3 step first, and map the step's output\n"
+    '-- (S-0041/D-5; see "Resolve identities across systems").\n'
+)
+
+#: dbt's form of the note: the target refuses the Tier 3 step that would
+#: resolve the identities (S-0034/D-52), so the recovery runs elsewhere.
+DBT_COLLISION_NOTE = (
+    "-- If the sources name one real-world thing under keys of their own, this is not a\n"
+    "-- merge. The dbt target refuses the Tier 3 step that resolves identities: resolve\n"
+    "-- them before the sources land, or compile for SQLMesh and map the step's output\n"
+    '-- (S-0041/D-5; see "Resolve identities across systems").\n'
+)
+
 
 def collision_audit(entity: EntityIR) -> bool:
     """Whether a merged entity's key-collision audit is emitted (S-0041/D-5).

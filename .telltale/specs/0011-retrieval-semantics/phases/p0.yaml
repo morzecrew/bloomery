@@ -59,3 +59,6 @@ entries:
   evidence: |-
     `git diff --name-only origin/main -- 'src/bloomery/spec/**' | grep -vc AGENTS.md` 0
   action: decided
+- n: 6
+  at: "2026-12-12T22:27:52Z"
+  audit: "6 LOCKED rows: 6 hold, 0 not built, 0 superseded, 0 contradict"

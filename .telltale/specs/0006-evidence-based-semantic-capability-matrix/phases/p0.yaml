@@ -37,3 +37,6 @@ entries:
   evidence: |-
     `git diff --name-only origin/main -- 'comparisons/**' | grep -vc AGENTS.md` 0
   action: decided
+- n: 4
+  at: "2026-12-12T22:27:52Z"
+  audit: "5 LOCKED rows: 5 hold, 0 not built, 0 superseded, 0 contradict"
