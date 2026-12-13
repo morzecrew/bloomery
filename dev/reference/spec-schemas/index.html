@@ -4513,13 +4513,13 @@ above is what carries the portability claim.</p>
 <td><code>agg</code></td>
 <td>string</td>
 <td>no</td>
-<td>Aggregation function (<code>sum</code>, <code>count</code>, …)</td>
+<td>Aggregation function (<code>sum</code>, <code>count</code>, …); not on a ratio or a derived metric, which have no measure of their own</td>
 </tr>
 <tr>
 <td><code>expr</code></td>
 <td>string</td>
 <td>no</td>
-<td>Expression over the required names; a canonical is read as the grain entity's field that links it, or, on each mart, as the column that mart flattens from a joined entity's field linking it. Every unqualified name outside a subquery must be a column of each mart carrying the metric</td>
+<td>Not on a ratio or a derived metric. Expression over the required names; a canonical is read as the grain entity's field that links it, or, on each mart, as the column that mart flattens from a joined entity's field linking it. Every unqualified name outside a subquery must be a column of each mart carrying the metric</td>
 </tr>
 <tr>
 <td><code>ratio</code></td>
