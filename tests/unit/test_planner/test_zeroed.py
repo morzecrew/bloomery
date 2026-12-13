@@ -116,6 +116,13 @@ def test_an_alias_the_outer_select_does_not_project_raises() -> None:
         _zeroed(GROUPED, dialect="duckdb", aliases=("__order_count",))
 
 
+
+def test_a_statement_with_no_outer_from_raises_rather_than_skip_its_last_item() -> None:
+    """No path renders a SELECT without FROM; if one ever does, its last item
+    never closes, and the count in it raises instead of answering NULL."""
+    with pytest.raises(PlannerError, match="projects no column 'n'"):
+        _zeroed("SELECT 1 AS k, COUNT(*) AS n", dialect="duckdb", aliases=("n",))
+
 # ....................... #
 # Real statements, from each path.
 
