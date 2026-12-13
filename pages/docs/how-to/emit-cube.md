@@ -217,8 +217,8 @@ is not Cube, and the pre-aggregation is what makes Cube fast.
 
 What this target cannot express is refused per construct with
 `UnsupportedByTarget`, never approximated: an aggregation outside Cube's closed
-set, a metric with no expression, a `non_additive` metric (its `derived:` block
-has no Cube shape). SCD2 and incremental materialization never reach
+set, a metric with no expression, a `derived:` metric (every `non_additive` metric
+is one) or a `cumulative:` metric anywhere in the project, imported ones included. SCD2 and incremental materialization never reach
 this target at all — and that absence is irrelevance, not error: Cube consumes
 tables that SQLMesh (or dbt) builds and maintains.
 

@@ -14,6 +14,7 @@ answered from the marts carrying its inputs, aggregated on each and combined ove
 $ bloomery explain specs/ --metrics gross_revenue --by ordered_month --limit 5
 $ bloomery explain specs/ --metrics gross_revenue --where '{"customer_id": {"$neq": "internal"}}'
 $ bloomery explain specs/ --metrics gross_revenue --by ordered_day --grain month --policy 'country eq FR'
+$ bloomery explain specs/ --metrics gross_revenue --by customer_segment --valid-at 2024-06-01 --built-by sqlmesh
 ```
 
 It prints the SQL, the provenance per metric, the **evidence** the plan rests on (each
@@ -149,6 +150,20 @@ Filters and the policy apply on **every** branch in its own spelling; one a bran
 evaluate refuses the whole request (`filter ... does not reach every branch`). A metric's
 own `filter:` restricts only its measure. Ratios and `derived:` metrics compute once above
 the join; a `derived:` whose inputs are restricted differently is `RatioOperandsDisagree`.
+
+## Read history at one instant
+
+`MetricRequest(valid_at=date(2024, 6, 1))` reads every `scd: type2` dimension as it stood
+at that instant, not as each fact was filed. Build the planner with
+`built_by=Target.SQLMESH` or `Target.DBT`, the target that built the warehouse: dbt keeps
+the history in `<entity>_snapshot`, SQLMesh at the silver name. A date is midnight; an
+offset datetime is read in UTC. A request that reads no type2 dimension ignores the
+instant, with a warning. `UnreachableAtGrain` refuses a metric that does not re-sum across
+keys (distinct count, semi-additive, cumulative, an offset input), a metric whose own
+`filter:` or expression reads the hop, a date bucketed through it, a type2 base, a request
+spanning several marts, and an `any_of` mixing the two readings.
+
+`count` and `count_distinct` over no rows answer `0`; `sum`, `min` and `max` answer `NULL`.
 
 ## Refusals
 

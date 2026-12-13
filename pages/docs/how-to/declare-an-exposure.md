@@ -95,7 +95,7 @@ Exposures (3)
 `margin_app` reads `margin`, which waits on `cogs`; the `Open decisions` section above it
 names the edit. A mart counts through its measures: naming a mart whose measures are
 unreachable blocks the exposure too. `ready` is about the spec, never about the data. See
-[Evaluate a spec](evaluate-a-spec.md#which-consumers-can-be-built) for the three states.
+[Assess a spec](evaluate-a-spec.md#which-consumers-can-be-built) for the three states.
 
 ## What gets emitted
 
@@ -110,8 +110,8 @@ Declaring a dashboard never restricts what you can compile.
 
 ## The refusals
 
-An exposure naming a metric or a mart the project does not declare is refused at the
-guardrail stage, at `exposures: exposures.<name>`:
+An exposure naming a metric or a mart the project does not declare is refused as
+`DanglingExposure` at the guardrail stage, at `exposures: exposures.<name>`:
 
 ```
 exposure 'weekly_revenue_review' depends on metric 'revenue_gross', which this project
@@ -126,7 +126,8 @@ exposure at all, because a reader trusts it.
 
 An exposure that sets `requires_evidence: locked` is also refused, at
 `exposures: exposures.<name>.requires_evidence`, when a mart or metric it reads rests on
-weaker evidence (`InsufficientEvidence`). See
+weaker evidence (`InsufficientEvidence`; reported at the mart instead when the mart is
+itself `locked`). See
 [What `imported_from:` costs you](import-a-semantic-layer.md#what-imported_from-costs-you).
 
 ## What it does not do

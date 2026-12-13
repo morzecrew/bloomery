@@ -178,6 +178,9 @@ say `materialization: full` explicitly.
 `scd: type2` itself is unchanged. It remains fully supported as a silver target on both
 SQLMesh and dbt.
 
+A planner request can read every type2 hop at one other instant instead: see
+[Read history at one instant](../how-to/plan-a-metric-request.md#read-history-at-one-instant).
+
 ## Role-playing dimensions
 
 An order has an order date and a ship date — the same date dimension playing two roles.

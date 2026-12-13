@@ -74,6 +74,7 @@ bloomery import metricflow semantic_manifest.json specs/
 
 Notes that change what you type:
 
+- `explain --valid-at DATE` needs `--built-by sqlmesh|dbt`, else it exits 2.
 - `compile` without `--out` prints the artifacts as JSON (path, content, kind, checksum).
   `--target` takes `sqlmesh`, `dbt`, `cube`, `metricflow` or a registered emitter name;
   `metricflow` writes one `semantic_manifest.json`.
@@ -153,8 +154,9 @@ credentials, network or target, so it runs in pre-commit and on a runner with no
   run: bloomery check .
 ```
 
-Only a refusal fails `check`. An unreachable metric or an open decision does not: those
-describe an incomplete draft, not a wrong one. Each printed count is a surface that was
+Only a refusal fails `check`. An unreachable metric, an open decision or a blocked
+exposure does not: those describe an incomplete draft, not a wrong one. To gate on
+exposures, use `bloomery resolve specs/ --format json | jq -e '[.exposures[] | select(.state != "ready")] == []'`. Each printed count is a surface that was
 checked; there is no total.
 
 ## Editor support

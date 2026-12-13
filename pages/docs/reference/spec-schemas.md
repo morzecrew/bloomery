@@ -575,7 +575,7 @@ A metric is a template instantiation (`template:` plus overrides) or fully inlin
 | `ratio` | RatioSpec | required by, and requires, `additivity: ratio` | Additive decomposition to recompute from |
 | `semi_additive` | SemiAdditivePolicy | with `semi_additive` | The date-role source column and rule |
 | `cumulative` | CumulativeSpec | no | Accumulate this metric's own measure over time |
-| `derived` | DerivedSpec | required by `non_additive` | Compute the metric from other metrics, optionally read at an offset |
+| `derived` | DerivedSpec | required by, and requires, `additivity: non_additive` | Compute the metric from other metrics, optionally read at an offset |
 | `filter` | list of MetricFilter | no (`[]`) | Restrict the rows the metric aggregates; clauses are ANDed |
 
 ### RatioSpec

@@ -67,15 +67,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   emitted MetricFlow manifest is unchanged, so MetricFlow queried directly still answers
   `NULL`. (S-0101, #446)
 
-### Fixed
-
 - **SQL that SQLGlot cannot read back is refused where it enters, not mid-compile.**
   SQLGlot parses `SUM(a) OVER (w) OVER (PARTITION BY b)` but writes it back as
   `SUM(a) OVER w OVER (PARTITION BY b)`, which it cannot parse. A metric or catalog
   `expr:`, a Tier 2 step body or a `sql_macro` body of that kind crashed the compile
   with a raw `ParseError`, and a quality rule's `expr:` compiled into a reject model
   that no engine could read. Each is now refused at load or IR build, naming the field
-  or step, as `SpecParseError` or `StepError`. (S-0102, #438)
+  or step, as `SpecParseError` or `StepError`. A document carrying such an `expr:`
+  loaded before and now does not, which the
+  [stability promise](https://morzecrew.github.io/bloomery/latest/reference/stability/)
+  files under Changed. (S-0102, #438)
 
 ## [0.13.0] - 2026-11-23
 

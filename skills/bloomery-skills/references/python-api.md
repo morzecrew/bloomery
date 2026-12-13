@@ -93,7 +93,8 @@ for decision in evidence.unresolved:
 ```
 
 Read `stage_reached` first: an empty tuple means "nothing found" only at `COMPLETE`, and
-"never computed" before it. Treat `Stage` as open: compare against `COMPLETE` only.
+"never computed" before it — all but `exposures`, which is empty only when the project
+declares no exposure. Treat `Stage` as open: compare against `COMPLETE` only.
 `fingerprint` is `None` unless complete. See [errors-and-refusals](errors-and-refusals.md)
 and [guardrails-and-evidence](guardrails-and-evidence.md).
 
