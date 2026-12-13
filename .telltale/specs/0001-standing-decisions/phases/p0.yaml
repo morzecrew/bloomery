@@ -93,3 +93,25 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
   action: decided
+- n: 10
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged; errors.py: only the NonAdditiveWithoutComponents docstring changed; additivity.py: the non_additive check now requires a derived: block and _has_decomposition is gone (row 14); no other rule in the file changed; nodes.py: only the Ratio docstring changed; metricflow_planner.py: only one docstring changed, naming COMPUTED's members; semantic_plan.py: only one docstring changed, naming the refusing class correctly; common.py: only the RatioSpec docstring changed; metrics.py: only the module docstring changed.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py src/bloomery/errors.py src/bloomery/guardrails/additivity.py src/bloomery/ir/nodes.py src/bloomery/planner/metricflow_planner.py src/bloomery/planner/semantic_plan.py src/bloomery/spec/common.py src/bloomery/spec/metrics.py` -> __init__.py, errors.py, additivity.py, nodes.py, metricflow_planner.py, semantic_plan.py, common.py, metrics.py
+  action: decided
+- n: 11
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:43Z"
+  attempt: 1
+  claim: |-
+    Why row 1 holds over guardrails/additivity.py, beside the entry above: the narrowed check reads only the metric in hand, with no I/O and no ambient state.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/additivity.py` -> _check_non_additive requires derived:; _has_decomposition removed
+  action: decided

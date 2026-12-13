@@ -27,3 +27,23 @@ entries:
     The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
   evidence: "`uv run pytest tests/golden -q` 89 passed"
   action: decided
+- n: 4
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/ir/nodes.py` -> nodes.py"
+  action: decided
+- n: 5
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/ir/nodes.py` -> nodes.py"
+  action: decided

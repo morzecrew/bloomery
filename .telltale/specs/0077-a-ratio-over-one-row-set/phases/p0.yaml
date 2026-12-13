@@ -63,3 +63,58 @@ entries:
   evidence: |-
     `git diff -U0 origin/main -- src/bloomery/spec/common.py | grep '^@@'` -> hunks in __all__, after _refuse_too_deep (reads_back, _refuse_unreadable), in _within_sql_depth and _parses_as_sql, and the DepthCappedSql comment
   action: decided
+- n: 7
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:29Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged; nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py src/bloomery/ir/nodes.py` -> __init__.py, nodes.py
+  action: decided
+- n: 8
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:29Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed; common.py: only the RatioSpec docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/ir/nodes.py src/bloomery/spec/common.py` -> nodes.py, common.py
+  action: decided
+- n: 9
+  decision: 13
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:29Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged; nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py src/bloomery/ir/nodes.py` -> __init__.py, nodes.py
+  action: decided
+- n: 10
+  decision: 14
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:29Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged; nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py src/bloomery/ir/nodes.py` -> __init__.py, nodes.py
+  action: decided
+- n: 11
+  decision: 16
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:29Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged; nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py src/bloomery/ir/nodes.py` -> __init__.py, nodes.py
+  action: decided

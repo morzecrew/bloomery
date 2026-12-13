@@ -17,3 +17,14 @@ entries:
     The branch's change to the emitters adds only the collision audit's way out (S-0041 row 5): one COLLISION_NOTE constant in emit/lower/silver.py, rendered into the SQLMesh collision audit envelope and, through a note slot that defaults to empty, the dbt singular-test envelope for the source-collision test alone. Nothing this row governs changed behaviour: regenerating the goldens moved only the 16 <entity>_source_collision.sql files and their corpus hashes, so the row holds.
   evidence: "`uv run pytest tests/golden -q` 89 passed"
   action: decided
+- n: 3
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:29Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py` -> __init__.py
+  action: decided

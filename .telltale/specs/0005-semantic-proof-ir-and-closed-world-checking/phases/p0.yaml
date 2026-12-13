@@ -135,3 +135,58 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
   action: decided
+- n: 14
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, semantic_plan.py: only one docstring changed, naming the refusing class correctly. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/semantic_plan.py` -> semantic_plan.py
+  action: decided
+- n: 15
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, errors.py: only the NonAdditiveWithoutComponents docstring changed; additivity.py: the non_additive check now requires a derived: block and _has_decomposition is gone (row 14); no other rule in the file changed.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/errors.py src/bloomery/guardrails/additivity.py` -> errors.py, additivity.py
+  action: decided
+- n: 16
+  decision: 6
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, semantic_plan.py: only one docstring changed, naming the refusing class correctly. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/semantic_plan.py` -> semantic_plan.py
+  action: decided
+- n: 17
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, semantic_plan.py: only one docstring changed, naming the refusing class correctly. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/semantic_plan.py` -> semantic_plan.py
+  action: decided
+- n: 18
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:43Z"
+  attempt: 1
+  claim: |-
+    Why row 3 holds over guardrails/additivity.py, beside the entry above: no guardrail is deleted. The additivity guard gets stricter, refusing a shape it admitted, and still reports through the aggregate GuardrailError; the row's own check, test_the_proof_agrees_with_the_answer_it_expresses, passes (12).
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/additivity.py` -> _check_non_additive requires derived:; _has_decomposition removed
+  action: decided

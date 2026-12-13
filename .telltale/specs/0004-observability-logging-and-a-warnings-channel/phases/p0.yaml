@@ -82,3 +82,14 @@ entries:
   evidence: |-
     `git diff -U0 origin/main -- src/bloomery/resolve/build.py | grep '^@@'` -> two hunks: the spec.common import, and one refusal in _macro_parts
   action: decided
+- n: 9
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, metricflow_planner.py: only one docstring changed, naming COMPUTED's members. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/metricflow_planner.py` -> metricflow_planner.py
+  action: decided

@@ -82,3 +82,67 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
   action: decided
+- n: 9
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py` -> __init__.py
+  action: decided
+- n: 10
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py` -> __init__.py
+  action: decided
+- n: 11
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py` -> __init__.py
+  action: decided
+- n: 12
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, __init__.py: only comments, the module docstring and the non_additive refusal's message text changed; which metrics Cube emits or refuses is unchanged. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py` -> __init__.py
+  action: decided
+- n: 13
+  decision: 10
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:28Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, errors.py: only the NonAdditiveWithoutComponents docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/errors.py` -> errors.py"
+  action: decided
+- n: 14
+  decision: 11
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:28Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, errors.py: only the NonAdditiveWithoutComponents docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/errors.py` -> errors.py"
+  action: decided

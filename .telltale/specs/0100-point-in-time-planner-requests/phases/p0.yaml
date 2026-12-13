@@ -15,3 +15,14 @@ entries:
   evidence: |-
     `uv run pytest tests/unit tests/golden tests/execution tests/property -q -n 4` 6942 passed, 22 skipped (parity_baseline.tsv unchanged); `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 28 passed
   action: decided
+- n: 2
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:29Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, metricflow_planner.py: only one docstring changed, naming COMPUTED's members. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/planner/metricflow_planner.py` -> metricflow_planner.py
+  action: decided

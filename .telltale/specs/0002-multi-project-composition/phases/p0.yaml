@@ -50,3 +50,24 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/guardrails/metrics.py` -> one arm added to _check_shape, appending InvalidMetricShape to the collected violations
   action: decided
+- n: 6
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, test_additivity.py: tests moved from the expr form to a derived: block, and one test pins the expr form refused; test_stage.py: one test added: #455's metric refused before any target compiles. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- tests/unit/test_guardrails/test_additivity.py tests/unit/test_guardrails/test_stage.py` -> test_additivity.py, test_stage.py
+  action: decided
+- n: 7
+  decision: 10
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:25Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/ir/nodes.py` -> nodes.py"
+  action: decided

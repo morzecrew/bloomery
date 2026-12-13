@@ -7,3 +7,23 @@ entries:
 - n: 1
   at: "2026-12-12T22:27:54Z"
   audit: "4 LOCKED rows: 4 hold, 0 not built, 0 superseded, 0 contradict"
+- n: 2
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:28Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/ir/nodes.py` -> nodes.py"
+  action: decided
+- n: 3
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:28Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/ir/nodes.py` -> nodes.py"
+  action: decided

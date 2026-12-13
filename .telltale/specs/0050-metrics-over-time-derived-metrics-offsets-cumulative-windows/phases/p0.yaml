@@ -193,3 +193,111 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/errors.py` -> only the InvalidMetricShape docstring gains the ratio refusal
   action: decided
+- n: 18
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, additivity.py: the non_additive check now requires a derived: block and _has_decomposition is gone (row 14); no other rule in the file changed; nodes.py: only the Ratio docstring changed; semantic_plan.py: only one docstring changed, naming the refusing class correctly; metrics.py: only the module docstring changed.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/guardrails/additivity.py src/bloomery/ir/nodes.py src/bloomery/planner/semantic_plan.py src/bloomery/spec/metrics.py` -> additivity.py, nodes.py, semantic_plan.py, metrics.py
+  action: decided
+- n: 19
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed; metrics.py: only the module docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/ir/nodes.py src/bloomery/spec/metrics.py` -> nodes.py, metrics.py
+  action: decided
+- n: 20
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, metrics.py: only the module docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/spec/metrics.py` -> metrics.py
+  action: decided
+- n: 21
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, errors.py: only the NonAdditiveWithoutComponents docstring changed; nodes.py: only the Ratio docstring changed; semantic_plan.py: only one docstring changed, naming the refusing class correctly. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/errors.py src/bloomery/ir/nodes.py src/bloomery/planner/semantic_plan.py` -> errors.py, nodes.py, semantic_plan.py
+  action: decided
+- n: 22
+  decision: 7
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, errors.py: only the NonAdditiveWithoutComponents docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/errors.py` -> errors.py"
+  action: decided
+- n: 23
+  decision: 8
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, nodes.py: only the Ratio docstring changed; common.py: only the RatioSpec docstring changed; metrics.py: only the module docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/ir/nodes.py src/bloomery/spec/common.py src/bloomery/spec/metrics.py` -> nodes.py, common.py, metrics.py
+  action: decided
+- n: 24
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, errors.py: only the NonAdditiveWithoutComponents docstring changed. Nothing the row decides is touched.
+  evidence: "`git diff --stat origin/main -- src/bloomery/errors.py` -> errors.py"
+  action: decided
+- n: 25
+  decision: 12
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, metrics.py: only the module docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/spec/metrics.py` -> metrics.py
+  action: decided
+- n: 26
+  decision: 13
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:26Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, metrics.py: only the module docstring changed. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- src/bloomery/spec/metrics.py` -> metrics.py
+  action: decided
+- n: 27
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:43Z"
+  attempt: 1
+  claim: |-
+    Why row 1 holds over guardrails/additivity.py, beside the entry above: the derived: block is now the only decomposition a non_additive metric may carry; the definition of a derived metric is untouched.
+  evidence: |-
+    `git diff origin/main -- src/bloomery/guardrails/additivity.py` -> _check_non_additive requires derived:; _has_decomposition removed
+  action: decided

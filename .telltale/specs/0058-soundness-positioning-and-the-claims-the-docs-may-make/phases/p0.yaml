@@ -75,3 +75,47 @@ entries:
   evidence: |-
     `git diff origin/main -- pages/docs/concepts/guardrails.md` -> one sentence naming the new refusal
   action: decided
+- n: 8
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, guardrails.md: one bullet now says a non_additive metric needs a derived: block, and that an expr does not count. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- pages/docs/concepts/guardrails.md` -> guardrails.md
+  action: decided
+- n: 9
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, guardrails.md: one bullet now says a non_additive metric needs a derived: block, and that an expr does not count. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- pages/docs/concepts/guardrails.md` -> guardrails.md
+  action: decided
+- n: 10
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, guardrails.md: one bullet now says a non_additive metric needs a derived: block, and that an expr does not count. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- pages/docs/concepts/guardrails.md` -> guardrails.md
+  action: decided
+- n: 11
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-13T16:03:27Z"
+  attempt: 1
+  claim: |-
+    Holds. In the files this row governs, guardrails.md: one bullet now says a non_additive metric needs a derived: block, and that an expr does not count. Nothing the row decides is touched.
+  evidence: |-
+    `git diff --stat origin/main -- pages/docs/concepts/guardrails.md` -> guardrails.md
+  action: decided
