@@ -141,10 +141,11 @@ Additivity classes are enforced, not advisory:
     either the column or the metric; this metric is recomputed at query time
   ```
 
-- A `non_additive` metric declared without a `RatioSpec` (or equivalent additive
-  decomposition) is `NonAdditiveWithoutComponents`: with nothing additive to recompute
-  from, the metric could only ever be answered by storing it — which the first rule
-  forbids.
+- A `non_additive` metric declared without a `derived:` block is
+  `NonAdditiveWithoutComponents`: with nothing additive to recompute from, the metric
+  could only ever be answered by storing it — which the first rule forbids. An `expr:`
+  does not count, since it aggregates columns rather than the metrics it depends on; a
+  quotient is `additivity: ratio` instead.
 - A ratio's two halves are one declaration. A `ratio:` block under any additivity but
   `ratio`, and `additivity: ratio` with no `ratio:` block, are both `InvalidMetricShape`:
   the first stores the quotient the class exists to keep unstored, and the second names

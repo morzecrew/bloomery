@@ -1,0 +1,21 @@
+# telltale: the log of phase 2 of spec 0053: each departure, choice and close-out, in order.
+# Written only by the telltale command (telltale log plan|add|note, from the Claude Code plugin
+# github.com/morzecrew/telltale); never edit this file by hand.
+spec: 53
+phase: 2
+entries:
+- n: 1
+  at: "2026-12-13T15:52:46Z"
+  plan: |-
+    Narrow the non_additive check to derived: (a ratio: block under this word stays refused by row 7), drop _has_decomposition, and update the message, the module docstring, the Cube comments, the error docs and the changelog. Test the #455 metric refused at the guardrail and before any target compiles. Lean: no MetricFlow emitter refusal of its own, since the guardrail now refuses the only shape that reached it, and the planner already refuses one in an IR assembled some other way.
+- n: 2
+  decision: 14
+  grade: ASSUMED
+  class: discovery
+  at: "2026-12-13T15:55:35Z"
+  attempt: 1
+  claim: |-
+    Three unit tests in test_additivity.py built the admitted shape directly in IR, expr 'wins / attempts' over depends_on (attempts, wins), which only an unserved metric can write (Spec 0050 row 16 confines a served expr to mart columns) and which no target emits or plans. They now carry a derived: block, and a parametrized test pins both expr forms as refused.
+  evidence: |-
+    `uv run pytest tests/unit/test_guardrails/test_additivity.py tests/unit/test_guardrails/test_stage.py -q` -> 62 passed; 7 failed with the expr branch restored
+  action: departed

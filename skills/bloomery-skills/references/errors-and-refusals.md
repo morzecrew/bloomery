@@ -116,7 +116,7 @@ planner is the exception: a request fails on its first problem.
 | `TypeCheckError` | the chain's result does not fit the declared type | add a cast, or widen the declared type |
 | `GrainViolation` | a measure coarser than the mart's grain | move it to a mart at its grain, or a rollup |
 | `UnitMismatch`, `CurrencyMismatch` | adding unlike quantities | convert first, or split the metric |
-| `NonAdditiveWithoutComponents` | a ratio with no additive parts | declare numerator and denominator |
+| `NonAdditiveWithoutComponents` | `non_additive` with no `derived:` block (an `expr:` is not one) | add `derived:` over its metrics, or make a quotient `additivity: ratio` |
 | `InsufficientEvidence` | a strict consumer rests on an `ASSUMED` fact | author the fact, or accept `assumed` |
 | `UnsupportedByTarget` | the target cannot express a construct | choose another target, or drop the construct |
 

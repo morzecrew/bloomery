@@ -35,6 +35,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **A `non_additive` metric needs a `derived:` block; an `expr:` no longer stands in for
+  one.** A `non_additive` metric with an `expr:` and `requires_metrics:` but no `derived:`
+  block passed the guardrail as "an expression over additive dependencies", though on a
+  mart an `expr` names columns, never the metrics it depends on. Nothing could serve it:
+  MetricFlow left it out of the manifest without a word, and Cube and the planner refused
+  it. It is now `NonAdditiveWithoutComponents` at the guardrail stage, for every target.
+  **Migration:** give the metric a `derived:` block over the metrics it is recomputed
+  from, or declare a quotient as `additivity: ratio`. An aggregate with no decomposition,
+  such as a median, has no `non_additive` form; drop it. (S-0053, #455)
+
 - **A ratio metric may no longer declare `agg:` or `expr:`.** A `ratio:` block beside either
   key is refused as `InvalidMetricShape`, naming each one, as the same keys beside
   `derived:` already were. A ratio is recomputed from its numerator and denominator, so

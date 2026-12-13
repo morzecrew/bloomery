@@ -3,9 +3,9 @@
 Checked over ``MetricIR.additivity`` on the draft IR:
 
 - A ``non_additive`` metric declared without a ``derived:`` block (S-0050
-  D1) or an equivalent additive decomposition — an expression over additive
-  dependencies — is
-  :class:`~bloomery.errors.NonAdditiveWithoutComponents`: with nothing
+  D1) is :class:`~bloomery.errors.NonAdditiveWithoutComponents`, whatever
+  ``expr:`` it carries: on a mart an ``expr`` names columns, never the metrics
+  it depends on, so it decomposes nothing (S-0053/D-14). With nothing
   additive to recompute from at query time, the metric could only ever be
   answered by storing it, which the next rule forbids. Its remediation names
   ``additivity: ratio`` for the quotient case, never a ``ratio:`` block under
@@ -69,23 +69,6 @@ __all__ = [
 ]
 
 
-def _has_decomposition(metric: MetricIR) -> bool:
-    """A decomposition the planner can recompute the metric from (S-0028/D-5):
-    an expression over declared dependencies, or the ``derived:`` block that
-    generalizes exactly that shape (S-0050/D-1).
-
-    ``derived:`` needs no ``depends_on`` test of its own — the template merge
-    unions its inputs into ``requires_metrics``, so a derived metric always has
-    the edges, and its own guard refuses one whose expression references an
-    alias the inputs do not declare.
-    """
-
-    return metric.derived is not None or (metric.expr is not None and metric.depends_on != ())
-
-
-# ....................... #
-
-
 def _aggregates_over(expr: SqlExpr, dimension: str) -> bool:
     return any(
         col.name == dimension
@@ -136,14 +119,25 @@ def _check_not_stored(metric: MetricIR, draft: ProjectIR, path: str) -> list[Gua
 def _check_non_additive(metric: MetricIR, draft: ProjectIR, path: str) -> list[GuardrailError]:
     violations: list[GuardrailError] = []
 
-    if metric.ratio is None and not _has_decomposition(metric):
+    # The `ratio:` case is the shape guard's (S-0053/D-7), which refuses the
+    # block under this word, so it is not reported twice. An `expr:` is no
+    # decomposition: on a mart it names columns, never the metrics it depends
+    # on (S-0050/D-16), so `agg: median` over `expr: amount` recomputes nothing,
+    # and every consumer already refused or dropped it (S-0053/D-14, #455).
+    if metric.ratio is None and metric.derived is None:
+        expr_note = (
+            " Its expr: is not one: it aggregates mart columns, not the metrics it depends on."
+            if metric.expr is not None
+            else ""
+        )
         msg = (
-            f"metric {metric.name!r} is non_additive but declares neither a derived: block "
-            "nor an additive decomposition — there is nothing additive to recompute it "
-            "from at query time, so it could only ever be answered by storing it, which is "
-            "forbidden (S-0023/additivity). Fix: a derived: expression over other metrics, an "
-            "expr over additive dependencies, or — if it is a quotient — additivity: ratio "
-            "with ratio: {numerator, denominator} naming its additive components"
+            f"metric {metric.name!r} is non_additive but declares no derived: block — there "
+            "is nothing additive to recompute it from at query time, so it could only ever "
+            "be answered by storing it, which is forbidden (S-0023/additivity)."
+            f"{expr_note} Fix: a derived: expression over the metrics it is recomputed "
+            "from, or — if it is a quotient — additivity: ratio with ratio: {numerator, "
+            "denominator} naming its additive components; a median or another aggregate "
+            "with no decomposition has no non_additive form"
         )
         violations.append(NonAdditiveWithoutComponents(msg, source_path=path))
 

@@ -476,7 +476,8 @@ class HistoricalFanout(GuardrailError):
 
 class NonAdditiveWithoutComponents(GuardrailError):
     """Guardrail stage (S-0023/additivity, S-0028/D-5): a non-additive metric
-    without a ratio / additive decomposition to recompute it from."""
+    with no ``derived:`` block to recompute it from. An ``expr:`` is not one:
+    it aggregates mart columns, not the metrics it depends on (S-0053/D-14)."""
 
 
 # ....................... #

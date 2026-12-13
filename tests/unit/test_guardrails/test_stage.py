@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import pytest
 
-from bloomery import build_project_ir, load_project
+from bloomery import Target, build_project_ir, compile_project, load_project
 from bloomery.errors import (
     AdditivityViolation,
     GrainMismatch,
@@ -216,6 +216,39 @@ metrics:
     # The remedy names the word the block is legal under; `non_additive` with
     # a `ratio:` block is what the shape guard now refuses (S-0053/D-7).
     assert "additivity: ratio with ratio: {numerator, denominator}" in str(leaf)
+
+
+
+@pytest.mark.parametrize("target", list(Target))
+def test_a_non_additive_expr_metric_is_refused_before_any_target_compiles(
+    target: Target,
+) -> None:
+    """#455, as reported. A median of a column, declaring a dependency and listed
+    on a mart, built and compiled: MetricFlow left it out of the manifest, Cube
+    refused it, the planner said the guardrail should have. Now the guardrail
+    does, so no target sees it (S-0053/D-14)."""
+    _project, catalog = load_fixture("non_additive_aov")
+    sources = dict(fixture_sources("non_additive_aov"))
+    sources["metrics"] += (
+        "  median_order_value:\n"
+        "    grain: order\n"
+        "    requires_metrics: [revenue]\n"
+        "    additivity: non_additive\n"
+        "    agg: median\n"
+        '    expr: "amount"\n'
+    )
+    served = "measures: [order_count, revenue]"
+    assert served in sources["marts"]
+    sources["marts"] = sources["marts"].replace(
+        served, "measures: [order_count, revenue, median_order_value]"
+    )
+
+    with pytest.raises(GuardrailError) as excinfo:
+        compile_project(load_project(sources), target=target, dialect="duckdb", catalog=catalog)
+
+    (leaf,) = excinfo.value.collected
+    assert isinstance(leaf, NonAdditiveWithoutComponents)
+    assert "'median_order_value'" in str(leaf)
 
 
 # ....................... #

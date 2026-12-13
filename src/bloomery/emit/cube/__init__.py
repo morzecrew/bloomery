@@ -44,10 +44,10 @@ Deterministic choices pinned here (each golden/unit-tested):
   skipped by the stored-measure pass and picked up by the calculated one. A
   named ratio whose components are *not* on the mart is simply absent, which
   is what the MetricFlow emitter does with the same spec.
-- A non-additive metric backed by an **additive decomposition rather than a
-  ratio** is refused with :class:`~bloomery.errors.UnsupportedByTarget`. The
-  additivity guardrail accepts either form (S-0023/additivity), and only the ratio
-  has a Cube shape: ``{num} / NULLIF({den}, 0)``. Refusing is not a
+- A ``non_additive`` metric, backed by a ``derived:`` block rather than a
+  ratio, is refused with :class:`~bloomery.errors.UnsupportedByTarget`. The
+  additivity guardrail accepts only that block for it (S-0053/D-14), and only the
+  ratio has a Cube shape: ``{num} / NULLIF({den}, 0)``. Refusing is not a
   formality — without it such a metric is dropped from the stored pass and
   skipped by the calculated one, so it vanishes from the artifact, and a ratio
   naming it as a component emits ``{member}`` templating against a measure the
@@ -398,8 +398,8 @@ def _measures(mart: MartIR, ir: ProjectIR, owners: dict[str, MartIR]) -> list[ob
     # Only the *ratio* form has a calculated shape, so the skip has to be exactly
     # as wide as the pass that picks it back up — `COMPUTED` minus `RATIO`, which
     # is `NON_ADDITIVE`, is what this loop refuses. Such a metric carries a
-    # derived: block or an additive decomposition, both of which the additivity
-    # guardrail accepts (S-0023/additivity), and it is refused here rather than
+    # derived: block, the only decomposition the additivity guardrail accepts
+    # for it (S-0053/D-14), and it is refused here rather than
     # skipped: skipping it drops it from the artifact silently, and a ratio
     # naming it as a component then templates `{member}` against a measure the
     # cube does not define.
@@ -407,7 +407,7 @@ def _measures(mart: MartIR, ir: ProjectIR, owners: dict[str, MartIR]) -> list[ob
         metric = metrics_by_name[name]
         if metric.additivity is Additivity.NON_ADDITIVE:
             msg = (
-                f"metric {name!r} is non_additive and declares an additive decomposition "
+                f"metric {name!r} is non_additive, decomposed by a derived: block "
                 "rather than a ratio, which Cube has no calculated-measure shape for — "
                 "only ratio: {numerator, denominator} lowers to "
                 "'{num} / NULLIF({den}, 0)' (S-0025/cube-emitter-semantic). Fix: give the metric a "
