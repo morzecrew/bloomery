@@ -249,3 +249,23 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/guardrails/additivity.py` -> _check_non_additive requires derived:; _has_decomposition removed
   action: decided
+- n: 24
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. pyproject.toml changes only the comment above the metricflow bound; no dependency, group, marker or logging setting moves.
+  evidence: "`git diff origin/main -- pyproject.toml | grep -c '^[-+] *[^-+# ]'` -> 0"
+  action: decided
+- n: 25
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. pyproject.toml changes only the comment above the metricflow bound; no dependency, group, marker or logging setting moves.
+  evidence: "`git diff origin/main -- pyproject.toml | grep -c '^[-+] *[^-+# ]'` -> 0"
+  action: decided

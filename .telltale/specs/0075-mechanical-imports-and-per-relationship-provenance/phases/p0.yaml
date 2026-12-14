@@ -59,3 +59,23 @@ entries:
   evidence: |-
     `git diff origin/main -- pages/docs/concepts/what-bloomery-proves.md` -> one line changed
   action: decided
+- n: 7
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. manifest_json now leaves project_configuration.dsi_package_version out of the serialized manifest; the metric shapes, relations, refusals and metadata slots this row decides are emitted as before, and every golden diff is that one block plus manifest hashes.
+  evidence: "`uv run pytest tests/golden -q` -> 89 passed"
+  action: decided
+- n: 8
+  decision: 10
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:40Z"
+  attempt: 1
+  claim: |-
+    Holds. manifest_json now leaves project_configuration.dsi_package_version out of the serialized manifest; the metric shapes, relations, refusals and metadata slots this row decides are emitted as before, and every golden diff is that one block plus manifest hashes.
+  evidence: "`uv run pytest tests/golden -q` -> 89 passed"
+  action: decided

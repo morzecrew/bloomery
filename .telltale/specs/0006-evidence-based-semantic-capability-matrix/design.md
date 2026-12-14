@@ -200,20 +200,20 @@ Every result pins the product or library version, the date checked, the relevant
 feature flags, and whether hosted-only features were required. Cells do not claim
 permanence.
 
-A cell returns to `UNKNOWN` when the version it pins stops matching what the
-reproduction resolves, or when its check date leaves a twelve-month window —
-whichever comes first. For a system this repository does not resolve as a
-dependency, only the date half applies and the bundle says so.
+A cell returns to `UNKNOWN` when its check date leaves a twelve-month window. The
+version it pins scopes the claim rather than dating it: a cell that says what
+metricflow 0.213.0 did stays true when the lockfile moves to 0.214.0. Gating on the
+installed version (row 10 as first written) failed every dependency bump, patch
+releases included, until someone re-ran every bundle of that system, and a cell
+re-run that way measured nothing new about the case.
 
 The rule is `tests/unit/test_comparisons_floor.py`, not a sentence anybody has to
-remember to re-read. A bundle directory name maps to the distribution whose version
-its cells pin, and a system absent from that map is one this repository does not
-resolve. The window is bounded at both ends: a bound tested from one side only let a
+remember to re-read. The window is bounded at both ends: a bound tested from one side only let a
 bundle dated 2031 pass the gate whose entire purpose is noticing that a cell has
 stopped being current.
 
 Of the three candidate staleness rules — a release count, a month count, a re-check
-on each corpus change — only the month-and-version one is computable here. A release
+on each corpus change — only the month count is computable here. A release
 count needs an index query, and a corpus change does not move a third-party system.
 
 ### 5.5 Automation-and-what-stays-manual

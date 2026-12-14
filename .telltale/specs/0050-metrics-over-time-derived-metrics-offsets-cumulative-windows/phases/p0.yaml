@@ -301,3 +301,43 @@ entries:
   evidence: |-
     `git diff origin/main -- src/bloomery/guardrails/additivity.py` -> _check_non_additive requires derived:; _has_decomposition removed
   action: decided
+- n: 28
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. manifest_json now leaves project_configuration.dsi_package_version out of the serialized manifest; the metric shapes, relations, refusals and metadata slots this row decides are emitted as before, and every golden diff is that one block plus manifest hashes.
+  evidence: "`uv run pytest tests/golden -q` -> 89 passed"
+  action: decided
+- n: 29
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. manifest_json now leaves project_configuration.dsi_package_version out of the serialized manifest; the metric shapes, relations, refusals and metadata slots this row decides are emitted as before, and every golden diff is that one block plus manifest hashes.
+  evidence: "`uv run pytest tests/golden -q` -> 89 passed"
+  action: decided
+- n: 30
+  decision: 5
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. manifest_json now leaves project_configuration.dsi_package_version out of the serialized manifest; the metric shapes, relations, refusals and metadata slots this row decides are emitted as before, and every golden diff is that one block plus manifest hashes.
+  evidence: "`uv run pytest tests/golden -q` -> 89 passed"
+  action: decided
+- n: 31
+  decision: 8
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. manifest_json now leaves project_configuration.dsi_package_version out of the serialized manifest; the metric shapes, relations, refusals and metadata slots this row decides are emitted as before, and every golden diff is that one block plus manifest hashes.
+  evidence: "`uv run pytest tests/golden -q` -> 89 passed"
+  action: decided

@@ -87,14 +87,25 @@ decisions:
 - id: 10
   grade: ASSUMED
   text: |-
-    A cell returns to `UNKNOWN` when the version it pins stops matching what the reproduction resolves, or when its check date leaves a twelve-month window — and the rule is a gate, not a sentence
+    A cell returns to `UNKNOWN` when its check date leaves a twelve-month window, and the rule is a gate, not a sentence. The version a cell pins scopes its claim and does not date it: a newer installed release leaves the cell true about the version it names.
 
-    Consequence: For a system this repository does not resolve as a dependency only the date half applies, and the bundle says so; the window is bounded at both ends, because a bound tested from one side let a future-dated bundle pass the gate whose purpose is noticing that a cell has stopped being current.
+    Consequence: A dependency bump, patch or minor, fails no comparisons gate; a cell is re-checked when it ages out, on the version installed then. The window is bounded at both ends, because a bound tested from one side let a future-dated bundle pass the gate whose purpose is noticing that a cell has stopped being current.
 
     Checked by `uv run pytest tests/unit/test_comparisons_floor.py -q`.
   paths:
   - "comparisons/**"
   - tests/unit/test_comparisons_floor.py
+  history:
+  - at: "2026-12-14T04:32:49Z"
+    field: text
+    was: |-
+      A cell returns to `UNKNOWN` when the version it pins stops matching what the reproduction resolves, or when its check date leaves a twelve-month window — and the rule is a gate, not a sentence
+
+      Consequence: For a system this repository does not resolve as a dependency only the date half applies, and the bundle says so; the window is bounded at both ends, because a bound tested from one side let a future-dated bundle pass the gate whose purpose is noticing that a cell has stopped being current.
+
+      Checked by `uv run pytest tests/unit/test_comparisons_floor.py -q`.
+    why: |-
+      The version half failed every bump of metricflow, dbt-core or sqlmesh, a patch included (#459, #460), until every bundle of that system was re-run by hand, and the re-run measured nothing new: row 1 already scopes each cell to the version it names, so a newer install makes a cell older, not false. Age is the staleness signal, and the date half keeps it.
 - id: 11
   grade: ASSUMED
   text: |-

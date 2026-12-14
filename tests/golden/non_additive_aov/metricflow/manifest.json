@@ -150,11 +150,6 @@
     }
   ],
   "project_configuration": {
-    "dsi_package_version": {
-      "major_version": "0",
-      "minor_version": "213",
-      "patch_version": "0"
-    },
     "metadata": null,
     "time_spine_table_configurations": [],
     "time_spines": [

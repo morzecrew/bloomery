@@ -69,3 +69,23 @@ entries:
   evidence: |-
     `git diff origin/main -- .github/workflows/codeql.yml` -> only the pull_request path filter removed
   action: decided
+- n: 8
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. pyproject.toml changes only the comment above the metricflow bound; no dependency, group, marker or logging setting moves.
+  evidence: "`git diff origin/main -- pyproject.toml | grep -c '^[-+] *[^-+# ]'` -> 0"
+  action: decided
+- n: 9
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. pyproject.toml changes only the comment above the metricflow bound; no dependency, group, marker or logging setting moves.
+  evidence: "`git diff origin/main -- pyproject.toml | grep -c '^[-+] *[^-+# ]'` -> 0"
+  action: decided

@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 from metricflow.engine.metricflow_engine import MetricFlowEngine, MetricFlowQueryRequest
+from metricflow_semantic_interfaces.implementations import project_configuration
 from metricflow_semantic_interfaces.type_enums.aggregation_type import AggregationType
 from metricflow_semantic_interfaces.type_enums.dimension_type import DimensionType
 from metricflow_semantic_interfaces.type_enums.entity_type import EntityType
@@ -495,6 +496,22 @@ def test_manifest_json_is_byte_stable_and_sorted() -> None:
     assert first == second
     assert first.startswith('{"metrics"')  # sorted keys: metrics < project_configuration
     assert "\n" in manifest_json(emit_manifest(ir, naming=DefaultNaming()), indent=2)
+
+
+def test_manifest_json_does_not_depend_on_the_installed_metricflow(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """MetricFlow stamps a manifest with the installed metricflow version unless
+    told otherwise; the serialized manifest must not carry it, or the same specs
+    give different bytes on two metricflow releases (S-0001/D-1)."""
+    ir = _fixture_ir("ecom_basic")
+    before = manifest_json(emit_manifest(ir, naming=DefaultNaming()), indent=2)
+
+    monkeypatch.setattr(project_configuration, "version", lambda _name: "0.999.7")
+    stamped = emit_manifest(ir, naming=DefaultNaming())
+    assert stamped.project_configuration.dsi_package_version.minor_version == "999"
+
+    assert manifest_json(stamped, indent=2) == before
 
 
 def test_transformed_input_measures_are_resorted() -> None:

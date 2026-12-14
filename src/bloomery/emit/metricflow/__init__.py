@@ -908,8 +908,18 @@ def manifest_json(manifest: PydanticSemanticManifest, *, indent: int | None = No
     golden/caching serialization (S-0031/D-5: never pickle). MetricFlow's
     manifest objects are pydantic-v1-shim models, hence ``.json()`` (mypy sees
     ``Any`` through the shim, so the result is pinned via annotation — a
-    ``cast`` would be flagged as unnecessary by pyright, which sees ``str``)."""
-    payload: str = manifest.json(sort_keys=True, indent=indent)
+    ``cast`` would be flagged as unnecessary by pyright, which sees ``str``).
+
+    ``project_configuration.dsi_package_version`` is left out. MetricFlow fills
+    it from the *installed* metricflow distribution's metadata whenever it is
+    not given, so keeping it made the bytes a function of the environment, not
+    the specs (S-0001/D-1), and moved every manifest on every metricflow bump.
+    Nothing reads it, and a reader that loads the file fills in its own."""
+    payload: str = manifest.json(
+        sort_keys=True,
+        indent=indent,
+        exclude={"project_configuration": {"dsi_package_version"}},
+    )
     return payload
 
 
