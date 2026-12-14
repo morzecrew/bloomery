@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The MetricFlow manifest no longer carries `project_configuration.dsi_package_version`.**
+  MetricFlow stamps that field with the installed metricflow version, so the same specs
+  gave different `semantic_manifest.json` bytes under different metricflow releases.
+  Nothing reads the field, and MetricFlow fills in its own version when it loads the
+  file. A tool that diffed the manifest across a metricflow upgrade no longer sees that
+  block change. (S-0031/D-10)
+
 ## [0.14.0] - 2026-12-13
 
 ### Added

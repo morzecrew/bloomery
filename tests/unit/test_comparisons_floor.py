@@ -2,16 +2,13 @@
 silently (S-0006 (§3), S-0006 (§4), S-0006/D-2, S-0006/D-7).
 
 A cell pins a version and a date, and those two facts are the whole difference
-between a measurement and a claim. Nothing stops them drifting on their own:
-the bundles are manual by §7, so no run reports that the version a bundle names
-is no longer the one installed. That drift is D2's failure arriving slowly — a
-cell nobody guessed, still read as researched long after it stopped being true
-— and it is mechanically detectable, which is why it is a gate rather than a
-line of prose.
-
-The date half is checked against a twelve-month ceiling; the version half only
-for a system this repository resolves as a dependency, since nothing here can
-know what version an uninstalled system was checked at.
+between a measurement and a claim. The version scopes the claim: "on metricflow
+0.213.0 this returned X" stays true after the lockfile moves on, so a newer
+installed version does not falsify a cell, it only makes it older. Age is what
+stales a cell, and nothing stops it on its own: the bundles are manual by §7, so
+no run reports that a cell has not been re-checked in a year. That drift is D2's
+failure arriving slowly, and it is mechanically detectable, which is why it is a
+gate rather than a line of prose.
 
 The last check is D4's: the matrix's rows **are** the corpus's cases, and the
 bloomery column is a transcription of their pinned outcomes. A transcription
@@ -22,7 +19,6 @@ moves, so it is compared rather than trusted.
 from __future__ import annotations
 
 import datetime as dt
-import importlib.metadata
 import pathlib
 import re
 
@@ -36,11 +32,6 @@ COMPARISONS = ROOT / "comparisons"
 
 #: S-0006 (§3)'s bundle layout, exactly.
 REQUIRED = ("README.md", "config", "commands.txt", "observed.txt", "sources.md")
-
-#: Bundle directory name → the distribution whose version its cells pin. A
-#: system absent from here is one this repository does not resolve, and only
-#: the date half of D7 applies to it.
-DISTRIBUTION = {"metricflow": "metricflow", "dbt": "dbt-core", "sqlmesh": "sqlmesh"}
 
 #: D7's ceiling. A cell older than this is `UNKNOWN` again whatever it says.
 MAX_AGE = dt.timedelta(days=365)
@@ -91,28 +82,8 @@ def test_bundle_pins_a_version_and_a_date(bundle: pathlib.Path) -> None:
 
 
 @pytest.mark.parametrize("bundle", BUNDLES, ids=lambda p: f"{p.parent.name}/{p.name}")
-def test_pinned_version_is_the_one_installed(bundle: pathlib.Path) -> None:
-    """D7's first half: the cell is about a version, so a moved dependency
-    returns it to `UNKNOWN` rather than leaving it read as current."""
-
-    distribution = DISTRIBUTION.get(bundle.parent.name)
-
-    if distribution is None:
-        pytest.skip(f"{bundle.parent.name} is not a resolved dependency; only the date applies")
-
-    match = _VERSION.search((bundle / "README.md").read_text(encoding="utf-8"))
-    assert match is not None
-    installed = importlib.metadata.version(distribution)
-    assert match.group(1) == installed, (
-        f"{bundle.relative_to(ROOT)} pins {distribution} {match.group(1)}, "
-        f"{installed} is installed — re-run commands.txt and update the cell"
-    )
-
-
-@pytest.mark.parametrize("bundle", BUNDLES, ids=lambda p: f"{p.parent.name}/{p.name}")
 def test_checked_date_is_within_the_ceiling(bundle: pathlib.Path) -> None:
-    """D7's second half, and the only one that applies to a system this
-    repository does not install.
+    """D7: a cell checked more than a year ago is `UNKNOWN` again.
 
     Bounded at both ends. A date in the future subtracts to a negative age and
     satisfies any ceiling, so the freshness gate would wave through a cell

@@ -63,3 +63,13 @@ decisions:
     **V3 verified (2026-08-07):** budgets **confirmed and kept** at 50 ms cold / 10 ms warm — measured cold hydration 10.5 ms median (`parse_raw` 5.7 ms + lookup 4.5 ms; ~19 ms worst-case with the lazy first-`explain()` tail), 1.54 MB/lookup at 30 models / 90 metrics / 144.9 KB payload, ≥4× headroom. Two additions: the bench suite gains a 3× model-size point, and hydration may issue one optional throwaway `explain()` to absorb the lazy-initialization tail before a lookup counts as warm (`spikes/metricflow/VERIFICATION.md` (`spikes/metricflow/VERIFICATION.md`)).
   paths:
   - src/bloomery/runtime/hydration.py
+- id: 10
+  grade: ASSUMED
+  text: |-
+    The serialized manifest leaves out `project_configuration.dsi_package_version`. MetricFlow fills that field from the installed metricflow distribution whenever it is not given, so keeping it made the bytes a function of the environment rather than the specs, and every metricflow bump moved every manifest golden. Nothing reads the field, and a reader that loads the file fills in its own. A fixed value was rejected because the manifest would then name a release it may not have been built with.
+
+    Consequence: The same specs give the same manifest bytes on any metricflow release that emits the same manifest, so a bump moves a golden only when MetricFlow output really changed. The cache key still carries the metricflow version (row 2), so cached bytes are never shared across releases.
+
+    Checked by `uv run pytest tests/unit/test_emit/test_metricflow.py -q -k installed_metricflow`.
+  paths:
+  - src/bloomery/emit/metricflow/__init__.py

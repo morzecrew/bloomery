@@ -81,3 +81,13 @@ entries:
     Holds. In the files this row governs, nodes.py: only the Ratio docstring changed. Nothing the row decides is touched.
   evidence: "`git diff --stat origin/main -- src/bloomery/ir/nodes.py` -> nodes.py"
   action: decided
+- n: 9
+  decision: 4
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. manifest_json now leaves project_configuration.dsi_package_version out of the serialized manifest; the metric shapes, relations, refusals and metadata slots this row decides are emitted as before, and every golden diff is that one block plus manifest hashes.
+  evidence: "`uv run pytest tests/golden -q` -> 89 passed"
+  action: decided

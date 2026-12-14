@@ -93,3 +93,13 @@ entries:
   evidence: |-
     `git diff --stat origin/main -- src/bloomery/planner/metricflow_planner.py` -> metricflow_planner.py
   action: decided
+- n: 10
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. pyproject.toml changes only the comment above the metricflow bound; no dependency, group, marker or logging setting moves.
+  evidence: "`git diff origin/main -- pyproject.toml | grep -c '^[-+] *[^-+# ]'` -> 0"
+  action: decided

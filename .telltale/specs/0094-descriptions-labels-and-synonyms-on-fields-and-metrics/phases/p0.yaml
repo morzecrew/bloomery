@@ -28,3 +28,13 @@ entries:
   evidence: |-
     `git diff --stat origin/main -- src/bloomery/emit/cube/__init__.py` -> __init__.py
   action: decided
+- n: 4
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:40Z"
+  attempt: 1
+  claim: |-
+    Holds. manifest_json now leaves project_configuration.dsi_package_version out of the serialized manifest; the metric shapes, relations, refusals and metadata slots this row decides are emitted as before, and every golden diff is that one block plus manifest hashes.
+  evidence: "`uv run pytest tests/golden -q` -> 89 passed"
+  action: decided

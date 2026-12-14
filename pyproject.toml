@@ -42,8 +42,8 @@ dependencies = [
     # Exact-pinned to one minor: 0.212 renamed the output-column-order
     # parameter with no overlap (0.211 has only the boolean, 0.212 only the
     # enum), so a range spanning both admits a version where the planner
-    # raises TypeError. A metricflow bump moves goldens — `minor_version`
-    # is in every emitted manifest — so it is a deliberate event either way.
+    # raises TypeError. Dependabot widens the bound with each minor; a bump
+    # moves goldens only where MetricFlow's output really changed (S-0031/D-10).
     "metricflow>=0.212,<0.214",
     "pydantic>=2.9",
     "pyyaml>=6",

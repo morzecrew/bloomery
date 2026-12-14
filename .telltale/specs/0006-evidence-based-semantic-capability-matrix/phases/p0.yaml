@@ -95,3 +95,44 @@ entries:
   evidence: |-
     `uv run pytest tests/unit/test_cli.py tests/execution/test_semantic_corpus.py tests/unit/test_comparisons_floor.py tests/property/test_valid_at_properties.py -q` passed; `uv run pytest tests/engines/test_planner_valid_at_engines.py -q` 20 passed
   action: decided
+- n: 10
+  decision: 1
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds, and the amended row 10 rests on it: every cell still names the version, date and configuration it was measured under, which is why a newer installed release no longer falsifies a cell. comparisons/README.md changes only its staleness paragraph.
+  evidence: |-
+    `git diff --stat origin/main -- comparisons/README.md` -> 1 file changed, the Staleness section
+  action: decided
+- n: 11
+  decision: 2
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. No cell changes value; comparisons/README.md changes only the staleness paragraph, and an aged-out cell still returns to UNKNOWN by the date gate.
+  evidence: "`uv run pytest tests/unit/test_comparisons_floor.py -q` -> 146 passed"
+  action: decided
+- n: 12
+  decision: 3
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. No bloomery cell changes; comparisons/README.md changes only the staleness paragraph.
+  evidence: "`git diff --stat origin/main -- comparisons/MATRIX.md` -> no changes"
+  action: decided
+- n: 13
+  decision: 9
+  grade: LOCKED
+  kind: resolved
+  at: "2026-12-14T04:33:39Z"
+  attempt: 1
+  claim: |-
+    Holds. The bundles stay at comparisons/<system>/<case>/ with MATRIX.md beside them; only the README's staleness paragraph changes.
+  evidence: "`git diff --stat origin/main -- comparisons/MATRIX.md` -> no changes"
+  action: decided

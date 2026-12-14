@@ -70,10 +70,10 @@ long as that was true.
 
 ## Staleness
 
-A cell pins a version and a date. It returns to `UNKNOWN` when the version it pins is no
-longer the version the reproduction resolves, or when its check date is more than twelve
-months old — whichever comes first. For a system this repository does not depend on, only
-the date half applies and the bundle says so.
+A cell pins a version and a date. The version scopes what the cell claims, so a newer
+release in the lockfile leaves the cell true about the version it names. The cell returns
+to `UNKNOWN` when its check date is more than twelve months old; re-run `commands.txt` to
+re-check it on the version installed then.
 
 ## Running a bundle
 
